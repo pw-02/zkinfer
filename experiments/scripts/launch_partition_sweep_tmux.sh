@@ -7,6 +7,8 @@ SESSION="${TMUX_SESSION:-zk-partition-sweep}"
 CONDA_ENV="${CONDA_ENV:-zk}"
 BASE_CONFIG="${BASE_CONFIG:-experiments/config/config.yaml}"
 PK_PAGE_CACHE_EVICT="${PK_PAGE_CACHE_EVICT:-true}"
+WARM_REPEATS="${WARM_REPEATS:-3}"
+[[ "$WARM_REPEATS" =~ ^[1-9][0-9]*$ ]] || { echo "WARM_REPEATS must be a positive integer"; exit 2; }
 
 if [[ "${1:-}" == "--run" ]]; then
     shift
@@ -16,7 +18,7 @@ if [[ "${1:-}" == "--run" ]]; then
     shift
     mkdir -p "$SWEEP_DIR"
     exec > >(tee -a "$SWEEP_DIR/sweep.log") 2>&1
-    printf 'partition,phase,status,run_dir,cache_path\n' > "$SWEEP_DIR/manifest.csv"
+    printf 'partition,phase,repetition,status,run_dir,cache_path\n' > "$SWEEP_DIR/manifest.csv"
     failures=0
     for partition in "$@"; do
         pair="$SWEEP_DIR/$partition"
@@ -27,8 +29,17 @@ if [[ "${1:-}" == "--run" ]]; then
             exit 1
         fi
         mkdir -p "$cache"
-        for phase in cold warm; do
-            config="$pair/$phase.yaml"
+        for (( rep=0; rep<=WARM_REPEATS; rep++ )); do
+            if (( rep == 0 )); then
+                phase=cold
+                repetition=1
+                label=cold
+            else
+                phase=warm
+                repetition="$rep"
+                label="warm_$rep"
+            fi
+            config="$pair/$label.yaml"
             python - "$BASE_CONFIG" "$config" "$WORKLOAD" "$partition" "$cache" "$PK_PAGE_CACHE_EVICT" <<'PY'
 import sys
 from omegaconf import OmegaConf
@@ -51,8 +62,8 @@ cfg.resource_model.use_history = False
 cfg.resource_model.update_history = False
 OmegaConf.save(cfg, output, resolve=True)
 PY
-            echo "=== $(date -Is) | $WORKLOAD | $partition | $phase ==="
-            log="$pair/$phase.log"
+            echo "=== $(date -Is) | $WORKLOAD | $partition | $label ==="
+            log="$pair/$label.log"
             if python -u -m experiments.run_local_exp --config "$config" 2>&1 | tee "$log"; then
                 status=completed
             else
@@ -60,10 +71,12 @@ PY
                 failures=$((failures + 1))
             fi
             run_dir="$(sed -n 's/^Run directory: //p' "$log" | head -n 1)"
-            printf '%s,%s,%s,%s,%s\n' "$partition" "$phase" "$status" "$run_dir" "$cache" >> "$SWEEP_DIR/manifest.csv"
+            printf '%s,%s,%s,%s,%s,%s\n' "$partition" "$phase" "$repetition" "$status" "$run_dir" "$cache" >> "$SWEEP_DIR/manifest.csv"
             if [[ "$phase" == cold && "$status" == failed ]]; then
                 echo "Cold run failed; skipping warm run for $partition."
-                printf '%s,warm,skipped,,%s\n' "$partition" "$cache" >> "$SWEEP_DIR/manifest.csv"
+                for (( skipped=1; skipped<=WARM_REPEATS; skipped++ )); do
+                    printf '%s,warm,%s,skipped,,%s\n' "$partition" "$skipped" "$cache" >> "$SWEEP_DIR/manifest.csv"
+                done
                 break
             fi
         done
@@ -96,7 +109,7 @@ fi
 SWEEP_DIR="$ROOT_DIR/experiments/sweeps/$(date +%Y%m%d_%H%M%S)_${WORKLOAD}_$$"
 mkdir -p "$SWEEP_DIR"
 cp "$BASE_CONFIG" "$SWEEP_DIR/base.yaml"
-printf -v COMMAND '%q ' env "BASE_CONFIG=$SWEEP_DIR/base.yaml" "PK_PAGE_CACHE_EVICT=$PK_PAGE_CACHE_EVICT" bash "$ROOT_DIR/experiments/scripts/launch_partition_sweep_tmux.sh" --run "$WORKLOAD" "$SWEEP_DIR" "$@"
+printf -v COMMAND '%q ' env "BASE_CONFIG=$SWEEP_DIR/base.yaml" "PK_PAGE_CACHE_EVICT=$PK_PAGE_CACHE_EVICT" "WARM_REPEATS=$WARM_REPEATS" bash "$ROOT_DIR/experiments/scripts/launch_partition_sweep_tmux.sh" --run "$WORKLOAD" "$SWEEP_DIR" "$@"
 printf -v ROOT_Q '%q' "$ROOT_DIR"
 printf -v ENV_Q '%q' "$CONDA_ENV"
 tmux new-session -d -s "$SESSION" -n experiment bash
