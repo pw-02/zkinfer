@@ -86,12 +86,16 @@ PY
     exit
 fi
 
-if (( $# < 1 )); then
-    echo "Usage: $0 WORKLOAD [mono 1 4 8 12 16]"
-    exit 2
+# With no workload argument, use the workload from the base configuration.
+# Preserve explicit workload overrides for existing invocations.
+[[ -f "$BASE_CONFIG" ]] || { echo "Missing config: $BASE_CONFIG"; exit 2; }
+if (( $# > 0 )) && [[ "$1" != mono && ! "$1" =~ ^[1-9][0-9]*$ ]]; then
+    WORKLOAD="$1"
+    shift
+else
+    WORKLOAD="$(conda run -n "$CONDA_ENV" python -c 'import sys; from omegaconf import OmegaConf; print(OmegaConf.load(sys.argv[1]).workload)' "$BASE_CONFIG")"
 fi
-WORKLOAD="$1"
-shift
+echo "Workload: $WORKLOAD"
 [[ "$WORKLOAD" =~ ^[A-Za-z0-9_-]+$ && -f "experiments/config/workload/$WORKLOAD.yaml" ]] || { echo "Unknown workload: $WORKLOAD"; exit 2; }
 if (( $# == 0 )); then set -- mono 1 4 8 12 16; fi
 declare -A seen=()
