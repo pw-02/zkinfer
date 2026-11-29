@@ -79,10 +79,12 @@ class RequestBuilder:
                 dict.fromkeys(node.op_type.lower() for node in nodes)
             ) or "partition"
             args = (Path(request.onnx_model_path).stem, partition.parent_hash, model_bytes, label)
-            if self.witness_preparation == "upfront" and not (cache_enabled or setup_store.enabled):
-                namespace = shared_storage.partition_path(*args, bind=False)
-            else:
-                namespace = shared_storage.partition_path(*args)
+            namespace = shared_storage.partition_path(
+                *args, split_mode=request.split_mode,
+                ops_per_chunk=request.ops_per_chunk,
+                simplify_model=getattr(request, "simplify_model", False),
+                bind=not (self.witness_preparation == "upfront" and not (cache_enabled or setup_store.enabled)),
+            )
             namespaces[partition.name] = namespace
             return namespace
 

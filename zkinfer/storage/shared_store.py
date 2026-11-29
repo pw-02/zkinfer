@@ -51,15 +51,29 @@ class SharedStorage:
     def prefix_ref(self, uri: str) -> ArtifactRef:
         return ArtifactRef(self.backend, uri, s3_bucket=self.s3_bucket)
 
-    def partition_path(self, model_name: str, parent_hash: str, model_bytes: bytes, operator_label: str, *, bind: bool = True) -> str:
+    def partition_path(self, model_name: str, parent_hash: str, model_bytes: bytes, operator_label: str, *, split_mode: str = "none", ops_per_chunk: int = 1,
+                       simplify_model: bool = False, bind: bool = True) -> str:
         """Readable filesystem namespace bound to full SHA-256 identities."""
         def slug(value):
             return re.sub(r"[^a-zA-Z0-9_-]+", "_", value).strip("_- ")[:64] or "model"
         if not re.fullmatch(r"[0-9a-f]{64}", parent_hash):
             raise ValueError("Expected full SHA-256 parent identity")
+        mode = (split_mode or "none").lower()
+        if mode == "none":
+            configuration = "monolithic"
+        elif mode in {"single", "single_op", "single_ops"}:
+            configuration = "p1"
+        elif mode in {"fixed", "fixed_groups"}:
+            if type(ops_per_chunk) is not int or ops_per_chunk < 1:
+                raise ValueError("Expected positive operators per partition")
+            configuration = f"p{ops_per_chunk}"
+        else:
+            raise ValueError(f"Unsupported split mode: {mode}")
+        if simplify_model:
+            configuration += "_simplified"
         partition_hash = hashlib.sha256(model_bytes).hexdigest()
         if self.backend != "filesystem":
-            return os.path.join(f"{slug(model_name)}_{parent_hash}",
+            return os.path.join(f"{slug(model_name)}_{parent_hash}", configuration,
                                 f"{slug(operator_label)}_{partition_hash}")
 
         from zkinfer.storage.partition_cache import partition_lock
@@ -68,9 +82,9 @@ class SharedStorage:
         child = f"{slug(operator_label)}_{partition_hash[:16]}"
         # Bind the namespace before reading or publishing mutable artifacts.
         if not bind:
-            return os.path.join(parent, child)
+            return os.path.join(parent, configuration, child)
         for relative, digest in ((parent, parent_hash),
-                                 (os.path.join(parent, child), partition_hash)):
+                                 (os.path.join(parent, configuration, child), partition_hash)):
             root = Path(self.setup_root) / relative
             with partition_lock(root):
                 self._put_bytes(
@@ -78,7 +92,7 @@ class SharedStorage:
                     str(root / ".identity.sha256"),
                     validate_existing=True,
                 )
-        return os.path.join(parent, child)
+        return os.path.join(parent, configuration, child)
 
     def setup_ref(self, setup_key: str, partition_path: str | None = None) -> ArtifactRef:
         root = self.setup_root

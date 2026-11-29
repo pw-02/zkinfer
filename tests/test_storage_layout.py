@@ -86,6 +86,25 @@ class SharedStorageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different content"):
                 shared.partition_path("model", second, b"other", "matmul")
 
+    def test_partition_configurations_have_separate_stable_namespaces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shared = SharedStorage("filesystem", str(root / "cache"), str(root / "requests"))
+            args = ("model", hashlib.sha256(b"parent").hexdigest(), b"partition", "matmul")
+            mono = shared.partition_path(*args)
+            p1 = shared.partition_path(*args, split_mode="single")
+            p4 = shared.partition_path(*args, split_mode="fixed", ops_per_chunk=4)
+            simplified = shared.partition_path(*args, split_mode="fixed", ops_per_chunk=4, simplify_model=True)
+            self.assertEqual([p.split("/")[1] for p in (mono, p1, p4, simplified)],
+                             ["monolithic", "p1", "p4", "p4_simplified"])
+            self.assertEqual(p1, shared.partition_path(*args, split_mode="fixed", ops_per_chunk=1))
+            self.assertEqual(p4, shared.partition_path(*args, split_mode="fixed", ops_per_chunk=4))
+            self.assertEqual(len({mono, p1, p4, simplified}), 4)
+            for namespace in (mono, p1, p4, simplified):
+                self.assertTrue((root / "cache" / namespace / ".identity.sha256").is_file())
+            unbound = shared.partition_path(*args, split_mode="fixed", ops_per_chunk=8, bind=False)
+            self.assertFalse((root / "cache" / unbound).exists())
+
     def test_request_input_cannot_be_overwritten_with_different_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             shared = SharedStorage("filesystem", str(Path(tmp) / "setup"), str(Path(tmp) / "requests"))
