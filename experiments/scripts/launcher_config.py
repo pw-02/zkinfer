@@ -56,6 +56,16 @@ def _validate(user: DictConfig) -> None:
     if not (CONFIG_DIR / "workload" / f"{workload}.yaml").is_file():
         raise ValueError(f"Unknown workload: {workload}")
 
+    experiment = user.get("experiment")
+    if experiment is not None:
+        _choice(experiment.get("cache_phase"), "experiment.cache_phase", ("initial", "warm"))
+        _positive_int(experiment.get("repetition"), "experiment.repetition")
+        if experiment.cache_phase == "initial" and experiment.repetition != 1:
+            raise ValueError("Initial run repetition must be 1")
+        sweep_id = experiment.get("sweep_id")
+        if not isinstance(sweep_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", sweep_id):
+            raise ValueError("Invalid experiment.sweep_id")
+
     _positive_int(user.partitioning.size, "partitioning.size")
     if "witness_preparation" in user.partitioning:
         raise ValueError("Remove partitioning.witness_preparation; linked preparation is mandatory")
@@ -128,7 +138,13 @@ def make_run_name(
     unique = suffix if suffix is not None else uuid.uuid4().hex[:8]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", unique):
         raise ValueError("Invalid run suffix")
-    return "_".join((timestamp, user.workload, partition, concurrency, policy, unique))
+    parts = [timestamp, user.workload, partition, concurrency, policy]
+    experiment = user.get("experiment")
+    if experiment is not None:
+        parts.append("initial" if experiment.cache_phase == "initial"
+                     else f"warm_{experiment.repetition}")
+    parts.append(unique)
+    return "_".join(parts)
 
 
 def load_config(

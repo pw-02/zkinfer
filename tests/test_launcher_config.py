@@ -35,6 +35,24 @@ class LauncherConfigTests(unittest.TestCase):
             "2026-11-25_12-30-00_bert_p4_c1_fifo_abcd",
         )
 
+    def test_sweep_metadata_and_run_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.yaml"
+            self.user.experiment = {"sweep_id": "test-sweep", "cache_phase": "warm", "repetition": 3}
+            OmegaConf.save(self.user, path)
+            user, cfg = load_config(path)
+            self.assertIn("_warm_3_", make_run_name(user, now=self.now, suffix="abcd"))
+            self.assertEqual(cfg.experiment.sweep_id, "test-sweep")
+            self.assertEqual(cfg.experiment.repetition, 3)
+            self.user.experiment.cache_phase = "initial"
+            OmegaConf.save(self.user, path)
+            with self.assertRaisesRegex(ValueError, "Initial run repetition"):
+                load_config(path)
+            self.user.experiment.repetition = 1
+            OmegaConf.save(self.user, path)
+            user, cfg = load_config(path)
+            self.assertIn("_initial_", make_run_name(user, now=self.now, suffix="abcd"))
+
     def test_internal_run_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
