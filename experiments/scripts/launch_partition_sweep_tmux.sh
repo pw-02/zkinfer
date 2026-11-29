@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sequential cold/warm artifact-cache experiments. Never clears existing caches.
+# Sequential partition experiments using the normal persistent artifact cache.
+# The initial run may hit existing artifacts; never clear or isolate the cache.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR"
@@ -20,20 +21,24 @@ if [[ "${1:-}" == "--run" ]]; then
     exec > >(tee -a "$SWEEP_DIR/sweep.log") 2>&1
     printf 'partition,phase,repetition,status,run_dir,cache_path\n' > "$SWEEP_DIR/manifest.csv"
     failures=0
+    cache="$(python - "$BASE_CONFIG" "$WORKLOAD" <<'PY'
+import sys
+from pathlib import Path
+from experiments.scripts.launcher_config import load_config
+
+_, cfg = load_config(sys.argv[1], workload=sys.argv[2])
+print(Path(str(cfg.cache.path)).resolve())
+PY
+)"
+    echo "Shared artifact cache: $cache"
     for partition in "$@"; do
         pair="$SWEEP_DIR/$partition"
-        cache="$ROOT_DIR/storage/cache/partition_sweeps/$(basename "$SWEEP_DIR")/$partition"
         mkdir -p "$pair"
-        if [[ -e "$cache" ]]; then
-            echo "Refusing to reuse an existing sweep cache: $cache" >&2
-            exit 1
-        fi
-        mkdir -p "$cache"
         for (( rep=0; rep<=WARM_REPEATS; rep++ )); do
             if (( rep == 0 )); then
-                phase=cold
+                phase=initial
                 repetition=1
-                label=cold
+                label=initial
             else
                 phase=warm
                 repetition="$rep"
@@ -72,8 +77,8 @@ PY
             fi
             run_dir="$(sed -n 's/^Run directory: //p' "$log" | head -n 1)"
             printf '%s,%s,%s,%s,%s,%s\n' "$partition" "$phase" "$repetition" "$status" "$run_dir" "$cache" >> "$SWEEP_DIR/manifest.csv"
-            if [[ "$phase" == cold && "$status" == failed ]]; then
-                echo "Cold run failed; skipping warm run for $partition."
+            if [[ "$phase" == initial && "$status" == failed ]]; then
+                echo "Initial run failed; skipping warm repetitions for $partition."
                 for (( skipped=1; skipped<=WARM_REPEATS; skipped++ )); do
                     printf '%s,warm,%s,skipped,,%s\n' "$partition" "$skipped" "$cache" >> "$SWEEP_DIR/manifest.csv"
                 done
