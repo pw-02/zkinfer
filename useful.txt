@@ -1,3 +1,8 @@
 export PYTHONPATH=pwd:\${PYTHONPATH:-}"
 
 export PYTHONPATH=/home/pwatters/project/zkinfer:$PYTHONPATH
+
+CONDA_ENV=zk-cpu ./run_local.sh resnet20_cifar100
+
+CONDA_ENV=zk-gpu ENABLE_ICICLE_GPU=true \
+    ./run_local.sh resnet20_cifar100

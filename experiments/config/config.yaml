@@ -1,7 +1,8 @@
 # Edit this file, then run: bash experiments/scripts/launch_tmux.sh
 # Logs, measurements and reports are always retained in experiments/runs/.
 
-workload: nano_gpt_4_layers_64_embd # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
+workload: resnet20_cifar100
+ # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
 
 partitioning:
   enabled: false # false proves the entire model as one job.
@@ -24,8 +25,8 @@ scheduling:
   memory_reserve_gib: 8 # RAM reserved for the OS and other processes.
 
 proving:
-  key_representation: full # full | reduced | compact (newly generated keys).
-  evict_pk_page_cache: false # Linux: flush and request eviction of only the PK before proving.
+  key_representation: compact # full | reduced | compact (newly generated keys).
+  evict_pk_page_cache: true # Linux: flush and request eviction of only the PK before proving.
 
 cache:
   # true: reuse compatible artifacts, or generate and cache if missing.

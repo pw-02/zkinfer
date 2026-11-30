@@ -1,0 +1,34 @@
+workload: nano_gpt_2_layers_32_embd
+partitioning:
+  enabled: false
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: streaming
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_concurrent_jobs: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+proving:
+  key_representation: compact
+  evict_pk_page_cache: true
+cache:
+  circuits: true
+  keys: true
+  path: /home/pwatters/project/zkinfer/storage/cache/partition_sweeps/20261129_080757_nano_gpt_2_layers_32_embd_2652081/mono
+resources:
+  coordinator_threads: null
+  prover_threads: null
+resource_model:
+  use_history: false
+  update_history: false
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+output:
+  keep_proofs: false
