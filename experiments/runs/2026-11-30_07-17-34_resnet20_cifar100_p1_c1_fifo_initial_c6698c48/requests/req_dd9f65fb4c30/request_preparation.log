@@ -1,0 +1,912 @@
+INFO:preparation:Preparing request req_dd9f65fb4c30 using split_mode=fixed operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/52 | sub_model_1
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_5e0ffaa464d1e0aa
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+INFO:tract_linalg.x86_64_fma:qmmm_i32: x86_64/avx2 activated
+INFO:tract_linalg.x86_64_fma:found f16c, added fake-f16 and q40-able kernels
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32, sigmoid_f32, tanh_f32: x86_64/fma activated
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32: x86_64/avx512f activated
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+---------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000008104917 | -0.0002746284 | 0.0007917881 | -0.0009572506 | 0.00023826808  | 0.0002746284     | 0.0009572506  | 0             | 0.000000105512015  | 0.00023084471      | 0.001265113            |
++----------------+---------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 38.86s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/52 | circuit cache miss | calibration 38.86s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 1/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/52 | witness ready | 0.65s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 2/52 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_f73a8d4dea7a4a2b
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error    | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.00000087649823 | 0.0000030398369 | 0.000061020255 | -0.000061035156 | 0.000019969908 | 0.0000030398369  | 0.000061035156 | 0             | 0.0000000008119992 | -0.000012760593    | 0.000080288635         |
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 30.59s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/52 | circuit cache miss | calibration 30.59s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 2/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/52 | witness ready | 1.00s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 3/52 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_8625c6d1cc14ef55
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error    | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00001622007 | -0.000068843365 | 0.0005298257 | -0.0007198453 | 0.00012943192  | 0.000068843365   | 0.0007198453  | 0             | 0.000000026398192  | 0.001009103        | 0.0019112758           |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 62.90s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/52 | circuit cache miss | calibration 62.90s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 3/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/52 | witness ready | 1.49s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 4/52 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_eba49c8263aa0234
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000014527886 | 0            | 0.000061005354 | -0.000061035156 | 0.000013883209 | 0                | 0.000061035156 | 0             | 0.000000000561611  | 0.000012822913     | 0.00014493549          |
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 30.64s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/52 | circuit cache miss | calibration 30.64s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 4/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/52 | witness ready | 0.98s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 5/52 | sub_model_5
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_9217cd7ffebed43c
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+-----------------+---------------+----------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error    | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error     | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+-----------------+---------------+----------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| -0.00001825873 | -0.000062182546 | 0.00032797456 | -0.00029358268 | 0.00008967651  | 0.000062182546   | 0.00032797456 | 0.000000014901161 | 0.000000010718836  | -0.0019099317      | 0.004755936            |
++----------------+-----------------+---------------+----------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 64.12s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/52 | circuit cache miss | calibration 64.12s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 5/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/52 | witness ready | 1.45s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 6/52 | sub_model_6
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_32aeb897f0ac0255
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error    | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| -0.000000383342 | -0.000048339367 | 0.000061035156 | -0.000061035156 | 0.00003048052  | 0.000048339367   | 0.000061035156 | 0             | 0.0000000012451289 | 0.00015016187      | 0.00052019226          |
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 25.93s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/52 | circuit cache miss | calibration 25.93s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 6/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/52 | witness ready | 0.86s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 7/52 | sub_model_7
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_879b6c193e800ada
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 30.19s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 7/52 | circuit cache miss | calibration 30.19s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 7/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 7/52 | witness ready | 0.94s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 8/52 | sub_model_8
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_4c292584f22c7126
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+----------------+------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error   | max_error  | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+----------------+------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000032124203 | -0.00015833974 | 0.00077492 | -0.0010014474 | 0.00021567542  | 0.00015833974    | 0.0010014474  | 0             | 0.00000006921217   | 0.0003065136       | 0.0027264596           |
++-----------------+----------------+------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 66.07s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 8/52 | circuit cache miss | calibration 66.07s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 8/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 8/52 | witness ready | 1.41s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 9/52 | sub_model_9
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_ff560dcbe2cb893b
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| mean_error      | median_error | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| 0.0000006190912 | 0            | 0.000061020255 | -0.000061035156 | 0.000017002963 | 0                | 0.000061035156 | 0             | 0.00000000069272893 | -0.00000042027895  | 0.000185657            |
++-----------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 30.39s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 9/52 | circuit cache miss | calibration 30.39s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 9/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 9/52 | witness ready | 0.94s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 10/52 | sub_model_10
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_fe79d66bd25bde66
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error    | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.000000764544 | -0.000039041042 | 0.00047302246 | -0.00038596988 | 0.00006743287  | 0.000039041042   | 0.00047302246 | 0             | 0.000000007758012  | -0.004994068       | 0.006551082            |
++-----------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 69.42s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 10/52 | circuit cache miss | calibration 69.42s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 10/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 10/52 | witness ready | 1.21s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 11/52 | sub_model_11
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_f29578e5b13775f5
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error  | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.00000008301595 | 0.00005197525 | 0.000061035156 | -0.000061035156 | 0.000030622366 | 0.00005197525    | 0.000061035156 | 0             | 0.0000000012464098 | 0.00008497566      | 0.0003428484           |
++------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 27.95s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 11/52 | circuit cache miss | calibration 27.95s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 11/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 11/52 | witness ready | 0.77s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 12/52 | sub_model_12
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_1e07f489742dfea3
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 26.48s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 12/52 | circuit cache miss | calibration 26.48s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 12/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 12/52 | witness ready | 0.86s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 13/52 | sub_model_13
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_52e9b9d25c5a0834
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error    | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00004689506 | -0.000051513314 | 0.0011364818 | -0.0012206733 | 0.00023355139  | 0.000051513314   | 0.0012206733  | 0             | 0.000000087679275  | 0.0008378496       | 0.0062714308           |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 67.26s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 13/52 | circuit cache miss | calibration 67.26s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 13/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 13/52 | witness ready | 1.39s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 14/52 | sub_model_14
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_7a3161e45fbed519
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+----------------+----------------+-----------------+-----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| mean_error        | median_error   | max_error      | min_error       | mean_abs_error  | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-------------------+----------------+----------------+-----------------+-----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| 0.000000072363946 | 0.000044047832 | 0.000060990453 | -0.000061035156 | 0.0000147978635 | 0.000044047832   | 0.000061035156 | 0             | 0.00000000060216604 | 0.00021699368      | 0.00049964857          |
++-------------------+----------------+----------------+-----------------+-----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 31.42s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 14/52 | circuit cache miss | calibration 31.42s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 14/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 14/52 | witness ready | 0.95s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 15/52 | sub_model_15
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_33e9547a96c143a4
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+---------------+--------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error    | min_error  | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+--------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000018863067 | 0.00007942319 | 0.0002901554 | -0.0003068 | 0.00004954627  | 0.00007942319    | 0.0003068     | 0             | 0.000000004127138  | 0.0010579502       | 0.0038175096           |
++----------------+---------------+--------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 64.03s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 15/52 | circuit cache miss | calibration 64.03s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 15/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 15/52 | witness ready | 1.51s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 16/52 | sub_model_16
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_da9cf6e1e6efb6ec
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error    | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000001591161 | -0.000040888786 | 0.000061035156 | -0.000061035156 | 0.000030591473 | 0.000040888786   | 0.000061035156 | 0             | 0.0000000012433514 | 0.00003454747      | 0.00026803592          |
++-----------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 27.67s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 16/52 | circuit cache miss | calibration 27.67s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 16/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 16/52 | witness ready | 0.84s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 17/52 | sub_model_17
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_2b6dab128db9cc7f
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 28.39s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 17/52 | circuit cache miss | calibration 28.39s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 17/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 17/52 | witness ready | 0.91s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 18/52 | sub_model_18
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_35246b7f54993512
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+--------------+--------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error     | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+--------------+--------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| 0.000021011692 | 0.0002117902 | 0.0016804338 | -0.0017181039 | 0.00030004457  | 0.0002117902     | 0.0017181039  | 0.000000014901161 | 0.0000001334565    | -0.0012000778      | 0.015668947            |
++----------------+--------------+--------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 39.56s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 18/52 | circuit cache miss | calibration 39.56s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 18/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 18/52 | witness ready | 0.91s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 19/52 | sub_model_21
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_133304da53b37c82
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+---------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error    | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000007137324 | 0.00007587671 | 0.0006505251 | -0.00040783733 | 0.00007807927  | 0.00007587671    | 0.0006505251  | 0             | 0.000000010495525  | -0.0002661038      | 0.0015815932           |
++----------------+---------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 42.79s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 19/52 | circuit cache miss | calibration 42.79s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 19/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 19/52 | witness ready | 1.10s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 20/52 | sub_model_19
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_787bd29a9616f3a2
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| mean_error        | median_error    | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| -0.00000016857302 | -0.000040963292 | 0.000060990453 | -0.000061035156 | 0.000011672884 | 0.000040963292   | 0.000061035156 | 0             | 0.00000000047187804 | -0.000008055447    | 0.000337036            |
++-------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 16.42s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 20/52 | circuit cache miss | calibration 16.42s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 20/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 20/52 | witness ready | 0.50s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 21/52 | sub_model_20
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_267c9c0e1646a604
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error    | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.0000062271947 | 0.0000045895576 | 0.0006957352 | -0.0007212162 | 0.0001235074   | 0.0000045895576  | 0.0007212162  | 0             | 0.000000025028472  | -0.00030441422     | 0.002261704            |
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 50.01s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 21/52 | circuit cache miss | calibration 50.01s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 21/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 21/52 | witness ready | 1.01s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 22/52 | sub_model_22
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_2b78afb19c85f3e9
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+---------------+---------------+-----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error     | min_error       | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+---------------+-----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00000148863 | 0.00000667572 | 0.00012089312 | -0.000120162964 | 0.0000405693   | 0.00000667572    | 0.00012089312 | 0             | 0.0000000024686961 | -0.00016037378     | 0.00058866054          |
++----------------+---------------+---------------+-----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 14.14s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 22/52 | circuit cache miss | calibration 14.14s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 22/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 22/52 | witness ready | 0.48s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 23/52 | sub_model_23
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_a79f6cb75ff85935
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 16.79s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 23/52 | circuit cache miss | calibration 16.79s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 23/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 23/52 | witness ready | 0.53s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 24/52 | sub_model_24
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_74b4bf98632b4839
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+----------------+--------------+--------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error   | max_error    | min_error    | mean_abs_error | median_abs_error | max_abs_error | min_abs_error     | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+----------------+--------------+--------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| -0.000043038373 | -0.00020289421 | 0.0011336207 | -0.001280725 | 0.0002573861   | 0.00020289421    | 0.001280725   | 0.000000059604645 | 0.00000010740733   | -0.000014102784    | 0.004176786            |
++-----------------+----------------+--------------+--------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 48.32s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 24/52 | circuit cache miss | calibration 48.32s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 24/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 24/52 | witness ready | 1.27s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 25/52 | sub_model_25
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_62e8124b947e79ef
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+--------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| mean_error        | median_error | max_error      | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-------------------+--------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| 0.000000110399924 | 0            | 0.000060930848 | -0.00006097555 | 0.000008255154 | 0                | 0.00006097555 | 0             | 0.00000000033577197 | -0.000050649323    | 0.00023214743          |
++-------------------+--------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 21.32s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 25/52 | circuit cache miss | calibration 21.32s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 25/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 25/52 | witness ready | 0.57s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 26/52 | sub_model_26
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_f5852ea8d4ce4192
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error    | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00001152796 | -0.000048473477 | 0.0005731657 | -0.0005776286 | 0.00008304107  | 0.000048473477   | 0.0005776286  | 0             | 0.000000011666658  | 0.00021804565      | 0.0014194623           |
++----------------+-----------------+--------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 49.17s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 26/52 | circuit cache miss | calibration 49.17s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 26/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 26/52 | witness ready | 0.99s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 27/52 | sub_model_27
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_2269a2a857e6e0d5
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error        | median_error   | max_error      | min_error      | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-------------------+----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| -0.00000024762812 | -0.00003528595 | 0.000061035156 | -0.00006097555 | 0.000030195204 | 0.00003528595    | 0.000061035156 | 0             | 0.0000000012203308 | -0.000076308155    | 0.00031385935          |
++-------------------+----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 16.13s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 27/52 | circuit cache miss | calibration 16.13s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 27/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 27/52 | witness ready | 0.59s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 28/52 | sub_model_28
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_301778aea2d3b9a2
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 17.27s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 28/52 | circuit cache miss | calibration 17.27s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 28/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 28/52 | witness ready | 0.56s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 29/52 | sub_model_29
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_3baeb92675af8f81
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error    | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error    | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| -0.0000029437115 | -0.000045597553 | 0.0013387203 | -0.0013594627 | 0.00031205392  | 0.000045597553   | 0.0013594627  | 0.00000011920929 | 0.00000015039      | 0.00018733008      | 0.004941489            |
++------------------+-----------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 50.90s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 29/52 | circuit cache miss | calibration 50.90s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 29/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 29/52 | witness ready | 1.10s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 30/52 | sub_model_30
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_433936b73b806400
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+--------------+----------------+----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| mean_error        | median_error | max_error      | min_error      | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-------------------+--------------+----------------+----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+| 0.000000020299922 | 0            | 0.000061005354 | -0.00006097555 | 0.000005993563 | 0                | 0.000061005354 | 0             | 0.00000000024259353 | 0.00018112166      | 0.0004288257           |
++-------------------+--------------+----------------+----------------+----------------+------------------+----------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 21.88s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 30/52 | circuit cache miss | calibration 21.88s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 30/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 30/52 | witness ready | 0.63s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 31/52 | sub_model_31
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_31368e173f1f4e1e
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error   | max_error     | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.0000013263782 | 0.000032693148 | 0.00042885542 | -0.0004479885 | 0.00006670646  | 0.000032693148   | 0.0004479885  | 0             | 0.000000007687678  | 0.0003744706       | 0.0015961896           |
++------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 53.64s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 31/52 | circuit cache miss | calibration 53.64s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 31/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 31/52 | witness ready | 1.16s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 32/52 | sub_model_32
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_8472e5eb86940ace
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error   | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.00000041371823 | -0.00005942583 | 0.000061035156 | -0.000061035156 | 0.00003083344  | 0.00005942583    | 0.000061035156 | 0             | 0.0000000012598715 | -0.000035789362    | 0.0004253787           |
++------------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 15.21s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 32/52 | circuit cache miss | calibration 15.21s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 32/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 32/52 | witness ready | 0.55s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 33/52 | sub_model_33
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_3206ed3d82db340f
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 17.26s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 33/52 | circuit cache miss | calibration 17.26s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 33/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 33/52 | witness ready | 0.50s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 34/52 | sub_model_34
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_a83e775c237d7444
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++---------------+---------------+--------------+--------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| mean_error    | median_error  | max_error    | min_error    | mean_abs_error | median_abs_error | max_abs_error | min_abs_error    | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++---------------+---------------+--------------+--------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| 0.00007446079 | -0.0002863109 | 0.0017232001 | -0.001347065 | 0.0003630485   | 0.0002863109     | 0.0017232001  | 0.00000029802322 | 0.00000020611039   | -0.002091586       | 0.00574336             |
++---------------+---------------+--------------+--------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 29.02s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 34/52 | circuit cache miss | calibration 29.02s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 34/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 34/52 | witness ready | 0.62s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 35/52 | sub_model_37
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_b2ba65f2790004fd
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+------------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error     | max_error    | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error    | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+------------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+| -0.000022676635 | -0.0000030994415 | 0.0004580617 | -0.0005270839 | 0.00012291479  | 0.0000030994415  | 0.0005270839  | 0.00000011920929 | 0.000000024064121  | -0.00007413176     | 0.0027882792           |
++-----------------+------------------+--------------+---------------+----------------+------------------+---------------+------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 33.45s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 35/52 | circuit cache miss | calibration 33.45s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 35/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 35/52 | witness ready | 0.76s | logrows=17
+INFO:zkinfer.preparation.progress:Partition 36/52 | sub_model_35
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_82903f03958b6974
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| mean_error      | median_error  | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| 0.0000006288792 | 0.00002002716 | 0.00006097555 | -0.00006070733 | 0.000010164138 | 0.00002002716    | 0.00006097555 | 0             | 0.00000000040974044 | 0.000012450022     | 0.00013740447          |
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 11.09s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 36/52 | circuit cache miss | calibration 11.09s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 36/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 36/52 | witness ready | 0.31s | logrows=17
+INFO:zkinfer.preparation.progress:Partition 37/52 | sub_model_36
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_26eab71ddcfaf357
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error   | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.000020586422 | 0.000043272972 | 0.00074881315 | -0.00065255165 | 0.00015556566  | 0.000043272972   | 0.00074881315 | 0             | 0.00000003825268   | -0.0004123919      | 0.001406734            |
++-----------------+----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 38.56s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 37/52 | circuit cache miss | calibration 38.56s | compilation 0.02s
+INFO:zkinfer.preparation.progress:Partition 37/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 37/52 | witness ready | 1.01s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 38/52 | sub_model_38
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/add_c66992fd0ffd28de
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error        | median_error  | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.000000105737854 | 0.00010967255 | 0.000121593475 | -0.000121712685 | 0.000040567942 | 0.00010967255    | 0.000121712685 | 0             | 0.0000000024575553 | 0.0005105413       | 0.00077458465          |
++-------------------+---------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 10.55s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 38/52 | circuit cache miss | calibration 10.55s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 38/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 38/52 | witness ready | 0.35s | logrows=17
+INFO:zkinfer.preparation.progress:Partition 39/52 | sub_model_39
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_9fcc0b4899a1db92
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error | median_error | max_error | min_error | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0          | 0            | 0         | 0         | 0              | 0                | 0             | 0             | 0                  | 0                  | 0                      |
++------------+--------------+-----------+-----------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 12.41s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 39/52 | circuit cache miss | calibration 12.41s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 39/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 39/52 | witness ready | 0.35s | logrows=17
+INFO:zkinfer.preparation.progress:Partition 40/52 | sub_model_40
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_1e38a845da8d41be
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++----------------+---------------+-------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error   | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error     | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+-------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+| 0.000017612738 | 0.00012053549 | 0.001583159 | -0.0016896129 | 0.00030712385  | 0.00012053549    | 0.0016896129  | 0.000000059604645 | 0.00000015710714   | 0.00027724422      | 0.0027158891           |
++----------------+---------------+-------------+---------------+----------------+------------------+---------------+-------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 36.65s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 40/52 | circuit cache miss | calibration 36.65s | compilation 0.02s
+INFO:zkinfer.preparation.progress:Partition 40/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 40/52 | witness ready | 1.03s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 41/52 | sub_model_41
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/relu_34d0e5a3dc11e1ad
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+-----------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| mean_error        | median_error    | max_error      | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error  | mean_percent_error | mean_abs_percent_error |
++-------------------+-----------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+| -0.00000014480247 | -0.000055402517 | 0.000060796738 | -0.00006097555 | 0.000005148333 | 0.000055402517   | 0.00006097555 | 0             | 0.00000000021159036 | 0.0000095192545    | 0.000095502735         |
++-------------------+-----------------+----------------+----------------+----------------+------------------+---------------+---------------+---------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 12.26s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 41/52 | circuit cache miss | calibration 12.26s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 41/52 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 41/52 | witness ready | 0.37s | logrows=17
+INFO:zkinfer.preparation.progress:Partition 42/52 | sub_model_42
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p1_simplified/conv_da94bfa23a9e76ba
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1

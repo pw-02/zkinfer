@@ -1,0 +1,91 @@
+defaults:
+- _self_
+- override hydra/hydra_logging: disabled
+- override hydra/job_logging: disabled
+coordinator:
+  host: localhost
+  port: 50051
+  grpc_thread_pool_size: 8
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/requests
+  logs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/logs
+  state_db_path: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/.runtime/coordinator_state.sqlite3
+node:
+  node_id: local-node
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/requests
+  logs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/logs
+  runtime_state_dir: storage/node/runtime
+  job_poll_interval_sec: 0.5
+partitioning:
+  enabled: false
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: streaming
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_concurrent_jobs: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+  history_percentile: 0.9
+resources:
+  coordinator_threads: null
+  prover_threads: null
+proving:
+  key_representation: compact
+  evict_pk_page_cache: true
+cache:
+  path: /data/shared/pwatters/project/zkinfer/storage/cache
+  circuits: true
+  keys: true
+resource_model:
+  use_history: false
+  update_history: false
+  path: null
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+verification:
+  srs_dir: srs
+  trusted_vk_manifest: null
+storage:
+  request_path: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7/.runtime/storage/requests
+jobs:
+  max_retries: 1
+heartbeat:
+  interval_sec: 15
+  timeout_sec: 60
+hydra:
+  run:
+    dir: .
+  sweep:
+    dir: .
+  output_subdir: null
+workload: nano_gpt_2_layers_32_embd
+output:
+  keep_proofs: false
+experiment:
+  sweep_id: e176038031e6481b82f0c84a2419d802
+  cache_phase: warm
+  repetition: 2
+suite:
+  workloads:
+  - nano_gpt_2_layers_32_embd
+paths:
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_09-08-20_nano_gpt_2_layers_32_embd_mono_c1_fifo_warm_2_23e001a7
+launch:
+  coordinator_ready_timeout_sec: 30
+  node_startup_delay_sec: 1
+  poll_completion_interval_sec: 5
+workload_definitions:
+  nano_gpt_2_layers_32_embd:
+    name: nano_gpt_2_layers_32_embd
+    onnx_file: experiments/models/nanoGPT/nano_gpt_2_layers_32_embd.onnx
+    input_file: experiments/models/nanoGPT/input_shared.json
+    input_shapes:
+      input:
+      - 1
+      - 64

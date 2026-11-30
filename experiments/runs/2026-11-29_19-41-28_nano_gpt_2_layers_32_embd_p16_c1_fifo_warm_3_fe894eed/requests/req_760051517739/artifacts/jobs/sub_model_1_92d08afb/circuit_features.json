@@ -1,0 +1,980 @@
+{
+  "setup_key": "d20ce8173eebb1148d8a58b7f8ae06908058066efc95cc31fd8ec087363a46b1",
+  "lease_id": "sub_model_1_92d08afb-3ff4c3bc",
+  "profiling_mode": "research",
+  "rayon_num_threads": null,
+  "settings": {
+    "run_args": {
+      "input_scale": 0,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 20,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "num_rows": 654176,
+    "total_assignments": 1308352,
+    "total_const_size": 2519,
+    "total_dynamic_col_size": 2080,
+    "max_dynamic_input_len": 2080,
+    "num_dynamic_lookups": 1,
+    "num_shuffles": 0,
+    "total_shuffle_col_size": 0,
+    "einsum_params": {
+      "equations": [
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "d": 2,
+            "a": 1,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 32,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "b": 64,
+            "c": 32,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "c": 1,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "c": 1,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "d": 2,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "d": 2,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "c": 1,
+            "d": 2,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 1,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "a": 1,
+            "c": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "c": 1,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "b": 64,
+            "a": 1,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "a": 1,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "a": 1,
+            "b": 64,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "c": 32,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "d": 2,
+            "a": 1,
+            "b": 64
+          }
+        ],
+        [
+          "amk,kn->amn",
+          {
+            "k": 32,
+            "a": 1,
+            "n": 32,
+            "m": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "c": 32,
+            "d": 2,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "c": 32,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "c": 32,
+            "a": 1,
+            "b": 64
+          }
+        ],
+        [
+          "amk,kn->amn",
+          {
+            "a": 1,
+            "m": 64,
+            "k": 32,
+            "n": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "a": 1,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "d": 2,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "amk,kn->amn",
+          {
+            "m": 64,
+            "k": 32,
+            "n": 32,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 32,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "c": 32,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "c": 32,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "c": 32,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "a": 1,
+            "c": 32,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "c": 1,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "a": 1,
+            "d": 2,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "d": 2,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "d": 2,
+            "a": 1,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "b": 64,
+            "d": 2,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "a": 1,
+            "d": 8,
+            "e": 2,
+            "c": 4,
+            "b": 64
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "c": 4,
+            "d": 8,
+            "a": 1,
+            "b": 64,
+            "e": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "e": 2,
+            "b": 64,
+            "a": 1,
+            "c": 4,
+            "d": 8
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "b": 64,
+            "a": 1,
+            "c": 4,
+            "d": 8,
+            "e": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "a": 1,
+            "e": 2,
+            "b": 64,
+            "c": 4,
+            "d": 8
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "c": 4,
+            "d": 8,
+            "a": 1,
+            "b": 64,
+            "e": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "d": 2,
+            "b": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "a": 1,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 32,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "b": 64,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "d": 8,
+            "b": 4,
+            "e": 2,
+            "c": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "d": 8,
+            "a": 1,
+            "b": 4,
+            "c": 64,
+            "e": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "c": 8,
+            "d": 64,
+            "e": 2,
+            "a": 1,
+            "b": 4
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "e": 2,
+            "b": 4,
+            "a": 1,
+            "d": 64,
+            "c": 8
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "e": 2,
+            "b": 4,
+            "a": 1,
+            "c": 64,
+            "d": 8
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "d": 8,
+            "c": 64,
+            "e": 2,
+            "a": 1,
+            "b": 4
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 96,
+            "b": 64,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 96
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "b": 64,
+            "a": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 1,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "d": 2,
+            "a": 1,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "b": 64,
+            "c": 32
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "c": 32,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "d": 2,
+            "a": 1,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "b": 64,
+            "a": 1,
+            "d": 2,
+            "c": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "b": 64,
+            "d": 2,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "b": 64,
+            "c": 1,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 1,
+            "a": 1,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "c": 32,
+            "a": 1,
+            "b": 64,
+            "d": 2
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "d": 2,
+            "c": 32,
+            "b": 64
+          }
+        ]
+      ],
+      "total_einsum_col_size": 15660
+    },
+    "model_instance_shapes": [
+      [
+        1,
+        64
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        4,
+        8
+      ],
+      [
+        1,
+        64,
+        4,
+        8
+      ],
+      [
+        1,
+        64,
+        4,
+        8
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        4,
+        64,
+        8
+      ],
+      [
+        1,
+        4,
+        8,
+        64
+      ],
+      [
+        1,
+        4,
+        64,
+        8
+      ],
+      [
+        1,
+        64,
+        96
+      ],
+      [
+        1,
+        64,
+        1
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        1
+      ],
+      [
+        1,
+        64,
+        1
+      ],
+      [
+        1,
+        64,
+        1
+      ],
+      [
+        1,
+        64,
+        32
+      ]
+    ],
+    "model_output_scales": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      18,
+      13,
+      13
+    ],
+    "model_input_scales": [
+      0
+    ],
+    "module_sizes": {
+      "polycommit": [],
+      "poseidon": [
+        0,
+        [
+          0
+        ]
+      ]
+    },
+    "required_lookups": [],
+    "required_range_checks": [
+      [
+        0,
+        16383
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "check_mode": "UNSAFE",
+    "version": "0.0.0",
+    "num_blinding_factors": null,
+    "timestamp": 1796003258159,
+    "input_types": [
+      "TDim"
+    ],
+    "output_types": [
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32",
+      "F32"
+    ]
+  },
+  "halo2": {
+    "blinding_factors": 5,
+    "cs_degree": 6,
+    "k": 20,
+    "minimum_rows": 8,
+    "n": 1048576,
+    "num_advice_columns": 21,
+    "num_challenges": 3,
+    "num_fixed_columns": 25,
+    "num_instance_columns": 1,
+    "num_selectors": 53
+  },
+  "rayon_pool_size": 128
+}

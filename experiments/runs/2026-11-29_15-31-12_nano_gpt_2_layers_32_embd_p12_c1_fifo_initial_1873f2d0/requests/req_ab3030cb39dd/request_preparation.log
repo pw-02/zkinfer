@@ -1,0 +1,183 @@
+INFO:preparation:Preparing request req_ab3030cb39dd using split_mode=fixed operators_per_partition=12 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/8 | sub_model_1
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/gather_add_reducemean_sub_pow_sqrt_div_matmul_split_reshape_285e0e8899528f88
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+INFO:tract_linalg.x86_64_fma:qmmm_i32: x86_64/avx2 activated
+INFO:tract_linalg.x86_64_fma:found f16c, added fake-f16 and q40-able kernels
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32, sigmoid_f32, tanh_f32: x86_64/fma activated
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32: x86_64/avx512f activated
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 0, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error   | max_error  | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error       | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------------+--------------------+--------------------+------------------------+
+| -0.00002996442 | -0.00031673908 | 0.13809943 | -0.15069008 | 0.0025170804   | 0.00031673908    | 0.15069008    | 0.00000000042774018 | 0.000049974602     | 0.01788482         | 0.05010191             |
++----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 29.21s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+WARNING:ezkl:low scale values (<8) may impact precision
+INFO:zkinfer.preparation.progress:Partition 1/8 | circuit cache miss | calibration 29.21s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 1/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/8 | witness ready | 2.67s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 2/8 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/transpose_reshape_matmul_mul_where_softmax_ef7504a15c3eeb7f
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++-------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error        | median_error   | max_error     | min_error     | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00000006541886 | -0.00005134009 | 0.00053951144 | -0.0028681755 | 0.000024854933 | 0.00005134009    | 0.0028681755  | 0             | 0.000000001747396  | 0.100751795        | 0.10730301             |
++-------------------+----------------+---------------+---------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 591.26s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/8 | circuit cache miss | calibration 591.26s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 2/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/8 | witness ready | 21.72s | logrows=22
+INFO:zkinfer.preparation.progress:Partition 3/8 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/add_reducemean_sub_pow_sqrt_div_matmul_mul_a59609f70a7bdce6
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++----------------+----------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error   | max_error | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+----------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000026687327 | -0.00006883865 | 0.1481173 | -0.17303157 | 0.0014159201   | 0.00006883865    | 0.17303157    | 0             | 0.000034131634     | 0.3101138          | 0.3687153              |
++----------------+----------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 98.42s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/8 | circuit cache miss | calibration 98.42s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 3/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/8 | witness ready | 4.68s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 4/8 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/mul_add_tanh_matmul_reducemean_sub_pow_7f9606d7c45b9b67
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error  | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000000585422 | 0.00010433793 | 0.00016299635 | -0.00016451254 | 0.00003395359  | 0.00010433793    | 0.00016451254 | 0             | 0.0000000019328472 | 0.06017801         | 0.0837351              |
++----------------+---------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 102.94s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/8 | circuit cache miss | calibration 102.94s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 4/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/8 | witness ready | 5.13s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 5/8 | sub_model_5
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/add_sqrt_div_matmul_split_reshape_transpose_73a57c9a95f1b428
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++-----------------+---------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error  | max_error  | min_error  | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+---------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.000014383125 | -0.0006051287 | 0.03031087 | -0.0336895 | 0.00075054215  | 0.0006051287     | 0.0336895     | 0             | 0.0000028519162    | -0.006628033       | 0.021627547            |
++-----------------+---------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 388.52s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/8 | circuit cache miss | calibration 388.52s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 5/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/8 | witness ready | 12.10s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 6/8 | sub_model_6
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/mul_where_softmax_matmul_transpose_reshape_add_reducemean_sub_po_c591a5dec401dc7e
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++------------------+-----------------+--------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error    | max_error    | min_error    | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+-----------------+--------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.00000022127551 | 0.0000028163195 | 0.0008313358 | -0.002875626 | 0.000026623258 | 0.0000028163195  | 0.002875626   | 0             | 0.0000000020561892 | 0.13474983         | 0.14718321             |
++------------------+-----------------+--------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 348.30s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/8 | circuit cache miss | calibration 348.30s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 6/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/8 | witness ready | 14.57s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 7/8 | sub_model_7
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/add_sqrt_div_matmul_mul_tanh_32346d1154b1e1c5
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++-----------------+------------------+-------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error     | max_error   | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+------------------+-------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000014806647 | 0.00000030981707 | 0.030292511 | -0.03334737 | 0.0004796945   | 0.00000030981707 | 0.03334737    | 0             | 0.0000016544877    | 0.086464584        | 0.13139433             |
++-----------------+------------------+-------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 117.92s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 7/8 | circuit cache miss | calibration 117.92s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 7/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 7/8 | witness ready | 5.78s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 8/8 | sub_model_8
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p12_simplified/mul_matmul_add_reducemean_sub_pow_sqrt_div_ffc9c09923ffa55d
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++-----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error   | max_error  | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.000000114647 | -0.00000991486 | 0.11917174 | -0.16073132 | 0.0021815153   | 0.00000991486    | 0.16073132    | 0             | 0.00007049861      | 0.010828161        | 0.04340865             |
++-----------------+----------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 89.02s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 8/8 | circuit cache miss | calibration 89.02s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 8/8 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 8/8 | witness ready | 4.33s | logrows=20
+INFO:preparation:Materialized 8 jobs into setup/request storage in 0.007s model + 0.058s input

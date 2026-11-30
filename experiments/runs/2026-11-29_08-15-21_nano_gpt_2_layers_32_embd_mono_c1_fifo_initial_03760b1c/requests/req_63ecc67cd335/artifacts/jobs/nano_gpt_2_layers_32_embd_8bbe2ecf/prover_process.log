@@ -1,0 +1,40 @@
+2026-11-29 08:23:32,503 [INFO] prover-process-nano_gpt_2_layers_32_embd_8bbe2ecf: Prover runtime | pid=2667446 | python=/home/pwatters/project/miniconda3/envs/zk/bin/python | ezkl=/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/site-packages/ezkl/__init__.py | ENABLE_ICICLE_GPU=unset | CUDA_VISIBLE_DEVICES=unset
+2026-11-29 08:23:32,616 [INFO] prover-process-nano_gpt_2_layers_32_embd_8bbe2ecf: Using existing SRS: /data/shared/pwatters/project/zkinfer/srs/kzg23.srs size=1024.00 MB
+2026-11-29 08:23:32,660 [INFO] prover-process-nano_gpt_2_layers_32_embd_8bbe2ecf: PROGRESS: Generating PK/VK
+2026-11-29 08:23:32,668 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-11-29 08:23:43,883 [INFO] ezkl.graph.model: model layout...
+2026-11-29 08:23:43,883 [INFO] ezkl.circuit.table: Generating lookup table exp_8192_2.7182817 without cache
+2026-11-29 08:23:47,222 [INFO] ezkl.circuit.table: Generating lookup table tanh_8192 without cache
+2026-11-29 08:23:50,039 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-11-29 08:23:50,060 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_1 without cache
+2026-11-29 08:23:50,081 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+2026-11-29 08:28:40,357 [INFO] ezkl.pfsys: VK took 306.348
+2026-11-29 08:28:46,566 [INFO] ezkl.graph.model: model layout...
+2026-11-29 08:28:46,568 [INFO] ezkl.circuit.table: Generating lookup table exp_8192_2.7182817 without cache
+2026-11-29 08:28:49,669 [INFO] ezkl.circuit.table: Generating lookup table tanh_8192 without cache
+2026-11-29 08:28:52,471 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-11-29 08:28:52,654 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_1 without cache
+2026-11-29 08:28:52,790 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+2026-11-29 08:35:27,717 [INFO] ezkl.pfsys: PK took 407.359
+2026-11-29 08:35:28,283 [INFO] ezkl.pfsys: done saving verification key ✅
+2026-11-29 08:35:28,283 [INFO] ezkl.pfsys: saving proving key with representation Compact
+2026-11-29 08:35:44,398 [INFO] ezkl.pfsys: done saving proving key ✅
+2026-11-29 08:35:55,315 [INFO] prover-process-nano_gpt_2_layers_32_embd_8bbe2ecf: PROGRESS: Generating proof
+2026-11-29 08:35:57,988 [INFO] prover-process-nano_gpt_2_layers_32_embd_8bbe2ecf: PK page-cache eviction advised: before=None after=None file=15632175205 bytes
+2026-11-29 08:35:57,992 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-11-29 08:35:57,999 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-11-29 08:38:58,423 [INFO] ezkl.pfsys: loaded proving key in 180.420477526s
+2026-11-29 08:38:59,748 [INFO] ezkl.pfsys: proof started...
+2026-11-29 08:39:09,272 [INFO] ezkl.graph.model: model layout...
+2026-11-29 08:39:09,272 [INFO] ezkl.circuit.table: Generating lookup table exp_8192_2.7182817 without cache
+2026-11-29 08:39:11,928 [INFO] ezkl.circuit.table: Generating lookup table tanh_8192 without cache
+2026-11-29 08:39:14,538 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-11-29 08:39:14,538 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_1 without cache
+2026-11-29 08:39:14,538 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+2026-11-29 08:43:00,574 [INFO] ezkl.graph.model: model layout...
+2026-11-29 08:43:00,574 [INFO] ezkl.circuit.table: Generating lookup table exp_8192_2.7182817 without cache
+2026-11-29 08:43:03,214 [INFO] ezkl.circuit.table: Generating lookup table tanh_8192 without cache
+2026-11-29 08:43:05,777 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-11-29 08:43:05,777 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_1 without cache
+2026-11-29 08:43:05,777 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+2026-11-29 08:50:47,843 [INFO] ezkl.pfsys: proof took 708.95

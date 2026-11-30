@@ -1,0 +1,74 @@
+INFO:preparation:Preparing request req_a470edf96d5b using split_mode=fixed operators_per_partition=8 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/12 | sub_model_1
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/gather_add_reducemean_sub_pow_sqrt_div_4c5b9a78008948a3
+INFO:zkinfer.preparation.progress:Partition 1/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 1/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/12 | witness ready | 1.51s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 2/12 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/matmul_split_reshape_transpose_d549c65af86a4a91
+INFO:zkinfer.preparation.progress:Partition 2/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 2/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/12 | witness ready | 1.30s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 3/12 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/matmul_mul_where_softmax_transpose_reshape_f40b88f8b0fc9256
+INFO:zkinfer.preparation.progress:Partition 3/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 3/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/12 | witness ready | 23.10s | logrows=22
+INFO:zkinfer.preparation.progress:Partition 4/12 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/add_reducemean_sub_pow_sqrt_div_3d86e599e13a6563
+INFO:zkinfer.preparation.progress:Partition 4/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 4/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/12 | witness ready | 1.63s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 5/12 | sub_model_5
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/matmul_mul_add_tanh_363548695d353e28
+INFO:zkinfer.preparation.progress:Partition 5/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 5/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/12 | witness ready | 4.74s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 6/12 | sub_model_6
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/add_mul_matmul_reducemean_sub_pow_802d270158a033b8
+INFO:zkinfer.preparation.progress:Partition 6/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 6/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/12 | witness ready | 2.86s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 7/12 | sub_model_7
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/add_sqrt_div_matmul_split_reshape_transpose_45e6ec86951a42cc
+INFO:zkinfer.preparation.progress:Partition 7/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 7/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 7/12 | witness ready | 2.96s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 8/12 | sub_model_8
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/reshape_transpose_matmul_mul_where_softmax_4a5b6d3cec44659a
+INFO:zkinfer.preparation.progress:Partition 8/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 8/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 8/12 | witness ready | 22.72s | logrows=22
+INFO:zkinfer.preparation.progress:Partition 9/12 | sub_model_9
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/transpose_reshape_matmul_add_reducemean_sub_pow_62d6bb9020cf75fd
+INFO:zkinfer.preparation.progress:Partition 9/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 9/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 9/12 | witness ready | 1.98s | logrows=19
+INFO:zkinfer.preparation.progress:Partition 10/12 | sub_model_10
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/add_sqrt_div_matmul_mul_4051e88b2840339f
+INFO:zkinfer.preparation.progress:Partition 10/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 10/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 10/12 | witness ready | 4.18s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 11/12 | sub_model_11
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/add_mul_tanh_matmul_reducemean_508cc2bce77dbb43
+INFO:zkinfer.preparation.progress:Partition 11/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 11/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 11/12 | witness ready | 3.24s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 12/12 | sub_model_12
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/nano_gpt_2_layers_32_embd_8d921401e98080c2/p8_simplified/sub_pow_reducemean_add_sqrt_div_matmul_ddeb2862674833c9
+INFO:zkinfer.preparation.progress:Partition 12/12 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 12/12 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 12/12 | witness ready | 1.66s | logrows=19
+INFO:preparation:Materialized 12 jobs into setup/request storage in 0.009s model + 0.060s input

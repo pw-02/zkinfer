@@ -1,0 +1,169 @@
+{
+  "role": "node",
+  "started_at": "2026-11-30T00:55:25.188306+00:00",
+  "pid": 3256440,
+  "code": {
+    "commit": "133865924f96ec6499eff3337e87cc8dba36ed9c",
+    "dirty": true,
+    "tracked_changes": [
+      "M experiments/config/config.yaml",
+      " M experiments/config/workload/mobilenetv1_cifar10.yaml",
+      " M experiments/config/workload/resnet20_cifar100.yaml",
+      " M experiments/scripts/launch_tmux.sh",
+      " D research/E13_key_materialization/figures/README.md",
+      " D research/E13_key_materialization/results/README.md",
+      " M research/experiment_index.csv",
+      " M useful.txt"
+    ]
+  },
+  "packages": {
+    "ezkl": "0.0.0",
+    "grpcio": "1.80.0",
+    "protobuf": "6.33.6",
+    "hydra-core": "1.3.2"
+  },
+  "resolved_config": {
+    "coordinator": {
+      "host": "localhost",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/logs",
+      "state_db_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/.runtime/coordinator_state.sqlite3"
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/logs",
+      "runtime_state_dir": "storage/node/runtime",
+      "job_poll_interval_sec": 0.5
+    },
+    "partitioning": {
+      "enabled": true,
+      "size": 12,
+      "simplify": true,
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true
+    },
+    "preparation": {
+      "dispatch": "streaming",
+      "workers": 1,
+      "max_pending": 8
+    },
+    "scheduling": {
+      "policy": "fifo",
+      "max_concurrent_jobs": 1,
+      "memory_admission": "disabled",
+      "memory_reserve_gib": 8,
+      "history_percentile": 0.9
+    },
+    "resources": {
+      "coordinator_threads": null,
+      "prover_threads": null
+    },
+    "proving": {
+      "key_representation": "compact",
+      "evict_pk_page_cache": true
+    },
+    "cache": {
+      "path": "/data/shared/pwatters/project/zkinfer/storage/cache",
+      "circuits": true,
+      "keys": true
+    },
+    "resource_model": {
+      "use_history": false,
+      "update_history": false,
+      "path": null
+    },
+    "profiling": {
+      "mode": "research",
+      "sampling_interval_sec": 5
+    },
+    "verification": {
+      "srs_dir": "srs",
+      "trusted_vk_manifest": null
+    },
+    "storage": {
+      "request_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/.runtime/storage/requests"
+    },
+    "jobs": {
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    }
+  },
+  "runtime_config": {
+    "coordinator": {
+      "host": "localhost",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "grpc_max_message_mb": 128,
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/logs",
+      "witness_preparation": "upfront",
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true,
+      "preparation_workers": 1,
+      "preparation_max_pending": 8,
+      "preparation_dispatch": "streaming",
+      "preparation_cache_enabled": true,
+      "rayon_threads": null
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/logs",
+      "job_poll_interval_sec": 0,
+      "resource_sampling_interval_sec": 5.0,
+      "max_concurrent_jobs": 1,
+      "stage_admission": {
+        "enabled": false,
+        "memory_safety_reserve_gb": 8.0,
+        "history_percentile": 0.9,
+        "mode": "stage"
+      },
+      "runtime_state_dir": "/data/shared/pwatters/project/zkinfer/storage/node/runtime",
+      "rayon_threads": null,
+      "key_representation": "compact",
+      "evict_pk_page_cache": true
+    },
+    "request_store": {
+      "backend": "filesystem",
+      "root_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/.runtime/storage/requests",
+      "s3_bucket": null,
+      "s3_prefix": ""
+    },
+    "setup_store": {
+      "enabled": true,
+      "backend": "filesystem",
+      "root_dir": "/data/shared/pwatters/project/zkinfer/storage/cache",
+      "s3_bucket": null,
+      "s3_prefix": "",
+      "resource_profiles_enabled": false,
+      "resource_profiles_root_dir": "/data/shared/pwatters/project/zkinfer/storage/cache",
+      "resource_profiles_update_history": false
+    },
+    "jobs": {
+      "scheduling_policy": "fifo",
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    },
+    "state_store": {
+      "enabled": true,
+      "db_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-11-29_16-55-23_nano_gpt_2_layers_32_embd_p12_c1_fifo_warm_2_a96bac94/.runtime/coordinator_state.sqlite3"
+    },
+    "verification": {
+      "enabled": true,
+      "srs_dir": "/data/shared/pwatters/project/zkinfer/srs",
+      "require_split_chain": false,
+      "write_request_manifest": true,
+      "trusted_vk_manifest": null
+    }
+  },
+  "rayon_num_threads_env": null
+}
