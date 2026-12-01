@@ -56,6 +56,9 @@ class RemoteWorker:
         self.repo = str(ssh.get("repo_dir") or Path.cwd())
         self.python = str(ssh.get("python") or sys.executable)
         self.user = ssh.get("user")
+        self.sync_repo = ssh.get("sync_repo", True)
+        if type(self.sync_repo) is not bool:
+            raise ValueError("ssh.sync_repo must be a boolean")
         if not self.user or not str(self.user).replace("-", "").replace("_", "").isalnum():
             raise ValueError("Set ssh.user to your EC2 login user")
         if not Path(self.repo).is_absolute() or not Path(self.python).is_absolute():
@@ -77,7 +80,18 @@ class RemoteWorker:
         return ["ssh", *self.options, self.target, command]
 
     def check(self, commit):
-        # No checkout mutations, installs or EC2 lifecycle actions.
+        if self.sync_repo:
+            self.logger.info("Synchronizing %s to commit %s", self.name, commit[:12])
+            # Force checkout discards tracked changes and removes untracked files
+            # only where they obstruct checkout. Never run a repository-wide clean.
+            command = " && ".join([
+                f"cd {shlex.quote(self.repo)}",
+                "GIT_TERMINAL_PROMPT=0 git fetch origin",
+                f"git cat-file -e {shlex.quote(commit + '^{commit}')}",
+                f"git checkout --detach --force {shlex.quote(commit)}",
+                f'test "$(git rev-parse HEAD)" = {shlex.quote(commit)}',
+            ])
+            subprocess.run(self.ssh_command(command), check=True, timeout=600)
         command = f"cd {shlex.quote(self.repo)} && test \"$(git rev-parse HEAD)\" = {shlex.quote(commit)} && {shlex.quote(self.python)} -c 'import ezkl, grpc, omegaconf, boto3'"
         subprocess.run(self.ssh_command(command), check=True, timeout=45)
 

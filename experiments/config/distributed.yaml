@@ -28,3 +28,4 @@ ssh:
   repo_dir: null # Absolute checkout path on workers; null = same as coordinator.
   python: null # Absolute zk environment Python; null = same as coordinator.
   identity_file: null # Optional local key path; otherwise use SSH agent/config.
+  sync_repo: true # Force worker checkout to coordinator commit; discard conflicting local files.

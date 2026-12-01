@@ -110,3 +110,17 @@ for S3 request cleanup. Failed runs retain diagnostics. No EC2 lifecycle calls
 are made. SSH disconnection requests worker shutdown; if shutdown is unconfirmed,
 inspect the worker manually. The launcher checks TCP reachability, not a distinct
 worker registration RPC. Live cross-host execution has not yet been validated.
+
+### Worker repository synchronization
+
+`ssh.sync_repo: true` (default) fetches origin and force-checks out the exact
+coordinator commit on each worker in detached HEAD before runtime startup.
+This intentionally discards worker tracked modifications and untracked/ignored
+files or directories obstructing checkout. It does not run git clean, delete
+unrelated caches or reinstall dependencies. Tracked cache or report files are
+subject to normal checkout changes. Keep important worker data outside paths
+tracked by Git. Workers need noninteractive GitHub access and the coordinator
+commit must be available from origin. Set false for check-only behavior.
+Run this only on dedicated, idle workers; do not share a checkout with another
+active experiment. Git fetch or checkout failures not resolved by force
+checkout abort the launch rather than deleting arbitrary files.

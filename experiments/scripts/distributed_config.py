@@ -27,6 +27,8 @@ def load_distributed_config(experiment_path, topology_path=DEFAULT_TOPOLOGY, *,
     allowed = {"coordinator", "nodes", "storage", "ssh"}
     if set(topology) - allowed:
         raise ValueError("distributed.yaml contains only coordinator, nodes, storage and ssh")
+    if type(topology.get("ssh", {}).get("sync_repo", True)) is not bool:
+        raise ValueError("ssh.sync_repo must be a boolean")
     coordinator = topology.coordinator
     if set(coordinator) - {"host", "port"}:
         raise ValueError("Unknown coordinator topology setting")
