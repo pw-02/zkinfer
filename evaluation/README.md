@@ -47,11 +47,8 @@ resolved config, commit, AMI, instance metadata, logs, request/job reports and m
 Use identical SRS files on both hosts, the same checkout and EZKL build. Set
 storage.backend=s3 storage.s3_bucket=YOUR_BUCKET storage.s3_prefix='' and
 proving.key_representation=compact on both processes. Use the coordinator's
-private address for coordinator.host. The default remote cache is
-storage/remote_cache; do not share that directory across machines. Keep
-cache.path=storage/cache to match uploaded objects. Run a small workload first.
-Existing uploaded bundles are read by their metadata; newly published bundles
-use immutable object keys and conditional metadata commits. Do not manually
+private address for coordinator.host. Each machine uses cache.path=storage/cache, with the same relative layout in S3. Run a small workload first.
+Bundles use canonical filenames; a temporary S3 publication lock serializes writers and metadata is committed last. Old object references are still readable. A stale publication lock requires manual recovery after confirming the publisher has stopped. Do not manually
 sync over a live remote cache. Collect worker profiling directories separately
 before running collect_reports. The campaign runner remains gated pending
 end-to-end validation. SRS files must be provisioned separately.

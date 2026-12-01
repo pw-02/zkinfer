@@ -102,10 +102,19 @@ class RequestBuilder:
             started = time.perf_counter()
             model_bytes = partition.model.SerializeToString()
             if remote:
-                local_model = Path(directory) / "model.onnx"
-                local_model.parent.mkdir(parents=True, exist_ok=True)
-                local_model.write_bytes(model_bytes)
-                ref = shared_storage.put_model(model_bytes, partition_path=partition_path(partition)) if (cache_enabled or setup_store.enabled) else shared_storage._put_bytes(model_bytes, os.path.join(shared_storage.requests_root, request.request_id, "models", partition.name + ".onnx"), validate_existing=True)
+                if cache_enabled or setup_store.enabled:
+                    namespace = partition_path(partition)
+                    local_store = SharedStorage("filesystem", local_cache, str(Path(directory) / "requests"))
+                    nodes = getattr(getattr(partition.model, "graph", None), "node", ())
+                    label = "monolithic" if request.split_mode == "none" else "_".join(dict.fromkeys(node.op_type.lower() for node in nodes)) or "partition"
+                    local_store.partition_path(Path(request.onnx_model_path).stem, partition.parent_hash, model_bytes, label,
+                        split_mode=request.split_mode, ops_per_chunk=request.ops_per_chunk, simplify_model=getattr(request, "simplify_model", False))
+                    local_model = Path(local_store.put_model(model_bytes, partition_path=namespace).uri)
+                    ref = shared_storage.put_model(model_bytes, partition_path=namespace)
+                else:
+                    local_model = Path(directory) / "model.onnx"
+                    local_model.write_bytes(model_bytes)
+                    ref = shared_storage._put_bytes(model_bytes, os.path.join(shared_storage.requests_root, request.request_id, "models", partition.name + ".onnx"), validate_existing=True)
                 model_refs[partition.name] = ref
                 total_model_store_time += time.perf_counter() - started
                 return str(local_model)
@@ -174,12 +183,17 @@ class RequestBuilder:
                 def artifact(path, digest=None):
                     if remote:
                         digest = digest or file_digest(path)
+                        prefix = os.path.join(shared_storage.setup_root, namespace)
+                        uri = None
                         if cache_enabled and path.name in ("settings.json", "network.compiled"):
-                            uri = os.path.join(shared_storage.setup_root, namespace, "content", digest, path.name)
-                        else:
-                            uri = os.path.join(shared_storage.requests_root, request.request_id, "prepared", partition_id, digest + "-" + path.name)
-                        if not s3.exists(shared_storage.s3_bucket, uri):
-                            s3.upload_file(str(path), shared_storage.s3_bucket, uri)
+                            from zkinfer.storage.remote_cache import read_metadata
+                            entry = read_metadata(shared_storage.s3_bucket, prefix).get("circuit", {})
+                            if entry.get("sha256", {}).get(path.name) == digest:
+                                uri = entry.get("objects", {}).get(path.name, prefix + "/" + path.name)
+                        if uri is None:
+                            uri = os.path.join(shared_storage.requests_root, request.request_id, "prepared", partition_id, path.name)
+                            if not s3.exists(shared_storage.s3_bucket, uri):
+                                s3.upload_file(str(path), shared_storage.s3_bucket, uri)
                         return ArtifactRef("s3", uri, s3_bucket=shared_storage.s3_bucket, sha256=digest, size_bytes=path.stat().st_size).to_dict()
                     return ArtifactRef(
                         "filesystem", str(path.resolve()),
@@ -246,7 +260,7 @@ class RequestBuilder:
                 if not remote:
                     return Path(shared_storage.setup_root) / partition_path(partition)
                 prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
-                root = local_prefix(local_cache, shared_storage.s3_bucket, prefix)
+                root = local_prefix(local_cache, shared_storage.setup_root, prefix)
                 restore_group(shared_storage.s3_bucket, prefix, root, "circuit",
                               lambda entry: set(entry.get("sha256", {})) == {"settings.json", "network.compiled"})
                 return root
@@ -254,7 +268,7 @@ class RequestBuilder:
             def persist_circuit(partition, part):
                 if remote and cache_enabled:
                     prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
-                    root = local_prefix(local_cache, shared_storage.s3_bucket, prefix)
+                    root = local_prefix(local_cache, shared_storage.setup_root, prefix)
                     info = metadata(root)
                     if info.get("circuit"):
                         publish_bundle(shared_storage.s3_bucket, prefix, info, "circuit",

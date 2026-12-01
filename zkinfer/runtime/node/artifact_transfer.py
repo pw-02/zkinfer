@@ -19,9 +19,10 @@ class ArtifactTransfer:
     SETUP_FILES = ("settings.json", "network.compiled", "pk.json", "vk.json")
     KEY_FILES = ("pk.json", "vk.json")
 
-    def __init__(self, workspace, local_cache=None):
+    def __init__(self, workspace, local_cache=None, remote_root=None):
         self.workspace = Path(workspace)
         self.local_cache = local_cache
+        self.remote_root = remote_root
 
     def materialize(self, ref, filename, reusable=False):
         if ref.is_empty:
@@ -31,12 +32,24 @@ class ArtifactTransfer:
             path = Path(ref.uri)
             copied = 0
         elif ref.backend == "s3":
-            if reusable and self.local_cache and ref.sha256:
-                from zkinfer.storage.remote_cache import fetch_file, local_prefix
-                path = local_prefix(self.local_cache, ref.s3_bucket, "content/" + ref.sha256) / filename
-                with partition_lock(path.parent):
-                    copied = fetch_file(ref.s3_bucket, ref.uri, path, ref.sha256)
-            else:
+            path = None
+            if reusable and self.local_cache and self.remote_root and ref.sha256:
+                from zkinfer.storage.remote_cache import fetch_file, local_prefix, restore_group
+                if ref.uri.startswith(self.remote_root.rstrip("/") + "/"):
+                    candidate = local_prefix(self.local_cache, self.remote_root, ref.uri)
+                    if candidate.name in ("settings.json", "network.compiled"):
+                        prefix = str(Path(ref.uri).parent)
+                        entry, copied = restore_group(ref.s3_bucket, prefix, candidate.parent, "circuit",
+                            lambda info: info.get("sha256", {}).get(candidate.name) == ref.sha256
+                            and set(info.get("sha256", {})) == {"settings.json", "network.compiled"})
+                        if entry:
+                            path = candidate
+                    elif candidate.name == "model.onnx":
+                        with partition_lock(candidate.parent):
+                            if not candidate.exists() or checked_digest(candidate) == ref.sha256:
+                                copied = fetch_file(ref.s3_bucket, ref.uri, candidate, ref.sha256)
+                                path = candidate
+            if path is None:
                 self.workspace.mkdir(parents=True, exist_ok=True)
                 path = self.workspace / filename
                 s3.download_file(ref.s3_bucket, ref.uri, str(path))
@@ -76,12 +89,17 @@ class ArtifactTransfer:
         elif not ref.is_empty and ref.backend == "s3":
             from zkinfer.storage.remote_cache import local_prefix, restore_group
             prefix = str(representation_root(ref.uri, representation))
-            root = local_prefix(self.local_cache, ref.s3_bucket, prefix)
+            root = local_prefix(self.local_cache, self.remote_root, prefix)
             entry, count = restore_group(ref.s3_bucket, prefix, root, "keys",
                 lambda info: info.get("setup_key") == setup_key and info.get("representation") == representation
                 and info.get("srs_sha256") == srs_digest and set(info.get("sha256", {})) == set(files))
             if entry:
                 metrics["bytes_downloaded"] = count
+                if not count:
+                    from zkinfer.storage.remote_cache import publish_bundle
+                    uploaded, _ = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys",
+                                                  {name: root / name for name in files})
+                    metrics["bytes_uploaded"] = uploaded
                 for name in files:
                     path = root / name
                     metrics["paths"][name] = str(path)
@@ -124,7 +142,7 @@ class ArtifactTransfer:
                      "srs_sha256": srs_digest, "circuit_sha256": circuit_hashes}
             count, committed = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys", sources)
             if committed:
-                root = local_prefix(self.local_cache, ref.s3_bucket, prefix)
+                root = local_prefix(self.local_cache, self.remote_root, prefix)
                 with partition_lock(root) as root:
                     info = metadata(root)
                     publish_group(root, info, "keys", entry, sources)

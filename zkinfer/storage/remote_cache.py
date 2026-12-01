@@ -1,12 +1,8 @@
-"""S3 materialization with digest checks and immutable commit markers.
-
-New bundles publish files at unique object keys, then conditionally create
-metadata.json. Existing uploaded filesystem bundles use their original names.
-"""
+"""Mirror the normal partition cache on S3; metadata commits complete groups."""
 import json
 import os
 import tempfile
-import uuid
+import time
 from pathlib import Path
 from zkinfer.storage import s3
 from zkinfer.storage.partition_cache import checked_digest, partition_lock, metadata, matches, save_metadata
@@ -44,6 +40,8 @@ def restore_group(bucket, prefix, local_root, group, expected=None):
             return bool(entry) and (expected is None or expected(entry))
         if compatible(entry) and matches(root, entry.get("sha256", {})):
             return entry, 0
+        if entry and not compatible(entry):
+            return None, 0  # Never overwrite a committed local slot.
         remote = read_metadata(bucket, prefix)
         entry = remote.get(group, {})
         if not compatible(entry):
@@ -55,36 +53,56 @@ def restore_group(bucket, prefix, local_root, group, expected=None):
         for name, digest in hashes.items():
             key = entry.get("objects", {}).get(name, prefix.rstrip("/") + "/" + name)
             count += fetch_file(bucket, key, root / name, digest)
+        entry = dict(entry)
+        entry.pop("objects", None)  # Local metadata describes canonical local files.
         local[group] = entry
         save_metadata(root, local)
         return entry, count
 
 def publish_bundle(bucket, prefix, info, group, sources):
-    """Publish complete bundle with a single conditional metadata commit."""
-    if read_metadata(bucket, prefix).get(group):
-        return 0, False
-    entry = dict(info[group])
-    token = uuid.uuid4().hex
-    objects = {}
-    count = 0
-    for name, source in sources.items():
-        source = Path(source)
-        if checked_digest(source) != entry["sha256"][name]:
-            raise ValueError("Local bundle changed before publication")
-        key = f"{prefix.rstrip('/')}/.objects/{token}/{name}"
-        s3.upload_file(str(source), bucket, key)
-        count += source.stat().st_size
-        objects[name] = key
-    entry["objects"] = objects
-    committed = s3.put_bytes_once(json.dumps({group: entry}, sort_keys=True).encode(),
-                                  bucket, prefix.rstrip("/") + "/metadata.json")
-    if not committed:
-        for key in objects.values():
-            s3.delete_file(bucket, key)
-    return count, committed
+    """Serialize publishers with a temporary S3 lock; commit metadata last.
 
-def local_prefix(cache_root, bucket, prefix):
-    parts = Path(prefix).parts
-    if not bucket or Path(bucket).name != bucket or bucket in (".", "..") or not parts or any(p in ("..", ".", "/") for p in parts):
+    A crashed publisher may leave a lock. Remove it only after confirming
+    the publisher is stopped. Incomplete files are never treated as a hit.
+    """
+    prefix = prefix.rstrip("/")
+    lock = prefix + "/.publish-lock"
+    entry = dict(info[group])
+    entry.pop("objects", None)
+    deadline = time.monotonic() + 120
+    while True:
+        if read_metadata(bucket, prefix).get(group):
+            return 0, False
+        if s3.put_bytes_once(b"publication in progress", bucket, lock):
+            break
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"S3 cache publication lock busy: {lock}")
+        time.sleep(1)
+    try:
+        remote = read_metadata(bucket, prefix)
+        if remote.get(group):
+            return 0, False
+        if remote:
+            raise ValueError(f"Unexpected existing metadata at {prefix}")
+        count = 0
+        for name, source in sources.items():
+            source = Path(source)
+            if checked_digest(source) != entry["sha256"][name]:
+                raise ValueError("Local bundle changed before publication")
+            s3.upload_file(str(source), bucket, prefix + "/" + name)
+            count += source.stat().st_size
+        committed = s3.put_bytes_once(json.dumps({group: entry}, sort_keys=True).encode(),
+                                      bucket, prefix + "/metadata.json")
+        if not committed:
+            raise RuntimeError(f"Concurrent metadata publication at {prefix}")
+        return count, True
+    finally:
+        s3.delete_file(bucket, lock)
+
+def local_prefix(cache_root, remote_root, prefix):
+    """Map S3 cache keys to the same relative path in cache.path."""
+    base = Path(remote_root)
+    path = Path(prefix)
+    if path.is_absolute() or ".." in path.parts or base.is_absolute() or ".." in base.parts:
         raise ValueError("Invalid remote cache prefix")
-    return Path(cache_root) / bucket / Path(*parts)
+    return Path(cache_root) / path.relative_to(base)

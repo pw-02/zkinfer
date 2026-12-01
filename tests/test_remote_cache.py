@@ -16,15 +16,16 @@ class RemoteCacheTests(unittest.TestCase):
         def download(bucket, key, path):
             Path(path).write_bytes(files[key.rsplit("/",1)[-1]])
         with tempfile.TemporaryDirectory() as tmp, patch(
-            "zkinfer.storage.remote_cache.read_metadata", return_value={"keys": entry}
+            "zkinfer.storage.remote_cache.read_metadata", side_effect=lambda bucket, prefix: {"keys": entry} if prefix.endswith("/compact") else {}
         ), patch("zkinfer.storage.remote_cache.s3.download_file", side_effect=download) as dl:
-            transfer = ArtifactTransfer(Path(tmp)/"work", Path(tmp)/"cache")
+            transfer = ArtifactTransfer(Path(tmp)/"work", Path(tmp)/"cache", "storage/cache")
             ref = ArtifactRef("s3", "storage/cache/part", s3_bucket="bucket")
             first = transfer.restore_setup(ref, "setup", tmp, True, "srs", "compact")
             self.assertEqual(first["bytes_downloaded"], 4)
             second = transfer.restore_setup(ref, "setup", tmp, True, "srs", "compact")
             self.assertEqual(second["bytes_downloaded"], 0)
             self.assertEqual(dl.call_count, 2)
+            self.assertEqual(Path(second["paths"]["pk.json"]), Path(tmp)/"cache"/"part"/"compact"/"pk.json")
             self.assertFalse(transfer.restore_setup(ref, "setup", tmp, True, "srs", "full")["paths"])
 
     def test_corrupt_download_rejected(self):

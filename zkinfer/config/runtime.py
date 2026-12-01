@@ -175,7 +175,7 @@ def _resolve_setup_store_config(cfg: DictConfig) -> SetupStoreConfig:
             ),
             s3_bucket=cfg.storage.s3_bucket,
             s3_prefix=full_prefix,
-            local_cache_path=str(_resolve_path(cfg.storage.get("local_cache_path", "storage/remote_cache"))),
+            local_cache_path=str(_resolve_path(setup_path)),
         )
     raise ValueError(f"Unsupported storage.backend: {backend}")
 
