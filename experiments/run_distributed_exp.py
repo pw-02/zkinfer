@@ -21,33 +21,61 @@ from zkinfer.client.api import ZKInferenceClient
 
 
 def submit(cfg, timeout, group=None, on_submitted=None):
-    client = ZKInferenceClient(target=f"{cfg.coordinator.host}:{cfg.coordinator.port}")
+    """Submit one finite burst; do not wait for completion between submissions."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     workload = load_workload_cfg(cfg.suite.workloads[0])
-    request_id = submit_workload(client, cfg, workload)
-    print(f"Submitted request: {request_id}", flush=True)
-    if on_submitted:
-        on_submitted(request_id)
+    count = int(cfg.requests.concurrency)
+    target = f"{cfg.coordinator.host}:{cfg.coordinator.port}"
     deadline = time.monotonic() + timeout
-    previous = None
-    while time.monotonic() < deadline:
+
+    def submit_one():
+        client = ZKInferenceClient(target=target, rpc_timeout=min(30, timeout))
+        return submit_workload(client, cfg, workload)
+
+    requests = []
+    errors = []
+    with ThreadPoolExecutor(max_workers=count) as pool:
+        futures = [pool.submit(submit_one) for _ in range(count)]
+        for future in as_completed(futures):
+            try:
+                request_id = future.result()
+            except Exception as exc:
+                errors.append(str(exc))
+                continue
+            requests.append(request_id)
+            if on_submitted:
+                on_submitted(request_id)
+            print(f"Submitted request: {request_id}", flush=True)
+    if errors:
+        print(f"Submission failures: {len(errors)}/{count}: {'; '.join(errors)}", flush=True)
+
+    client = ZKInferenceClient(target=target, rpc_timeout=min(10, timeout))
+    pending = set(requests)
+    previous = {}
+    outcomes = {}
+    while pending:
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Requests still running: " + ", ".join(sorted(pending)))
         if group is not None:
             group.raise_if_any_failed()
             for process in group.processes:
                 if process.returncode() is not None:
                     raise RuntimeError(f"{process.name} exited before request completion")
-        status = client.get_request_status(request_id)
-        snapshot = (status.status, status.completed_jobs, status.total_jobs,
-                    status.in_progress_jobs, status.failed_jobs)
-        if snapshot != previous:
-            print(f"Request {request_id} | {snapshot[0]} | completed={snapshot[1]}/{snapshot[2]} "
-                  f"| running={snapshot[3]} | failed={snapshot[4]}", flush=True)
-            previous = snapshot
-        if status.status == "completed":
-            return request_id
-        if status.status in ("failed", "unknown"):
-            raise RuntimeError(f"Request {request_id} {status.status}: {status.message}")
-        time.sleep(float(cfg.launch.poll_completion_interval_sec))
-    raise TimeoutError(f"Request {request_id} still running; inspect coordinator before stopping workers")
+        for request_id in sorted(pending):
+            status = client.get_request_status(request_id)
+            snapshot = (status.status, status.completed_jobs, status.total_jobs,
+                        status.in_progress_jobs, status.failed_jobs)
+            if snapshot != previous.get(request_id):
+                print(f"Request {request_id} | {snapshot[0]} | completed={snapshot[1]}/{snapshot[2]} "
+                      f"| running={snapshot[3]} | failed={snapshot[4]}", flush=True)
+                previous[request_id] = snapshot
+            if status.status in ("completed", "failed", "cancelled", "unknown"):
+                outcomes[request_id] = status.status
+                pending.remove(request_id)
+        if pending:
+            time.sleep(min(float(cfg.launch.poll_completion_interval_sec),
+                           max(0, deadline - time.monotonic())))
+    return outcomes, errors
 
 
 def merge_worker_reports(root, workers, request_id):
@@ -58,6 +86,8 @@ def merge_worker_reports(root, workers, request_id):
     with (request / "reports" / "job_report.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     for row in rows:
+        if row["job_status"].upper() != "COMPLETED":
+            continue
         node, job = row["node_id"], row["job_id"]
         if node not in workers:
             raise ValueError(f"Unexpected node in job report: {node}")
@@ -94,6 +124,8 @@ def run_automatic(args, user, cfg, topology, nodes):
     started = []
     requests = []
     success = False
+    outcomes = {}
+    errors = []
     clean = True
     collected = {}
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -115,19 +147,23 @@ def run_automatic(args, user, cfg, topology, nodes):
                          timeout=args.worker_ready_timeout)
         client_cfg = OmegaConf.create(OmegaConf.to_container(cfg, resolve=True))
         client_cfg.coordinator.host = "127.0.0.1"
-        submit(client_cfg, args.timeout, group, requests.append)
+        outcomes, errors = submit(client_cfg, args.timeout, group, requests.append)
         # Terminal status can precede final report writes.
         deadline = time.monotonic() + 60
         required = ("request_report.csv", "job_report.csv", "cache_report.csv", "transfer_overhead_report.csv")
         while time.monotonic() < deadline:
             group.raise_if_any_failed()
-            reports = root / "requests" / requests[0] / "reports"
-            if all((reports / name).is_file() and (reports / name).stat().st_size for name in required):
+            completed = [rid for rid, status in outcomes.items() if status == "completed"]
+            if all((root / "requests" / rid / "reports" / name).is_file()
+                   and (root / "requests" / rid / "reports" / name).stat().st_size
+                   for rid in completed for name in required):
                 break
             time.sleep(.5)
         else:
             raise TimeoutError("Final coordinator reports missing")
-        success = True
+        success = not errors and all(status == "completed" for status in outcomes.values())
+        if not success:
+            logger.warning("Burst incomplete | outcomes=%s | submission errors=%s", outcomes, errors)
     finally:
         try:
             # Stop workers before coordinator; collect even after failed runs.
@@ -138,10 +174,16 @@ def run_automatic(args, user, cfg, topology, nodes):
                 except Exception:
                     logger.exception("Cannot retrieve worker %s reports", worker.name)
                     clean = False
+            if clean and outcomes:
+                for request_id, status in outcomes.items():
+                    if status == "completed":
+                        merge_worker_reports(root, collected, request_id)
+                if any(status == "completed" for status in outcomes.values()):
+                    collect(root)
+            if outcomes or errors:
+                from experiments.scripts.burst_report import write_burst_report
+                write_burst_report(root, cfg, outcomes, errors, len(nodes))
             if success and clean:
-                for request_id in requests:
-                    merge_worker_reports(root, collected, request_id)
-                collect(root)
                 cleanup_request_store(cfg, logger, requests)
                 logger.info("Distributed experiment completed: %s", root)
             else:
@@ -150,6 +192,8 @@ def run_automatic(args, user, cfg, topology, nodes):
             active_log.close()
     if not clean:
         raise RuntimeError("Distributed shutdown or report retrieval failed")
+    if not success:
+        raise RuntimeError("Distributed burst did not complete successfully; inspect retained reports")
 
 
 def main():
@@ -201,7 +245,9 @@ def main():
 
     if args.role == "submit":
         logging.basicConfig(level=logging.INFO)
-        submit(cfg, args.timeout)
+        outcomes, errors = submit(cfg, args.timeout)
+        if errors or any(status != "completed" for status in outcomes.values()):
+            raise RuntimeError("Burst did not complete successfully")
     elif args.role == "collect":
         from zkinfer.profiling.collect_reports import collect
         for report, count in collect(root):

@@ -23,8 +23,10 @@ class ZKInferenceClient:
         target: str,
         grpc_max_message_mb: int = 64,
         logger: Optional[logging.Logger] = None,
+        rpc_timeout: Optional[float] = None,
     ):
         self.target = target
+        self.rpc_timeout = rpc_timeout
         self.grpc_max_message_bytes = grpc_max_message_mb * 1024 * 1024
         self.logger = logger or logging.getLogger(__name__)
 
@@ -69,7 +71,7 @@ class ZKInferenceClient:
                     ops_per_chunk=ops_per_chunk,
                     simplify_model=simplify_model,
                     input_shapes=input_shapes_payload,
-                )
+                ), timeout=self.rpc_timeout
             )
 
         if not response.request_id:
@@ -84,4 +86,4 @@ class ZKInferenceClient:
     def get_request_status(self, request_id: str):
         with self._channel() as channel:
             stub = pb_grpc.ZKJobServiceStub(channel)
-            return stub.GetRequestStatus(pb.RequestStatusRequest(request_id=request_id))
+            return stub.GetRequestStatus(pb.RequestStatusRequest(request_id=request_id), timeout=self.rpc_timeout)

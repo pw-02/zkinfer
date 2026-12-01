@@ -74,6 +74,7 @@ def _validate(user: DictConfig) -> None:
         raise ValueError("partitioning.max_propagated_scale must be in [0, 62]")
     _boolean(user.partitioning.get("allow_boundary_rescale", True),
              "partitioning.allow_boundary_rescale")
+    _positive_int(user.get("requests", {}).get("concurrency", 1), "requests.concurrency")
     preparation = user.get("preparation", {})
     _choice(preparation.get("dispatch", "batch"), "preparation.dispatch", ("batch", "streaming"))
     _positive_int(preparation.get("workers", 1), "preparation.workers")
@@ -140,6 +141,8 @@ def make_run_name(
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", unique):
         raise ValueError("Invalid run suffix")
     parts = [timestamp, user.workload, partition, concurrency, policy]
+    if user.get("requests", {}).get("concurrency", 1) != 1:
+        parts.append(f"r{user.requests.concurrency}")
     experiment = user.get("experiment")
     if experiment is not None:
         parts.append("initial" if experiment.cache_phase == "initial"
@@ -160,6 +163,10 @@ def load_config(
         user.workload = workload
     if "simplify" not in user.partitioning:
         user.partitioning.simplify = True
+    if "requests" not in user:
+        user.requests = {"concurrency": 1}
+    elif "concurrency" not in user.requests:
+        user.requests.concurrency = 1
     _validate(user)
 
     defaults = OmegaConf.load(CONFIG_DIR.parents[1] / "zkinfer/config/config.yaml")
