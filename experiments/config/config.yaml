@@ -17,7 +17,7 @@ partitioning:
   allow_boundary_rescale: true
 
 preparation:
-  dispatch: streaming # batch | streaming
+  dispatch: batch # batch | streaming
   workers: 1 # Concurrent request preparations; independent of proof workers.
   max_pending: 8 # Waiting preparations; reject new requests when full.
 

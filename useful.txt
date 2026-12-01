@@ -22,3 +22,6 @@ aws s3 sync storage/cache/ "s3://${BUCKET}/storage/cache/" \
 
 ssh -i ~/.ssh/zkinfer_workers_v2 \
     ubuntu@172.31.89.234 hostname
+
+
+python -m experiments.run_distributed_exp
