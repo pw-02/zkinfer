@@ -509,7 +509,7 @@ class NodeSupervisor:
                              result.metrics.get("prover_subprocess_wall_time(s)", 0.0))
             setup_publish_metrics = {}
             if local_task.publish_keys:
-                transfer = ArtifactTransfer(tmp_dir / "transfer", self.cfg.setup_store.local_cache_path)
+                transfer = ArtifactTransfer(tmp_dir / "transfer", getattr(self.cfg.setup_store, "local_cache_path", None))
                 from zkinfer.storage.partition_cache import checked_digest
                 circuit_hashes = None
                 if local_task.prepared_settings_path and local_task.prepared_compiled_path:
@@ -611,8 +611,8 @@ class NodeSupervisor:
             directory.mkdir(parents=True, exist_ok=True)
 
         setup_key = lease.setup_key or lease.job_id
-        transfer = ArtifactTransfer(tmp_dir / "transfer", self.cfg.setup_store.local_cache_path)
-        model_path, model_metrics = transfer.materialize(from_pb_artifact(lease.model), "model.onnx")
+        transfer = ArtifactTransfer(tmp_dir / "transfer", getattr(self.cfg.setup_store, "local_cache_path", None))
+        model_path, model_metrics = transfer.materialize(from_pb_artifact(lease.model), "model.onnx", reusable=self.cfg.setup_store.enabled or getattr(self.cfg.setup_store, "local_cache_path", None) is not None)
         input_path, input_metrics = transfer.materialize(from_pb_artifact(lease.input), "input.json")
         model_materialize_time_s = float(model_metrics["materialize_time(s)"])
         input_materialize_time_s = float(input_metrics["materialize_time(s)"])
@@ -641,7 +641,7 @@ class NodeSupervisor:
                 ref = ArtifactRef.from_dict(descriptor[name])
                 if ref.is_empty or not ref.sha256 or ref.backend not in ("filesystem", "s3"):
                     raise ValueError(f"Unbound prepared artifact: {name}")
-                paths[name], prepared_metrics[name] = transfer.materialize(ref, name)
+                paths[name], prepared_metrics[name] = transfer.materialize(ref, name, reusable=name != "witness" and descriptor.get("circuit_cache_enabled", False))
             prepared_settings_path = paths["settings"]
             prepared_compiled_path = paths["compiled"]
             prepared_witness_path = paths["witness"]
@@ -661,7 +661,7 @@ class NodeSupervisor:
                         from zkinfer.storage.remote_cache import local_prefix, read_metadata
                         prefix = str(representation_root(setup_ref.uri, self.cfg.node.key_representation))
                         if not read_metadata(setup_ref.s3_bucket, prefix).get("keys"):
-                            root = local_prefix(self.cfg.setup_store.local_cache_path, setup_ref.s3_bucket, prefix)
+                            root = local_prefix(getattr(self.cfg.setup_store, "local_cache_path", None), setup_ref.s3_bucket, prefix)
                             root.mkdir(parents=True, exist_ok=True)
                             setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
                             publish_keys = True

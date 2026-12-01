@@ -699,6 +699,7 @@ class ProverTaskRunner:
             "transfer_setup_bytes_downloaded": int(
                 setup.get("bytes_downloaded", 0) or 0
             ),
+            "transfer_prepared_bytes_downloaded": sum(int(m.get("bytes_downloaded", 0)) for m in (metrics.get("prepared", {}) or {}).values()),
             "transfer_shared_bytes_referenced": sum(int(m.get("bytes_referenced", 0)) for m in (model, input_metrics, setup, *(metrics.get("prepared", {}) or {}).values())),
             "transfer_setup_restore_time(s)": float(
                 setup.get("restore_time(s)", 0.0) or 0.0

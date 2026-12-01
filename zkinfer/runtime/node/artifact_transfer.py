@@ -23,7 +23,7 @@ class ArtifactTransfer:
         self.workspace = Path(workspace)
         self.local_cache = local_cache
 
-    def materialize(self, ref, filename):
+    def materialize(self, ref, filename, reusable=False):
         if ref.is_empty:
             raise ValueError("Cannot materialize empty artifact")
         started = time.perf_counter()
@@ -31,10 +31,16 @@ class ArtifactTransfer:
             path = Path(ref.uri)
             copied = 0
         elif ref.backend == "s3":
-            self.workspace.mkdir(parents=True, exist_ok=True)
-            path = self.workspace / filename
-            s3.download_file(ref.s3_bucket, ref.uri, str(path))
-            copied = path.stat().st_size
+            if reusable and self.local_cache and ref.sha256:
+                from zkinfer.storage.remote_cache import fetch_file, local_prefix
+                path = local_prefix(self.local_cache, ref.s3_bucket, "content/" + ref.sha256) / filename
+                with partition_lock(path.parent):
+                    copied = fetch_file(ref.s3_bucket, ref.uri, path, ref.sha256)
+            else:
+                self.workspace.mkdir(parents=True, exist_ok=True)
+                path = self.workspace / filename
+                s3.download_file(ref.s3_bucket, ref.uri, str(path))
+                copied = path.stat().st_size
         else:
             raise ValueError(f"Unsupported backend: {ref.backend}")
         size = path.stat().st_size

@@ -85,6 +85,6 @@ def publish_bundle(bucket, prefix, info, group, sources):
 
 def local_prefix(cache_root, bucket, prefix):
     parts = Path(prefix).parts
-    if not parts or any(p in ("..", ".", "/") for p in parts):
+    if not bucket or Path(bucket).name != bucket or bucket in (".", "..") or not parts or any(p in ("..", ".", "/") for p in parts):
         raise ValueError("Invalid remote cache prefix")
     return Path(cache_root) / bucket / Path(*parts)

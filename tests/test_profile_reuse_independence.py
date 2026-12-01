@@ -162,7 +162,7 @@ class ProfileIndependenceTests(unittest.TestCase):
         )
         ns = dict(time=time, shutil=shutil, Path=Path, copy_run_metadata=lambda *a: None,
                   from_pb_artifact=lambda value: value,
-                  ArtifactTransfer=lambda workspace: transfer,
+                  ArtifactTransfer=lambda workspace, *args: transfer,
                   LocalProverTask=lambda **kw: SimpleNamespace(**kw))
         exec(compile(ast.Module(body=[method], type_ignores=[]), "supervisor", "exec",
                      flags=__future__.annotations.compiler_flag), ns)

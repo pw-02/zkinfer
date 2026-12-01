@@ -41,3 +41,17 @@ The CLI refuses paid execution until integration is complete. AWS helpers are un
 against live AWS. Do not launch a campaign with them yet. No AWS resources are created
 by dry-run. Keep reusable artifact storage independent of campaign IDs. Save per-trial
 resolved config, commit, AMI, instance metadata, logs, request/job reports and metrics.
+
+## S3 runtime smoke test
+
+Use identical SRS files on both hosts, the same checkout and EZKL build. Set
+storage.backend=s3 storage.s3_bucket=YOUR_BUCKET storage.s3_prefix='' and
+proving.key_representation=compact on both processes. Use the coordinator's
+private address for coordinator.host. The default remote cache is
+storage/remote_cache; do not share that directory across machines. Keep
+cache.path=storage/cache to match uploaded objects. Run a small workload first.
+Existing uploaded bundles are read by their metadata; newly published bundles
+use immutable object keys and conditional metadata commits. Do not manually
+sync over a live remote cache. Collect worker profiling directories separately
+before running collect_reports. The campaign runner remains gated pending
+end-to-end validation. SRS files must be provisioned separately.

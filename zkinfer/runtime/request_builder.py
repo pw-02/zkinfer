@@ -67,7 +67,7 @@ class RequestBuilder:
 
         cache_enabled = (setup_store.enabled if self.preparation_cache_enabled is None
                          else self.preparation_cache_enabled)
-        remote = shared_storage.backend == "s3"
+        remote = getattr(shared_storage, "backend", "filesystem") == "s3"
         if remote:
             from zkinfer.storage.remote_cache import local_prefix, restore_group, publish_bundle
             from zkinfer.storage import s3
@@ -174,7 +174,10 @@ class RequestBuilder:
                 def artifact(path, digest=None):
                     if remote:
                         digest = digest or file_digest(path)
-                        uri = os.path.join(shared_storage.requests_root, request.request_id, "prepared", partition_id, digest + "-" + path.name)
+                        if cache_enabled and path.name in ("settings.json", "network.compiled"):
+                            uri = os.path.join(shared_storage.setup_root, namespace, "content", digest, path.name)
+                        else:
+                            uri = os.path.join(shared_storage.requests_root, request.request_id, "prepared", partition_id, digest + "-" + path.name)
                         if not s3.exists(shared_storage.s3_bucket, uri):
                             s3.upload_file(str(path), shared_storage.s3_bucket, uri)
                         return ArtifactRef("s3", uri, s3_bucket=shared_storage.s3_bucket, sha256=digest, size_bytes=path.stat().st_size).to_dict()
@@ -185,6 +188,7 @@ class RequestBuilder:
 
                 input_data = {
                     "kind": PREPARED_INPUT_KIND,
+                    "circuit_cache_enabled": cache_enabled,
                     "request_id": request.request_id,
                     "partition_name": partition.name,
                     "setup_key": setup_key,
