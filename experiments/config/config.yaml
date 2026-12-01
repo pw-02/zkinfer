@@ -5,7 +5,7 @@ workload: mlp_2_layers_128_width
  # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
 
 partitioning:
-  enabled: false # false proves the entire model as one job.
+  enabled: true # false proves the entire model as one job.
   size: 1 # Number of consecutive ONNX operators per partition.
   simplify: true
   # Fixed-point scale propagation cap; 0 means positive incoming scales use local calibration.

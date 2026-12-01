@@ -18,3 +18,7 @@ aws s3 sync storage/cache/ "s3://${BUCKET}/storage/cache/" \
     --exclude "*/.lock" \
     --exclude "*/.circuit-*/*" \
     --exclude "*/.keys-*/*"
+
+
+ssh -i ~/.ssh/zkinfer_workers_v2 \
+    ubuntu@172.31.89.234 hostname
