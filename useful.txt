@@ -25,3 +25,10 @@ ssh -i ~/.ssh/zkinfer_workers_v2 \
 
 
 python -m experiments.run_distributed_exp
+
+
+git config --global credential.helper store
+
+git add experiments/runs/ experiments/config/config.yaml && \
+git commit -m "Update serving experiment results" && \
+git pull --rebase && git push
