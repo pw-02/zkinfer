@@ -72,9 +72,16 @@ class SharedStorage:
         if simplify_model:
             configuration += "_simplified"
         partition_hash = hashlib.sha256(model_bytes).hexdigest()
-        if self.backend != "filesystem":
-            return os.path.join(f"{slug(model_name)}_{parent_hash}", configuration,
-                                f"{slug(operator_label)}_{partition_hash}")
+        if self.backend == "s3":
+            parent = f"{slug(model_name)}_{parent_hash[:16]}"
+            child = f"{slug(operator_label)}_{partition_hash[:16]}"
+            relative = os.path.join(parent, configuration, child)
+            if bind:
+                for location, digest in ((parent, parent_hash), (relative, partition_hash)):
+                    self._put_bytes((digest + "\n").encode("ascii"),
+                        os.path.join(self.setup_root, location, ".identity.sha256"),
+                        validate_existing=True)
+            return relative
 
         from zkinfer.storage.partition_cache import partition_lock
 
@@ -98,7 +105,7 @@ class SharedStorage:
         root = self.setup_root
         if partition_path is not None:
             root = os.path.join(root, *[_component(part) for part in partition_path.split("/")])
-        if partition_path is not None and self.backend == "filesystem":
+        if partition_path is not None:
             return self.prefix_ref(root)
         return self.prefix_ref(os.path.join(root, _component(setup_key)))
 
@@ -173,7 +180,9 @@ class SharedStorage:
             if validate_existing and hashlib.sha256(s3.get_bytes(self.s3_bucket, uri)).hexdigest() != digest:
                 raise ValueError(f"Immutable storage object has different content: {uri}")
         else:
-            s3.put_bytes(data, self.s3_bucket, uri)
+            if not s3.put_bytes_once(data, self.s3_bucket, uri):
+                if validate_existing and hashlib.sha256(s3.get_bytes(self.s3_bucket, uri)).hexdigest() != digest:
+                    raise ValueError(f"Immutable storage object has different content: {uri}")
         return ArtifactRef(
             self.backend, uri, s3_bucket=self.s3_bucket, sha256=digest, size_bytes=len(data),
         )

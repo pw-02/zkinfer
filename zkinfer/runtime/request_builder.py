@@ -67,6 +67,15 @@ class RequestBuilder:
 
         cache_enabled = (setup_store.enabled if self.preparation_cache_enabled is None
                          else self.preparation_cache_enabled)
+        remote = shared_storage.backend == "s3"
+        if remote:
+            from zkinfer.storage.remote_cache import local_prefix, restore_group, publish_bundle
+            from zkinfer.storage import s3
+            from zkinfer.storage.partition_cache import metadata
+            from zkinfer.storage.shared_store import sha256_file
+            local_cache = setup_store.local_cache_path
+            if not local_cache:
+                raise ValueError("S3 preparation requires a local cache path")
         model_refs = {}
         namespaces = {}
 
@@ -92,6 +101,14 @@ class RequestBuilder:
             nonlocal total_model_store_time
             started = time.perf_counter()
             model_bytes = partition.model.SerializeToString()
+            if remote:
+                local_model = Path(directory) / "model.onnx"
+                local_model.parent.mkdir(parents=True, exist_ok=True)
+                local_model.write_bytes(model_bytes)
+                ref = shared_storage.put_model(model_bytes, partition_path=partition_path(partition)) if (cache_enabled or setup_store.enabled) else shared_storage._put_bytes(model_bytes, os.path.join(shared_storage.requests_root, request.request_id, "models", partition.name + ".onnx"), validate_existing=True)
+                model_refs[partition.name] = ref
+                total_model_store_time += time.perf_counter() - started
+                return str(local_model)
             if cache_enabled or setup_store.enabled:
                 ref = shared_storage.put_model(model_bytes, partition_path=partition_path(partition))
             else:
@@ -155,6 +172,12 @@ class RequestBuilder:
                 from zkinfer.backends.ezkl.preparation import PREPARED_INPUT_KIND, file_digest
 
                 def artifact(path, digest=None):
+                    if remote:
+                        digest = digest or file_digest(path)
+                        uri = os.path.join(shared_storage.requests_root, request.request_id, "prepared", partition_id, digest + "-" + path.name)
+                        if not s3.exists(shared_storage.s3_bucket, uri):
+                            s3.upload_file(str(path), shared_storage.s3_bucket, uri)
+                        return ArtifactRef("s3", uri, s3_bucket=shared_storage.s3_bucket, sha256=digest, size_bytes=path.stat().st_size).to_dict()
                     return ArtifactRef(
                         "filesystem", str(path.resolve()),
                         sha256=digest or file_digest(path), size_bytes=path.stat().st_size,
@@ -207,26 +230,45 @@ class RequestBuilder:
         request.preparation_metrics["preparation_dispatch"] = "streaming" if on_job_ready else "batch"
         request.preparation_metrics["witness_preparation_mode"] = self.witness_preparation
         if self.witness_preparation == "upfront":
-            if transfer_only or shared_storage.backend != "filesystem" or setup_store.backend != "filesystem":
-                raise ValueError("Upfront preparation requires filesystem proving storage")
+            if transfer_only:
+                raise ValueError("Upfront preparation requires proving storage")
             from zkinfer.backends.ezkl.preparation import prepare_partitions
             import resource
             started = time.perf_counter()
             publication_s = 0.0
             by_name = {part.name: (index, part) for index, part in enumerate(materialized_partitions)}
 
+            def circuit_root(partition):
+                if not remote:
+                    return Path(shared_storage.setup_root) / partition_path(partition)
+                prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
+                root = local_prefix(local_cache, shared_storage.s3_bucket, prefix)
+                restore_group(shared_storage.s3_bucket, prefix, root, "circuit",
+                              lambda entry: set(entry.get("sha256", {})) == {"settings.json", "network.compiled"})
+                return root
+
+            def persist_circuit(partition, part):
+                if remote and cache_enabled:
+                    prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
+                    root = local_prefix(local_cache, shared_storage.s3_bucket, prefix)
+                    info = metadata(root)
+                    if info.get("circuit"):
+                        publish_bundle(shared_storage.s3_bucket, prefix, info, "circuit",
+                                       {name: root / name for name in ("settings.json", "network.compiled")})
+
             def publish_prepared(part):
                 nonlocal publication_s
                 index, partition = by_name[part.name]
                 publish_started = time.perf_counter()
+                persist_circuit(partition, part)
                 materialize_job(index, partition, part)
                 publication_s += time.perf_counter() - publish_started
 
             prepared = prepare_partitions(
                 materialized_partitions,
-                Path(shared_storage.requests_root) / request.request_id / "prepared",
-                cache_root=(Path(shared_storage.setup_root) if cache_enabled else None),
-                cache_root_for_partition=(lambda part: Path(shared_storage.setup_root) / partition_path(part)) if cache_enabled else None,
+                (Path(request.run_dir) / "prepared" if remote else Path(shared_storage.requests_root) / request.request_id / "prepared"),
+                cache_root=(Path(local_cache if remote else shared_storage.setup_root) if cache_enabled else None),
+                cache_root_for_partition=circuit_root if cache_enabled else None,
                 model_path_for_partition=model_path_for_partition,
                 max_propagated_scale=self.max_propagated_scale,
                 allow_rescale=self.allow_boundary_rescale,
@@ -248,6 +290,8 @@ class RequestBuilder:
 
         if not (self.witness_preparation == "upfront" and on_job_ready is not None):
             for index, partition in enumerate(materialized_partitions):
+                if remote and partition.name in prepared:
+                    persist_circuit(partition, prepared[partition.name])
                 materialize_job(index, partition, prepared.get(partition.name))
 
         request.preparation_metrics["artifact_model_store_time(s)"] = total_model_store_time

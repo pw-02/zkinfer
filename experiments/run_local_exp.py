@@ -306,6 +306,14 @@ def cleanup_request_store(
         logger.info("Keeping canonical request inputs and proof outputs after experiment run")
         return
 
+    if cfg.storage.get("backend", "filesystem") == "s3":
+        from zkinfer.storage.s3 import delete_prefix
+        prefix = "/".join(p.strip("/") for p in (str(cfg.storage.get("s3_prefix", "")), str(cfg.storage.request_path)) if p.strip("/"))
+        for request_id in set(request_ids):
+            if not request_id or Path(request_id).name != request_id or request_id in {".", ".."}:
+                raise ValueError("Invalid request ID for cleanup")
+            delete_prefix(cfg.storage.s3_bucket, f"{prefix}/{request_id}/")
+        return
     request_root = Path(str(cfg.storage.request_path)).resolve()
     protected = [
         Path(str(cfg.cache.path)).resolve(),

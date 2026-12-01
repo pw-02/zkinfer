@@ -163,15 +163,25 @@ class RuntimeVerifier:
             "key_trust": "pinned" if self.trusted_vk_manifest else "trusted_workers",
         }
         error = ""
+        with tempfile.TemporaryDirectory(prefix="zkinfer_remote_verify_") as remote_tmp:
+            return self._verify_prepared_request_materialized(request, remote_tmp)
+
+    def _verify_prepared_request_materialized(self, request, remote_tmp):
+        from zkinfer.backends.ezkl.preparation import (PREPARED_INPUT_KIND, TensorSpec, check_public_graph, file_digest, public_tensors, read_json)
+        from zkinfer.runtime.data_plane import ArtifactRef
+        started = time.perf_counter()
+        reports = []
+        split_report = {"valid": False, "method": "exact_public_with_deterministic_rescaling", "key_trust": "pinned" if self.trusted_vk_manifest else "trusted_workers"}
+        error = ""
         try:
             pins = read_json(self.trusted_vk_manifest) if self.trusted_vk_manifest else None
             graph = {}
             seen_jobs = set()
 
             def checked_ref(ref):
-                if ref.backend != "filesystem" or not ref.sha256:
-                    raise ValueError("Missing trusted filesystem artifact digest")
-                path = Path(ref.uri)
+                if not ref.sha256:
+                    raise ValueError("Missing trusted artifact digest")
+                path = self._materialize(ref.backend, ref.s3_bucket, ref.uri, Path(remote_tmp) / ref.sha256)
                 if file_digest(path) != ref.sha256:
                     raise ValueError(f"Trusted artifact hash mismatch: {path}")
                 return path
@@ -195,7 +205,7 @@ class RuntimeVerifier:
                     bundle.request_id != request.request_id
                     or bundle.job_id != job.job_id
                     or bundle.setup_key != job.artifact_key
-                    or bundle.backend != "filesystem"
+                    or bundle.backend not in ("filesystem", "s3")
                 ):
                     raise ValueError("Proof artifact manifest does not match scheduled job")
                 descriptor = read_json(checked_ref(job.input_ref))
@@ -213,16 +223,20 @@ class RuntimeVerifier:
                     proof_path = directory / "proof.pf"
                     settings_path = directory / "settings.json"
                     vk_path = directory / "vk.json"
-                    shutil.copyfile(bundle.proof_path, proof_path)
+                    source = self._materialize(bundle.backend, bundle.s3_bucket, bundle.proof_path, proof_path)
+                    if source != proof_path:
+                        shutil.copyfile(source, proof_path)
                     shutil.copyfile(settings_source, settings_path)
-                    shutil.copyfile(bundle.vk_path, vk_path)
+                    source = self._materialize(bundle.backend, bundle.s3_bucket, bundle.vk_path, vk_path)
+                    if source != vk_path:
+                        shutil.copyfile(source, vk_path)
                     if pins is not None:
                         expected_vk = pins.get(job.artifact_key)
                         if not expected_vk or file_digest(vk_path) != expected_vk:
                             raise ValueError(f"Untrusted verification key for {job.artifact_key}")
                     checked_bundle = replace(
                         bundle, proof_path=str(proof_path), settings_path=str(settings_path),
-                        vk_path=str(vk_path),
+                        vk_path=str(vk_path), backend="filesystem", s3_bucket="",
                     )
                     report = self.verify_job_bundle(checked_bundle).to_dict()
                     reports.append(report)

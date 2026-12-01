@@ -509,7 +509,7 @@ class NodeSupervisor:
                              result.metrics.get("prover_subprocess_wall_time(s)", 0.0))
             setup_publish_metrics = {}
             if local_task.publish_keys:
-                transfer = ArtifactTransfer(tmp_dir / "transfer")
+                transfer = ArtifactTransfer(tmp_dir / "transfer", self.cfg.setup_store.local_cache_path)
                 from zkinfer.storage.partition_cache import checked_digest
                 circuit_hashes = None
                 if local_task.prepared_settings_path and local_task.prepared_compiled_path:
@@ -611,7 +611,7 @@ class NodeSupervisor:
             directory.mkdir(parents=True, exist_ok=True)
 
         setup_key = lease.setup_key or lease.job_id
-        transfer = ArtifactTransfer(tmp_dir / "transfer")
+        transfer = ArtifactTransfer(tmp_dir / "transfer", self.cfg.setup_store.local_cache_path)
         model_path, model_metrics = transfer.materialize(from_pb_artifact(lease.model), "model.onnx")
         input_path, input_metrics = transfer.materialize(from_pb_artifact(lease.input), "input.json")
         model_materialize_time_s = float(model_metrics["materialize_time(s)"])
@@ -639,7 +639,7 @@ class NodeSupervisor:
             paths = {}
             for name in ("settings", "compiled", "witness"):
                 ref = ArtifactRef.from_dict(descriptor[name])
-                if ref.is_empty or not ref.sha256 or ref.backend != "filesystem":
+                if ref.is_empty or not ref.sha256 or ref.backend not in ("filesystem", "s3"):
                     raise ValueError(f"Unbound prepared artifact: {name}")
                 paths[name], prepared_metrics[name] = transfer.materialize(ref, name)
             prepared_settings_path = paths["settings"]
@@ -657,11 +657,20 @@ class NodeSupervisor:
                 cached_pk_path = setup_metrics.get("paths", {}).get("pk.json")
                 cached_vk_path = setup_metrics.get("paths", {}).get("vk.json")
                 if not cached_pk_path:
-                    with partition_lock(setup_ref.uri) as root:
-                        key_root = representation_root(root, self.cfg.node.key_representation)
-                        if "keys" not in metadata(key_root):
+                    if setup_ref.backend == "s3":
+                        from zkinfer.storage.remote_cache import local_prefix, read_metadata
+                        prefix = str(representation_root(setup_ref.uri, self.cfg.node.key_representation))
+                        if not read_metadata(setup_ref.s3_bucket, prefix).get("keys"):
+                            root = local_prefix(self.cfg.setup_store.local_cache_path, setup_ref.s3_bucket, prefix)
+                            root.mkdir(parents=True, exist_ok=True)
                             setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
                             publish_keys = True
+                    else:
+                        with partition_lock(setup_ref.uri) as root:
+                            key_root = representation_root(root, self.cfg.node.key_representation)
+                            if "keys" not in metadata(key_root):
+                                setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
+                                publish_keys = True
         elif self.cfg.setup_store.enabled:
             # Historical programmatic callers, not the supported linked path.
             setup_metrics = transfer.restore_setup(from_pb_artifact(lease.setup_cache),

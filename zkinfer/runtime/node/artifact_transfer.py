@@ -19,8 +19,9 @@ class ArtifactTransfer:
     SETUP_FILES = ("settings.json", "network.compiled", "pk.json", "vk.json")
     KEY_FILES = ("pk.json", "vk.json")
 
-    def __init__(self, workspace):
+    def __init__(self, workspace, local_cache=None):
         self.workspace = Path(workspace)
+        self.local_cache = local_cache
 
     def materialize(self, ref, filename):
         if ref.is_empty:
@@ -66,6 +67,19 @@ class ArtifactTransfer:
                         size = path.stat().st_size
                         metrics["bytes_referenced"] += size
                         metrics["files"][name] = {"bytes": size, "source": "shared_filesystem"}
+        elif not ref.is_empty and ref.backend == "s3":
+            from zkinfer.storage.remote_cache import local_prefix, restore_group
+            prefix = str(representation_root(ref.uri, representation))
+            root = local_prefix(self.local_cache, ref.s3_bucket, prefix)
+            entry, count = restore_group(ref.s3_bucket, prefix, root, "keys",
+                lambda info: info.get("setup_key") == setup_key and info.get("representation") == representation
+                and info.get("srs_sha256") == srs_digest and set(info.get("sha256", {})) == set(files))
+            if entry:
+                metrics["bytes_downloaded"] = count
+                for name in files:
+                    path = root / name
+                    metrics["paths"][name] = str(path)
+                    metrics["files"][name] = {"bytes": path.stat().st_size, "source": "s3_or_local_cache"}
         metrics["restore_time(s)"] = time.perf_counter() - started
         return metrics
 
@@ -92,5 +106,23 @@ class ArtifactTransfer:
                     publish_group(root, info, "keys",
                                   {"setup_key": setup_key, "representation": representation, "sha256": hashes,
                                    "srs_sha256": srs_digest, "circuit_sha256": circuit_hashes}, sources)
+        elif not ref.is_empty and ref.backend == "s3":
+            from zkinfer.storage.remote_cache import local_prefix, publish_bundle
+            if not prepared or not circuit_hashes or not srs_digest:
+                raise ValueError("Remote key publication requires bound prepared circuit and SRS")
+            prefix = str(representation_root(ref.uri, representation))
+            files = self.KEY_FILES
+            sources = {name: Path(directory) / name for name in files}
+            entry = {"setup_key": setup_key, "representation": representation,
+                     "sha256": {name: checked_digest(path) for name, path in sources.items()},
+                     "srs_sha256": srs_digest, "circuit_sha256": circuit_hashes}
+            count, committed = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys", sources)
+            if committed:
+                root = local_prefix(self.local_cache, ref.s3_bucket, prefix)
+                with partition_lock(root) as root:
+                    info = metadata(root)
+                    publish_group(root, info, "keys", entry, sources)
+            return {"bytes_uploaded": count, "bytes_published": count if committed else 0,
+                    "publish_time(s)": time.perf_counter() - started}
         return {"bytes_uploaded": 0, "bytes_published": count,
                 "publish_time(s)": time.perf_counter() - started}

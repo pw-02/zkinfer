@@ -68,6 +68,7 @@ class SetupStoreConfig:
     resource_profiles_enabled: bool = True
     resource_profiles_root_dir: Optional[str] = None
     resource_profiles_update_history: Optional[bool] = None
+    local_cache_path: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -174,6 +175,7 @@ def _resolve_setup_store_config(cfg: DictConfig) -> SetupStoreConfig:
             ),
             s3_bucket=cfg.storage.s3_bucket,
             s3_prefix=full_prefix,
+            local_cache_path=str(_resolve_path(cfg.storage.get("local_cache_path", "storage/remote_cache"))),
         )
     raise ValueError(f"Unsupported storage.backend: {backend}")
 
@@ -246,8 +248,13 @@ def normalize_runtime_config(cfg: DictConfig) -> DictConfig:
         raise ValueError("Unlimited concurrency requires memory admission")
     if cfg.partitioning.get('witness_preparation') is not None:
         raise ValueError('Legacy witness preparation is no longer supported')
-    if cfg.storage.get('backend', 'filesystem') != 'filesystem':
-        raise ValueError('Linked preparation requires filesystem storage')
+    backend = cfg.storage.get('backend', 'filesystem')
+    if backend not in ('filesystem', 's3'):
+        raise ValueError('Unsupported storage backend')
+    if backend == 's3':
+        for value in (cfg.storage.request_path, cfg.cache.path, cfg.resource_model.path or cfg.cache.path):
+            if Path(str(value)).is_absolute() or '..' in Path(str(value)).parts:
+                raise ValueError('S3 storage paths must be relative object prefixes')
     return OmegaConf.merge(OmegaConf.create(OmegaConf.to_container(cfg, resolve=True)), {
         "coordinator": {
             "grpc_max_message_mb": 128,
@@ -272,9 +279,9 @@ def normalize_runtime_config(cfg: DictConfig) -> DictConfig:
             },
         },
         "storage": {
-            "backend": "filesystem",
-            "s3_bucket": None,
-            "s3_prefix": "",
+            "backend": backend,
+            "s3_bucket": cfg.storage.get("s3_bucket"),
+            "s3_prefix": cfg.storage.get("s3_prefix", ""),
             "request_data": {"path": cfg.storage.request_path},
             "reusable_setup": {"enabled": cfg.cache["keys"], "path": cfg.cache.path},
             "resource_profiles": {
@@ -376,8 +383,7 @@ def build_runtime_config(cfg: DictConfig, process_role: Optional[str] = None) ->
     if witness_preparation == "upfront":
         if not verification.enabled:
             raise ValueError("Upfront witness preparation requires verification.enabled=true")
-        if request_store.backend != "filesystem" or setup_store.backend != "filesystem":
-            raise ValueError("Upfront witness preparation currently requires filesystem storage")
+
     scale_cap = cfg.coordinator.get("max_propagated_scale", 0)
     if type(scale_cap) is not int or not 0 <= scale_cap <= 62:
         raise ValueError("max_propagated_scale must be an integer in [0, 62]")

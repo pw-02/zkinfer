@@ -107,3 +107,15 @@ def delete_prefix(bucket: str, prefix: str) -> int:
         deleted += len(response.get("Deleted", []))
 
     return deleted
+
+
+def put_bytes_once(data, bucket, key):
+    """Conditional creation; never replace an already committed object."""
+    try:
+        client().put_object(Bucket=bucket, Key=normalize_key(key), Body=data,
+                            IfNoneMatch="*")
+        return True
+    except ClientError as exc:
+        if exc.response.get("Error", {}).get("Code") in {"PreconditionFailed", "412"}:
+            return False
+        raise

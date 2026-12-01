@@ -115,7 +115,8 @@ def configure_run_paths(cfg: DictConfig, user: DictConfig, run_dir: str | Path) 
     """Keep request artifacts and coordinator state private to each run."""
     root = Path(run_dir).resolve()
     cfg.paths.runs_dir = str(root)
-    cfg.storage.request_path = str(root / ".runtime" / "storage" / "requests")
+    cfg.storage.request_path = (f"storage/requests/{root.name}" if cfg.storage.get("backend", "filesystem") == "s3"
+                                else str(root / ".runtime" / "storage" / "requests"))
     cfg.coordinator.runs_dir = str(root / "requests")
     cfg.node.runs_dir = str(root / "requests")
     cfg.coordinator.logs_dir = str(root / "logs")

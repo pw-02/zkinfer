@@ -116,7 +116,7 @@ class SharedStorageTests(unittest.TestCase):
     def test_s3_prefixes_follow_same_layout_and_model_upload_is_deduplicated(self):
         objects = {}
         with patch("zkinfer.storage.shared_store.s3.exists", side_effect=lambda bucket, key: key in objects), \
-                patch("zkinfer.storage.shared_store.s3.put_bytes", side_effect=lambda data, bucket, key: objects.setdefault(key, data)) as put, \
+                patch("zkinfer.storage.shared_store.s3.put_bytes_once", side_effect=lambda data, bucket, key: objects.setdefault(key, data)) as put, \
                 patch("zkinfer.storage.shared_store.s3.get_bytes", side_effect=lambda bucket, key: objects[key]):
             shared = SharedStorage("s3", "prefix/setup", "prefix/requests", "bucket")
             model = shared.put_model(b"model")
@@ -190,7 +190,7 @@ class StorageConfigurationTests(unittest.TestCase):
         self.assertEqual(Path(runtime.setup_store.root_dir).name, "cache")
         self.assertEqual(Path(runtime.request_store.root_dir).name, "requests")
         cfg.storage.backend = "s3"
-        with self.assertRaisesRegex(ValueError, "filesystem"):
+        with self.assertRaisesRegex(ValueError, "s3_bucket"):
             build_runtime_config(cfg)
 
     def test_overlapping_roots_are_rejected(self):
