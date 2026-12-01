@@ -131,6 +131,9 @@ def run_automatic(args, user, cfg, topology, nodes):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     (root / "git_commit.txt").write_text(commit + "\\n")
     try:
+        if cfg.storage.backend == "s3" and cfg.cache.keys:
+            from zkinfer.storage.shared_srs import seed_backups
+            seed_backups(cfg.storage.s3_bucket, Path.home() / "srs-backup")
         for name, host in nodes.items():
             worker = RemoteWorker(name, host, topology.get("ssh", {}), root, args.run_id,
                                   args.config, args.topology, args.workload, logger, active_log)

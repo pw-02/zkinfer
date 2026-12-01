@@ -41,13 +41,16 @@ def _materialize(bundle: JobArtifactBundle, uri: str, destination: Path) -> Path
     raise ValueError(f"Unsupported verification artifact backend: {bundle.backend}")
 
 
-def _resolve_srs(settings_path: Path, srs_dir: Path) -> Path:
+def _resolve_srs(settings_path: Path, srs_dir: Path, bundle=None) -> Path:
     with settings_path.open("r", encoding="utf-8") as file:
         settings = json.load(file)
     run_args = settings.get("run_args") or {}
     logrows = int(run_args["logrows"])
     commitment = str(run_args.get("commitment") or "kzg").lower()
     filename = f"ipa{logrows}.srs" if commitment == "ipa" else f"kzg{logrows}.srs"
+    if bundle is not None:
+        from zkinfer.storage.shared_srs import verification_srs
+        return verification_srs(bundle, srs_dir, filename)
     return srs_dir if srs_dir.is_file() else srs_dir / filename
 
 
@@ -128,7 +131,7 @@ def verify_split_chain(
                     downstream.vk_path,
                     scratch / f"vk_{index}.json",
                 )
-                srs_path = _resolve_srs(settings, srs_root)
+                srs_path = _resolve_srs(settings, srs_root, bundle)
                 if not srs_path.is_file():
                     raise FileNotFoundError(f"Missing SRS: {srs_path}")
 

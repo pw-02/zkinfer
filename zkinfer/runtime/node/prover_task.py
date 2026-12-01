@@ -279,6 +279,14 @@ class ProverTaskRunner:
                 if result is not None:
                     self._compact_successful_artifacts(task.output_dir)
 
+    @staticmethod
+    def _shared_srs_manifest(task, proof_stages):
+        if task.output_backend != "s3" or not task.output_s3_bucket:
+            return {}
+        from zkinfer.storage.shared_srs import publish_srs
+        return {"srs_sha256": publish_srs(task.output_s3_bucket, proof_stages.srs_path),
+                "srs_bucket": task.output_s3_bucket}
+
     def _compact_successful_artifacts(self, directory: str) -> None:
         """Remove redundant artifacts only after successful publication and logger shutdown."""
         if os.environ.get("ZKINFER_PROFILING_MODE", "research") == "debug":
@@ -652,6 +660,7 @@ class ProverTaskRunner:
             "storage_backend": task.output_backend,
             "s3_bucket": task.output_s3_bucket,
             "srs_path": proof_stages.srs_path,
+            **self._shared_srs_manifest(task, proof_stages),
             "keep_proof_artifacts": bool(task.keep_proof_artifacts),
             "artifacts": artifact_metadata,
             "transfer_metrics": task.transfer_metrics,
