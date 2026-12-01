@@ -6,3 +6,15 @@ CONDA_ENV=zk-cpu ./run_local.sh resnet20_cifar100
 
 CONDA_ENV=zk-gpu ENABLE_ICICLE_GPU=true \
     ./run_local.sh resnet20_cifar100
+
+
+
+aws s3 sync storage/cache/ "s3://${BUCKET}/storage/cache/" \
+    --exclude "*" \
+    --include "*/monolithic_simplified/*" \
+    --include "*/p1_simplified/*" \
+    --include "*/.identity.sha256" \
+    --exclude "partition_sweeps/*" \
+    --exclude "*/.lock" \
+    --exclude "*/.circuit-*/*" \
+    --exclude "*/.keys-*/*"

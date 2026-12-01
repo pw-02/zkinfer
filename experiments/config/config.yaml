@@ -29,10 +29,12 @@ proving:
   evict_pk_page_cache: true # Linux: flush and request eviction of only the PK before proving.
 
 cache:
+  path: storage/cache
   # true: reuse compatible artifacts, or generate and cache if missing.
   # false: regenerate without reading or updating that artifact cache.
   circuits: true # Calibrated settings and compiled circuits.
-  keys: false # Proving and verification keys.
+  keys: true # Proving and verification keys.
+  persist_downloads: false
 
 resources:
   coordinator_threads: null # Rayon pool for preparation and verification; null = auto.
@@ -50,3 +52,9 @@ output:
   # Retain proofs and witnesses after successful execution.
   # Logs, measurements and reports are retained independently.
   keep_proofs: false
+
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ""
+  request_path: storage/requests
