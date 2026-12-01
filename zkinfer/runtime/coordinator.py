@@ -884,8 +884,11 @@ class Coordinator:
                 parent_request,
                 out_dir=parent_request.reports_dir,
             )
+            coordinator_transfers = dict(parent_request.preparation_metrics.get("s3_transfers", {}))
+            for key, value in (verification_report or {}).get("s3_transfers", {}).items():
+                coordinator_transfers[key] = coordinator_transfers.get(key, 0) + value
             transfer_overhead = write_transfer_overhead_report(
-                parent_request.reports_dir
+                parent_request.reports_dir, coordinator_transfers
             )
             if self.verification_config.write_request_manifest:
                 write_request_artifact_manifest(

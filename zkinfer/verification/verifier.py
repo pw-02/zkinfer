@@ -52,6 +52,7 @@ class RequestVerificationReport:
     job_reports: List[Dict[str, Any]] = field(default_factory=list)
     split_chain: Dict[str, Any] = field(default_factory=dict)
     error: str = ""
+    s3_transfers: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -62,6 +63,7 @@ class RequestVerificationReport:
             "job_reports": self.job_reports,
             "split_chain": self.split_chain,
             "error": self.error,
+            "s3_transfers": self.s3_transfers,
         }
 
 
@@ -83,6 +85,12 @@ class RuntimeVerifier:
         self.trusted_vk_manifest = Path(trusted_vk_manifest) if trusted_vk_manifest else None
 
     def verify_request(self, request: InferenceRequest) -> RequestVerificationReport:
+        from zkinfer.profiling.transfer_metrics import capture
+        with capture() as transfers:
+            report = self._verify_request(request)
+        return replace(report, s3_transfers=dict(transfers))
+
+    def _verify_request(self, request: InferenceRequest) -> RequestVerificationReport:
         if (not getattr(request, "preparation_complete", True)
                 or getattr(request, "preparation_error", None) is not None
                 or (getattr(request, "expected_job_count", None) is not None

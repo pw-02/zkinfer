@@ -47,3 +47,35 @@ class RequestProfilingReportsTest(unittest.TestCase):
                 write_transfer_overhead_report(str(reports))
                 self.assertTrue((reports / "transfer_overhead_report.csv").exists())
                 self.assertFalse((reports / "transfer_overhead_report.json").exists())
+
+    def test_transfer_totals_include_coordinator_and_prover_payloads(self):
+        from zkinfer.profiling.overhead import aggregate_transfer_overhead
+        from zkinfer.profiling.transfer_metrics import capture, record, flatten
+        with capture() as worker:
+            record("download", "storage/cache/m/p/settings.json", 1048576, 2)
+            record("upload", "storage/requests/r/proofs/p/lease--proof.pf", 524288, 1)
+        with capture() as coordinator:
+            record("download", "storage/requests/r/proofs/p/lease--proof.pf", 524288, 1)
+            record("upload", "storage/requests/r/prepared/p/witness.json", 2097152, 3)
+        report = aggregate_transfer_overhead([flatten(worker)], coordinator)
+        self.assertEqual(report["num_jobs"], 1)
+        self.assertEqual(report["circuit_download_mib"], 1)
+        self.assertEqual(report["witness_upload_mib"], 2)
+        self.assertEqual(report["total_download_mib"], 1.5)
+        self.assertEqual(report["total_upload_mib"], 2.5)
+        self.assertEqual(report["transfer_service_time(s)"], 7)
+
+    def test_cache_report_has_boolean_hits_and_unknowns(self):
+        from types import SimpleNamespace
+        from zkinfer.profiling.reports import write_cache_report
+        with tempfile.TemporaryDirectory() as tmp:
+            job = SimpleNamespace(job_id="job", cache_metrics={
+                "circuit_cache_enabled": True, "circuit_local_hit": False,
+                "circuit_remote_hit": True})
+            write_cache_report(job, {"key_cache_enabled": True, "key_local_hit": True,
+                "key_remote_hit": False, "requested_key_representation": "compact"}, tmp)
+            with (Path(tmp)/"cache_report.csv").open() as stream:
+                row = next(csv.DictReader(stream))
+            self.assertEqual(row["circuit_remote_hit"], "true")
+            self.assertEqual(row["key_local_hit"], "true")
+            self.assertEqual(row["key_remote_hit"], "false")

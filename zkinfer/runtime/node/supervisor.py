@@ -490,6 +490,12 @@ class NodeSupervisor:
             self._run_lease(lease)
 
     def _run_lease(self, lease) -> None:
+        from zkinfer.profiling.transfer_metrics import capture
+        with capture() as transfers:
+            self._run_lease_measured(lease, transfers)
+
+    def _run_lease_measured(self, lease, transfers) -> None:
+        from zkinfer.profiling.transfer_metrics import flatten
         local_task = None
         _, tmp_dir, output_dir = self._job_paths(lease)
         failed = False
@@ -500,8 +506,9 @@ class NodeSupervisor:
             with self.active_lock:
                 self.active_tasks[lease.job_id] = local_task
 
-            self.logger.info("Job %s | key cache %s", lease.job_id,
-                             "hit" if local_task.cached_pk_path else "miss" if self.cfg.setup_store.enabled else "disabled")
+            setup = local_task.transfer_metrics.get("setup", {})
+            cache_status = "hit (local)" if setup.get("local_hit") else "hit (S3)" if setup.get("remote_hit") else "miss" if self.cfg.setup_store.enabled else "disabled"
+            self.logger.info("Job %s | Key cache %s | %s", lease.job_id, cache_status, self.cfg.node.key_representation)
             result = self._run_prover_subprocess(local_task)
             self.logger.info("Job %s | proof ready | key stage %.2fs | proving %.2fs | total %.2fs",
                              lease.job_id, result.metrics.get("ezkl_key_gen_time(s)", 0.0),
@@ -536,6 +543,10 @@ class NodeSupervisor:
             metrics = {
                 "node_id": self.node_id,
                 **result.metrics,
+                **{key: result.metrics.get(key, 0) + value for key, value in flatten(transfers).items()},
+                "key_cache_enabled": self.cfg.setup_store.enabled,
+                "key_local_hit": bool(setup.get("local_hit")),
+                "key_remote_hit": bool(setup.get("remote_hit")),
                 **self._flatten_setup_publish_metrics(setup_publish_metrics),
             }
             completion_attempted = True
@@ -559,7 +570,12 @@ class NodeSupervisor:
                 exc,
                 exc_info=True,
             )
-            partial = {"node_id": self.node_id}
+            partial = {"node_id": self.node_id, **flatten(transfers),
+                       "key_cache_enabled": self.cfg.setup_store.enabled,
+                       "requested_key_representation": self.cfg.node.key_representation}
+            if local_task is not None:
+                setup = local_task.transfer_metrics.get("setup", {})
+                partial.update(key_local_hit=bool(setup.get("local_hit")), key_remote_hit=bool(setup.get("remote_hit")))
             if local_task is not None:
                 for operation in (
                     lambda: save_circuit_features(local_task),

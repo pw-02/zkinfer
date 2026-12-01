@@ -88,6 +88,8 @@ def write_job_report(
         "resource_sampling_interval(s)": perf_metrics.get("resource_sampling_interval(s)"),
         "model_write_time(s)": job.model_write_time,
         "input_write_time(s)": job.input_write_time,
+        "model_materialize_time(s)": perf_metrics.get("model_materialize_time(s)"),
+        "input_materialize_time(s)": perf_metrics.get("input_materialize_time(s)"),
         "ezkl_setup_time(s)": perf_metrics.get("ezkl_setup_time(s)"),
         "ezkl_calibrate_settings_time(s)": perf_metrics.get("ezkl_calibrate_settings_time(s)"),
         "ezkl_compile_circuit_time(s)": perf_metrics.get("ezkl_compile_circuit_time(s)"),
@@ -140,6 +142,8 @@ def write_job_report(
             report[key] = value
 
     write_dict_to_csv(report, os.path.join(out_dir, filename))
+    if filename == "job_report.csv":
+        write_cache_report(job, perf_metrics, out_dir)
 
     if filename == "job_report.csv" and report["job_status"] == "COMPLETED" and getattr(job, "profiling_file_path", None):
         existing_profile = _load_existing_resource_profile(job)
@@ -150,6 +154,23 @@ def write_job_report(
         )
 
     return report
+
+
+def write_cache_report(job, perf_metrics, out_dir):
+    circuit = getattr(job, "cache_metrics", {})
+    row = {
+        "job_id": job.job_id,
+        "circuit_cache_enabled": circuit.get("circuit_cache_enabled"),
+        "circuit_local_hit": circuit.get("circuit_local_hit"),
+        "circuit_remote_hit": circuit.get("circuit_remote_hit"),
+        "key_cache_enabled": perf_metrics.get("key_cache_enabled"),
+        "key_local_hit": perf_metrics.get("key_local_hit"),
+        "key_remote_hit": perf_metrics.get("key_remote_hit"),
+        "key_representation": perf_metrics.get("requested_key_representation"),
+    }
+    write_dict_to_csv({k: str(v).lower() if isinstance(v, bool) else v
+                       for k, v in row.items()}, os.path.join(out_dir, "cache_report.csv"))
+    return row
 
 
 def write_failed_attempt_report(job, perf_metrics, out_dir):

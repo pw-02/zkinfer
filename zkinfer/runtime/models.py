@@ -74,6 +74,7 @@ class ProofJob:
     retry_count: int = 0
     parent_model_hash: Optional[str] = None
     model_hash: Optional[str] = None
+    cache_metrics: Dict = field(default_factory=dict)
 
     @property
     def predicted_duration(self) -> float:

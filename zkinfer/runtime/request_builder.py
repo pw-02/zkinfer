@@ -56,6 +56,16 @@ class RequestBuilder:
         on_job_ready: Callable[[ProofJob], None] | None = None,
         on_plan: Callable[[int], None] | None = None,
     ) -> List[ProofJob]:
+        from zkinfer.profiling.transfer_metrics import capture
+        with capture() as transfers:
+            try:
+                return self._build_jobs_with_workspace(request, shared_storage, setup_store, max_retries,
+                    transfer_only, on_job_ready=on_job_ready, on_plan=on_plan)
+            finally:
+                request.preparation_metrics["s3_transfers"] = dict(transfers)
+
+    def _build_jobs_with_workspace(self, request, shared_storage, setup_store, max_retries,
+                                    transfer_only=False, *, on_job_ready=None, on_plan=None):
         if getattr(shared_storage, "backend", "filesystem") == "s3":
             # All request-local preparation files can be removed after the
             # descriptors have been published. They never back filesystem refs.
@@ -92,6 +102,7 @@ class RequestBuilder:
             circuit_roots = {}
             if not local_cache:
                 raise ValueError("S3 preparation requires a local cache path")
+        circuit_sources = {}
         model_refs = {}
         namespaces = {}
 
@@ -239,6 +250,10 @@ class RequestBuilder:
                     "input_specs": [asdict(spec) for spec in prepared_part.input_specs],
                     "output_specs": [asdict(spec) for spec in prepared_part.output_specs],
                 }
+            if prepared_part is not None:
+                source = circuit_sources.get(partition.name, "local")
+                status = ("hit (" + ("S3" if source == "remote" else "local") + ")") if prepared_part.metrics.get("setup_cache_hit") else ("miss" if cache_enabled else "disabled")
+                logging.getLogger("zkinfer.preparation.progress").info("Partition %s | Circuit cache %s", partition.name, status)
             input_ref = shared_storage.put_input(
                 request.request_id,
                 partition_id + (".prepared" if prepared_part is not None else ""),
@@ -259,6 +274,11 @@ class RequestBuilder:
                 model_write_time=model_write_time,
                 input_write_time=input_write_time,
                 profiling_data=profiling_data,
+                cache_metrics={
+                    "circuit_cache_enabled": cache_enabled,
+                    "circuit_local_hit": bool(prepared_part.metrics.get("setup_cache_hit")) and circuit_sources.get(partition.name, "local") == "local" if prepared_part is not None else None,
+                    "circuit_remote_hit": bool(prepared_part.metrics.get("setup_cache_hit")) and circuit_sources.get(partition.name) == "remote" if prepared_part is not None else None,
+                },
                 predicted_duration_s=predicted_duration_s,
                 predicted_peak_memory_gb=predicted_peak_memory_gb,
                 artifact_key=setup_key,
@@ -289,10 +309,13 @@ class RequestBuilder:
                 prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
                 root = local_prefix(local_cache, shared_storage.setup_root, prefix)
                 compatible = lambda entry: set(entry.get("sha256", {})) == {"settings.json", "network.compiled"}
-                if not local_group(root, "circuit", compatible):
+                if local_group(root, "circuit", compatible):
+                    circuit_sources[partition.name] = "local"
+                else:
                     if not persist or metadata(root).get("circuit"):
                         root = workspace / "circuits" / partition_path(partition)
-                    restore_group(shared_storage.s3_bucket, prefix, root, "circuit", compatible)
+                    entry, _ = restore_group(shared_storage.s3_bucket, prefix, root, "circuit", compatible)
+                    circuit_sources[partition.name] = "remote" if entry else "miss"
                 circuit_roots[partition.name] = root
                 return root
 

@@ -77,7 +77,8 @@ class ArtifactTransfer:
         started = time.perf_counter()
         files = self.KEY_FILES if prepared else self.SETUP_FILES
         metrics = {"setup_key": setup_key, "shared_setup_uri": ref.uri,
-                   "files": {}, "paths": {}, "bytes_downloaded": 0, "bytes_referenced": 0}
+                   "files": {}, "paths": {}, "bytes_downloaded": 0, "bytes_referenced": 0,
+                   "local_hit": False, "remote_hit": False}
         if not ref.is_empty and ref.backend == "filesystem":
             with partition_lock(ref.uri) as root:
                 root = representation_root(root, representation)
@@ -87,6 +88,7 @@ class ArtifactTransfer:
                         and info.get("representation") == representation
                         and info.get("srs_sha256") == srs_digest
                         and set(hashes) == set(files) and matches(root, hashes)):
+                    metrics["local_hit"] = True
                     for name in files:
                         path = root / name
                         metrics["paths"][name] = str(path)
@@ -108,6 +110,8 @@ class ArtifactTransfer:
                 entry, count = restore_group(ref.s3_bucket, prefix, root, "keys", compatible)
             if entry:
                 metrics["bytes_downloaded"] = count
+                metrics["local_hit"] = local_hit
+                metrics["remote_hit"] = not local_hit
                 if local_hit:
                     from zkinfer.storage.remote_cache import publish_bundle
                     uploaded, _ = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys",
@@ -116,7 +120,7 @@ class ArtifactTransfer:
                 for name in files:
                     path = root / name
                     metrics["paths"][name] = str(path)
-                    metrics["files"][name] = {"bytes": path.stat().st_size, "source": "s3_or_local_cache"}
+                    metrics["files"][name] = {"bytes": path.stat().st_size, "source": "local" if local_hit else "s3"}
         metrics["restore_time(s)"] = time.perf_counter() - started
         return metrics
 

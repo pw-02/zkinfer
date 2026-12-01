@@ -324,10 +324,10 @@ class ProverTaskRunner:
             proof_stages=proof_stages,
             ezkl_metrics=ezkl_metrics,
         )
-        manifest_ref, publish_metrics = self._publish_job_artifacts(
-            task,
-            proof_stages,
-        )
+        from zkinfer.profiling.transfer_metrics import capture, flatten
+        with capture() as transfers:
+            manifest_ref, publish_metrics = self._publish_job_artifacts(task, proof_stages)
+        metrics.update(flatten(transfers))
         metrics.update(self._flatten_transfer_metrics(task.transfer_metrics))
         metrics.update(self._flatten_output_metrics(publish_metrics))
         metrics["prover_process_pid"] = os.getpid()

@@ -1,80 +1,44 @@
+"""Aggregate S3 payload transfers into one request-local CSV."""
 from __future__ import annotations
-
 import csv
-import os
 from pathlib import Path
-from typing import Dict, Iterable
+from zkinfer.profiling.transfer_metrics import CATEGORIES
 
-
-SUM_FIELDS = [
-    "transfer_model_bytes_downloaded",
-    "transfer_input_bytes_downloaded",
-    "transfer_setup_bytes_downloaded",
-    "transfer_setup_bytes_uploaded",
-    "output_bytes_uploaded",
-    "output_bytes_written",
-    "model_materialize_time(s)",
-    "input_materialize_time(s)",
-    "transfer_setup_restore_time(s)",
-    "transfer_setup_publish_time(s)",
-    "output_publish_time(s)",
-]
-
-def _to_float(value) -> float:
+def _to_float(value):
     try:
         return float(value)
     except (TypeError, ValueError):
         return 0.0
 
-
-def read_job_report(job_report_csv: str) -> list[Dict[str, str]]:
-    if not os.path.exists(job_report_csv):
+def read_job_report(job_report_csv):
+    path = Path(job_report_csv)
+    if not path.is_file():
         return []
-    with open(job_report_csv, "r", encoding="utf-8") as file:
+    with path.open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
-
-def aggregate_transfer_overhead(rows: Iterable[Dict[str, str]]) -> Dict[str, float | int]:
+def aggregate_transfer_overhead(rows, coordinator_transfers=None, failed_attempts=()):
     rows = list(rows)
-    report: Dict[str, float | int] = {"num_jobs": len(rows)}
-
-    for field in SUM_FIELDS:
-        report[f"agg_{field}"] = sum(_to_float(row.get(field)) for row in rows)
-
-    total_downloaded = (
-        report.get("agg_transfer_model_bytes_downloaded", 0.0)
-        + report.get("agg_transfer_input_bytes_downloaded", 0.0)
-        + report.get("agg_transfer_setup_bytes_downloaded", 0.0)
-    )
-    total_uploaded = (
-        report.get("agg_transfer_setup_bytes_uploaded", 0.0)
-        + report.get("agg_output_bytes_uploaded", 0.0)
-    )
-
-    report["agg_bytes_downloaded_from_shared_store"] = total_downloaded
-    report["agg_bytes_uploaded_to_shared_store"] = total_uploaded
-    report["agg_downloaded_MiB"] = total_downloaded / (1024**2)
-    report["agg_uploaded_MiB"] = total_uploaded / (1024**2)
-
-    report["agg_data_movement_service_time(s)"] = (
-        report.get("agg_model_materialize_time(s)", 0.0)
-        + report.get("agg_input_materialize_time(s)", 0.0)
-        + report.get("agg_transfer_setup_restore_time(s)", 0.0)
-        + report.get("agg_transfer_setup_publish_time(s)", 0.0)
-        + report.get("agg_output_publish_time(s)", 0.0)
-    )
+    attempts = rows + list(failed_attempts)
+    coordinator = coordinator_transfers or {}
+    report = {"num_jobs": len(rows)}
+    def total(key):
+        return sum(_to_float(row.get("transfer_payload_" + key)) for row in attempts) + _to_float(coordinator.get(key))
+    for direction in ("download", "upload"):
+        for kind in CATEGORIES:
+            report[f"{kind}_{direction}_mib"] = total(f"{kind}_{direction}_bytes") / (1024**2)
+        report[f"total_{direction}_mib"] = sum(report[f"{kind}_{direction}_mib"] for kind in CATEGORIES)
+        report[f"{direction}_time(s)"] = total(f"{direction}_time(s)")
+    report["transfer_service_time(s)"] = report["download_time(s)"] + report["upload_time(s)"]
     return report
 
-
-def write_transfer_overhead_report(out_dir: str) -> Dict[str, float | int]:
-    job_report_csv = os.path.join(out_dir, "job_report.csv")
-    rows = read_job_report(job_report_csv)
-    report = aggregate_transfer_overhead(rows)
-
-    os.makedirs(out_dir, exist_ok=True)
-    csv_path = Path(out_dir) / "transfer_overhead_report.csv"
-    with open(csv_path, "w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(report.keys()))
+def write_transfer_overhead_report(out_dir, coordinator_transfers=None):
+    directory = Path(out_dir)
+    report = aggregate_transfer_overhead(read_job_report(directory / "job_report.csv"),
+        coordinator_transfers, read_job_report(directory / "failed_attempt_report.csv"))
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / "transfer_overhead_report.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(report))
         writer.writeheader()
         writer.writerow(report)
     return report
