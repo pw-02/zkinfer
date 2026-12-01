@@ -85,3 +85,28 @@ does not provision instances, start remote processes, synchronize reports, or
 delete S3 request artifacts. Those steps are deliberately separate for the first
 cross-host smoke test. gRPC is unauthenticated: allow port 50051 only from trusted
 private hosts. No worker inbound gRPC port is needed.
+
+## Single-command distributed execution
+
+From the coordinator, configure `ssh.user` and optional `ssh.repo_dir`,
+`ssh.python`, `ssh.identity_file` in distributed.yaml. Defaults for repo and
+Python are the coordinator's current checkout and active environment paths.
+SSH must be non-interactive with verified host keys (test ssh manually first).
+Workers must already be running with the same Git commit, EZKL and SRS. Allow
+SSH from the coordinator to workers and gRPC from workers to coordinator.
+
+```bash
+conda activate zk
+python -m experiments.run_distributed_exp --config experiments/config/config.yaml --topology experiments/config/distributed.yaml --dry-run
+python -m experiments.run_distributed_exp --config experiments/config/config.yaml --topology experiments/config/distributed.yaml
+```
+
+The default role is now run; manual roles remain available. The coordinator
+starts local runtime and SSH-owned workers, stages exact configs, submits one
+workload, waits for reports, stops processes, retrieves worker logs/artifacts,
+merges canonical job directories and runs phase collection. Raw worker copies
+are retained in workers/<node_id>. Successful runs honor output.keep_proofs
+for S3 request cleanup. Failed runs retain diagnostics. No EC2 lifecycle calls
+are made. SSH disconnection requests worker shutdown; if shutdown is unconfirmed,
+inspect the worker manually. The launcher checks TCP reachability, not a distinct
+worker registration RPC. Live cross-host execution has not yet been validated.

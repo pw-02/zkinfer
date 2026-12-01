@@ -24,9 +24,9 @@ def load_distributed_config(experiment_path, topology_path=DEFAULT_TOPOLOGY, *,
     valid_component(run_id, "run ID")
     user, cfg = load_config(experiment_path, workload=workload)
     topology = OmegaConf.load(topology_path)
-    allowed = {"coordinator", "nodes", "storage"}
+    allowed = {"coordinator", "nodes", "storage", "ssh"}
     if set(topology) - allowed:
-        raise ValueError("distributed.yaml contains only coordinator, nodes and storage")
+        raise ValueError("distributed.yaml contains only coordinator, nodes, storage and ssh")
     coordinator = topology.coordinator
     if set(coordinator) - {"host", "port"}:
         raise ValueError("Unknown coordinator topology setting")
@@ -52,7 +52,7 @@ def load_distributed_config(experiment_path, topology_path=DEFAULT_TOPOLOGY, *,
     cfg.storage = OmegaConf.merge(cfg.storage, topology.storage)
     if cfg.storage.backend != "s3" or not cfg.storage.s3_bucket:
         raise ValueError("Distributed execution requires S3 storage and a bucket")
-    if role not in ("coordinator", "worker", "submit", "collect"):
+    if role not in ("coordinator", "worker", "submit", "collect", "run"):
         raise ValueError(f"Unknown role: {role}")
     if role == "worker":
         if node_id not in nodes:
@@ -60,7 +60,7 @@ def load_distributed_config(experiment_path, topology_path=DEFAULT_TOPOLOGY, *,
         cfg.node.node_id = node_id
     elif node_id is not None:
         raise ValueError("--node is only valid for worker role")
-    cfg.coordinator.host = "0.0.0.0" if role == "coordinator" else host
+    cfg.coordinator.host = "0.0.0.0" if role in ("coordinator", "run") else host
     cfg.coordinator.port = port
     root = Path("experiments/runs") / run_id
     configure_run_paths(cfg, user, root)
