@@ -148,3 +148,7 @@ Use actual reported RAM (not nominal EC2 capacity), and optionally supply severa
 ### Verification-free benchmarking
 
 Verification remains enabled by default. Set `verification.enabled: false` in the experiment YAML to skip coordinator-side proof and split-chain verification. Successful proof jobs still complete normally; the request is explicitly unverified (`verification_status=skipped`, `valid=null`, zero verification time). Failed preparation or proof jobs still fail the request. Do not treat these results as cryptographically validated. Keep verification settings identical across performance comparisons. If later verification is needed, retain proof artifacts with `output.keep_proofs: true`.
+
+### Shared SRS parameters
+
+Provision identical SRS files on the coordinator and all provers before distributed experiments. Independently generated local SRS files are not interchangeable, even for the same logrows. S3 key cache entries retain their SRS SHA-256 binding: a compatible existing representation slot is reused; if its SRS differs, a separate `srs-<sha256>` slot under that representation is used. Existing objects are not overwritten or deleted. The first run with a different canonical SRS may regenerate keys; subsequent compatible runs should reuse them. Do not change SRS files while experiments are active. Locally generated SRS is for benchmarking, not a production trusted setup.

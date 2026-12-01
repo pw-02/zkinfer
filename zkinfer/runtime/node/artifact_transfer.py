@@ -15,6 +15,18 @@ def representation_root(root, representation):
     return Path(root) / representation
 
 
+def remote_key_prefix(ref, representation, srs_digest):
+    """Reuse compatible legacy slots; isolate keys for different SRS bytes."""
+    from zkinfer.storage.remote_cache import read_metadata
+    prefix = str(representation_root(ref.uri, representation))
+    entry = read_metadata(ref.s3_bucket, prefix).get("keys", {})
+    if entry and srs_digest and entry.get("srs_sha256") != srs_digest:
+        if len(srs_digest) != 64 or any(c not in "0123456789abcdef" for c in srs_digest):
+            raise ValueError("Invalid SRS SHA-256")
+        return f"{prefix}/srs-{srs_digest}"
+    return prefix
+
+
 class ArtifactTransfer:
     SETUP_FILES = ("settings.json", "network.compiled", "pk.json", "vk.json")
     KEY_FILES = ("pk.json", "vk.json")
@@ -97,7 +109,7 @@ class ArtifactTransfer:
                         metrics["files"][name] = {"bytes": size, "source": "shared_filesystem"}
         elif not ref.is_empty and ref.backend == "s3":
             from zkinfer.storage.remote_cache import local_prefix, restore_group, local_group
-            prefix = str(representation_root(ref.uri, representation))
+            prefix = remote_key_prefix(ref, representation, srs_digest)
             root = local_prefix(self.local_cache, self.remote_root, prefix)
             compatible = lambda info: (info.get("setup_key") == setup_key and info.get("representation") == representation
                 and info.get("srs_sha256") == srs_digest and set(info.get("sha256", {})) == set(files))
@@ -151,7 +163,7 @@ class ArtifactTransfer:
             from zkinfer.storage.remote_cache import local_prefix, publish_bundle
             if not prepared or not circuit_hashes or not srs_digest:
                 raise ValueError("Remote key publication requires bound prepared circuit and SRS")
-            prefix = str(representation_root(ref.uri, representation))
+            prefix = remote_key_prefix(ref, representation, srs_digest)
             files = self.KEY_FILES
             sources = {name: Path(directory) / name for name in files}
             entry = {"setup_key": setup_key, "representation": representation,

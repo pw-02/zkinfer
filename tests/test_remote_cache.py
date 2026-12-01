@@ -66,6 +66,36 @@ class RemoteCacheTests(unittest.TestCase):
             self.assertFalse(cache.exists())
             self.assertTrue((source/"pk.json").exists())
 
+    def test_incompatible_srs_uses_separate_remote_slot(self):
+        from zkinfer.runtime.node.artifact_transfer import remote_key_prefix
+        digest = "a" * 64
+        ref = ArtifactRef("s3", "storage/cache/part", s3_bucket="bucket")
+        files = {"pk.json": b"pk", "vk.json": b"vk"}
+        old = {"srs_sha256": "b" * 64}
+        entry = {"setup_key": "setup", "representation": "full",
+                 "srs_sha256": digest, "sha256": {
+                     n: hashlib.sha256(v).hexdigest() for n, v in files.items()}}
+        prefix = "storage/cache/part/full"
+        def read(bucket, key):
+            return {"keys": old} if key == prefix else {"keys": entry}
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "zkinfer.storage.remote_cache.read_metadata", side_effect=read
+        ), patch("zkinfer.storage.remote_cache.s3.download_file",
+                 side_effect=lambda b,k,p: Path(p).write_bytes(files[k.rsplit("/",1)[-1]])) as dl:
+            self.assertEqual(remote_key_prefix(ref, "full", digest), prefix + "/srs-" + digest)
+            transfer = ArtifactTransfer(Path(tmp)/"work", Path(tmp)/"cache", "storage/cache")
+            result = transfer.restore_setup(ref, "setup", tmp, True, digest, "full")
+            self.assertTrue(result["remote_hit"])
+            self.assertTrue(all("/srs-" + digest + "/" in call.args[1] for call in dl.call_args_list))
+            with patch("zkinfer.storage.remote_cache.publish_bundle", return_value=(4, True)) as publish:
+                source = Path(tmp)/"source"
+                source.mkdir()
+                for name, value in files.items():
+                    (source/name).write_bytes(value)
+                transfer.publish_setup(ref, "setup", source, True, digest,
+                                       {"settings.json":"s", "network.compiled":"c"}, "full")
+                self.assertEqual(publish.call_args.args[1], prefix + "/srs-" + digest)
+
     def test_corrupt_download_rejected(self):
         with tempfile.TemporaryDirectory() as tmp, patch(
             "zkinfer.storage.remote_cache.read_metadata",

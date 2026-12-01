@@ -674,15 +674,16 @@ class NodeSupervisor:
                 cached_vk_path = setup_metrics.get("paths", {}).get("vk.json")
                 if not cached_pk_path:
                     if setup_ref.backend == "s3":
-                        from zkinfer.storage.remote_cache import local_prefix, read_metadata
-                        prefix = str(representation_root(setup_ref.uri, self.cfg.node.key_representation))
-                        if not read_metadata(setup_ref.s3_bucket, prefix).get("keys"):
-                            if self.cfg.setup_store.persist_downloads:
-                                root = local_prefix(self.cfg.setup_store.local_cache_path, self.cfg.setup_store.root_dir, prefix)
-                                root.mkdir(parents=True, exist_ok=True)
-                                setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
-                            # Otherwise use the existing job-private setup directory.
-                            publish_keys = True
+                        from zkinfer.storage.remote_cache import local_prefix
+                        from zkinfer.runtime.node.artifact_transfer import remote_key_prefix
+                        prefix = remote_key_prefix(setup_ref, self.cfg.node.key_representation,
+                                                   checked_digest(srs) if srs.is_file() else None)
+                        if self.cfg.setup_store.persist_downloads:
+                            root = local_prefix(self.cfg.setup_store.local_cache_path, self.cfg.setup_store.root_dir, prefix)
+                            root.mkdir(parents=True, exist_ok=True)
+                            setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
+                        # Resolve the final SRS-specific slot again after key generation.
+                        publish_keys = True
                     else:
                         with partition_lock(setup_ref.uri) as root:
                             key_root = representation_root(root, self.cfg.node.key_representation)
