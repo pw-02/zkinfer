@@ -1,0 +1,141 @@
+{
+    "request_id": "req_4688764c1fa9",
+    "job_id": "sub_model_76_6d5ee3c4",
+    "lease_id": "sub_model_76_6d5ee3c4-e9c11147",
+    "node_id": "prover-4",
+    "setup_key": "7d202550831c9a66c18d424ba408ea6e8ebc3dc440e0caea9dec0ad178dd149d",
+    "setup_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/setup",
+    "storage_backend": "s3",
+    "s3_bucket": "zkinfer",
+    "srs_path": "/home/ubuntu/zkinfer/srs/kzg17.srs",
+    "keep_proof_artifacts": false,
+    "artifacts": {
+        "proof.pf": {
+            "file": "proof.pf",
+            "published_uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/proofs/00075_7d202550831c9a66/sub_model_76_6d5ee3c4-e9c11147--proof.pf",
+            "size_bytes": 1643544,
+            "kept_in_run": false
+        },
+        "witness.json": {
+            "file": "witness.json",
+            "published_uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/proofs/00075_7d202550831c9a66/sub_model_76_6d5ee3c4-e9c11147--witness.json",
+            "size_bytes": 1612860,
+            "kept_in_run": false
+        },
+        "vk.json": {
+            "file": "vk.json",
+            "published_uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/proofs/00075_7d202550831c9a66/sub_model_76_6d5ee3c4-e9c11147--vk.json",
+            "size_bytes": 723527,
+            "kept_in_run": false
+        },
+        "settings.json": {
+            "file": "settings.json",
+            "published_uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/proofs/00075_7d202550831c9a66/sub_model_76_6d5ee3c4-e9c11147--settings.json",
+            "size_bytes": 1280,
+            "kept_in_run": false
+        }
+    },
+    "transfer_metrics": {
+        "model": {
+            "uri": "storage/cache/nano_gpt_2_layers_32_embd_77cc30d970ebd71b/p1_simplified/matmul_b53515d8ecdf3df6/model.onnx",
+            "backend": "s3",
+            "bytes_downloaded": 16680,
+            "bytes_referenced": 0,
+            "materialize_time(s)": 0.14607402000001457,
+            "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/model.onnx"
+        },
+        "input": {
+            "uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/inputs/00075_7d202550831c9a66.prepared.json",
+            "backend": "s3",
+            "bytes_downloaded": 1178,
+            "bytes_referenced": 0,
+            "materialize_time(s)": 0.06356902900006389,
+            "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/input.json"
+        },
+        "setup": {
+            "setup_key": "7d202550831c9a66c18d424ba408ea6e8ebc3dc440e0caea9dec0ad178dd149d",
+            "shared_setup_uri": "storage/cache/nano_gpt_2_layers_32_embd_77cc30d970ebd71b/p1_simplified/matmul_b53515d8ecdf3df6",
+            "files": {
+                "pk.json": {
+                    "bytes": 1082854979,
+                    "source": "s3"
+                },
+                "vk.json": {
+                    "bytes": 723527,
+                    "source": "s3"
+                }
+            },
+            "paths": {
+                "pk.json": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/keys/full/pk.json",
+                "vk.json": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/keys/full/vk.json"
+            },
+            "bytes_downloaded": 1083578506,
+            "bytes_referenced": 0,
+            "local_hit": false,
+            "remote_hit": true,
+            "restore_time(s)": 14.743593996000527
+        },
+        "prepared": {
+            "settings": {
+                "uri": "storage/cache/nano_gpt_2_layers_32_embd_77cc30d970ebd71b/p1_simplified/matmul_b53515d8ecdf3df6/settings.json",
+                "backend": "s3",
+                "bytes_downloaded": 1280,
+                "bytes_referenced": 0,
+                "materialize_time(s)": 0.07331670300027326,
+                "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/settings"
+            },
+            "compiled": {
+                "uri": "storage/cache/nano_gpt_2_layers_32_embd_77cc30d970ebd71b/p1_simplified/matmul_b53515d8ecdf3df6/network.compiled",
+                "backend": "s3",
+                "bytes_downloaded": 197856,
+                "bytes_referenced": 0,
+                "materialize_time(s)": 0.13661211499947967,
+                "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/compiled"
+            },
+            "witness": {
+                "uri": "storage/requests/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/req_4688764c1fa9/prepared/00075_7d202550831c9a66/witness.json",
+                "backend": "s3",
+                "bytes_downloaded": 1612860,
+                "bytes_referenced": 0,
+                "materialize_time(s)": 0.16898965700056578,
+                "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_15-10-56_nano_gpt_2_layers_32_embd_p1_c2_fifo_f0a6bc5a/requests/req_4688764c1fa9/tmp/sub_model_76_6d5ee3c4/transfer/witness"
+            }
+        },
+        "prepare_local_task_time(s)": 15.33302258599997
+    },
+    "output_publish_metrics": {
+        "artifacts": {
+            "proof.pf": {
+                "artifact": "proof.pf",
+                "backend": "s3",
+                "bytes_uploaded": 1643544,
+                "bytes_written": 0,
+                "publish_time(s)": 0.14887017700038996
+            },
+            "witness.json": {
+                "artifact": "witness.json",
+                "backend": "s3",
+                "bytes_uploaded": 1612860,
+                "bytes_written": 0,
+                "publish_time(s)": 0.11435928700029763
+            },
+            "vk.json": {
+                "artifact": "vk.json",
+                "backend": "s3",
+                "bytes_uploaded": 723527,
+                "bytes_written": 0,
+                "publish_time(s)": 0.06899207900005422
+            },
+            "settings.json": {
+                "artifact": "settings.json",
+                "backend": "s3",
+                "bytes_uploaded": 1280,
+                "bytes_written": 0,
+                "publish_time(s)": 0.09812728599990805
+            }
+        },
+        "output_bytes_uploaded": 3981211,
+        "output_bytes_written": 0,
+        "output_publish_time(s)": 0.43034882900064986
+    }
+}

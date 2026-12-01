@@ -1,0 +1,87 @@
+defaults:
+- _self_
+- override hydra/hydra_logging: disabled
+- override hydra/job_logging: disabled
+coordinator:
+  host: localhost
+  port: 50051
+  grpc_thread_pool_size: 8
+  runs_dir: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/requests
+  logs_dir: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/logs
+  state_db_path: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/.runtime/coordinator_state.sqlite3
+node:
+  node_id: local-node
+  runs_dir: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/requests
+  logs_dir: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/logs
+  runtime_state_dir: storage/node/runtime
+  job_poll_interval_sec: 0.5
+partitioning:
+  enabled: false
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: streaming
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_concurrent_jobs: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+  history_percentile: 0.9
+resources:
+  coordinator_threads: null
+  prover_threads: null
+proving:
+  key_representation: compact
+  evict_pk_page_cache: true
+cache:
+  path: storage/cache
+  circuits: true
+  keys: false
+resource_model:
+  use_history: false
+  update_history: false
+  path: null
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+verification:
+  srs_dir: srs
+  trusted_vk_manifest: null
+storage:
+  request_path: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7/.runtime/storage/requests
+jobs:
+  max_retries: 1
+heartbeat:
+  interval_sec: 15
+  timeout_sec: 60
+hydra:
+  run:
+    dir: .
+  sweep:
+    dir: .
+  output_subdir: null
+workload: mlp_2_layers_128_width
+output:
+  keep_proofs: false
+suite:
+  workloads:
+  - mlp_2_layers_128_width
+paths:
+  runs_dir: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_12-02-51_mlp_2_layers_128_width_mono_c1_fifo_6f11c2b7
+launch:
+  coordinator_ready_timeout_sec: 30
+  node_startup_delay_sec: 1
+  poll_completion_interval_sec: 5
+workload_definitions:
+  mlp_2_layers_128_width:
+    name: mlp_2_layers_128_width
+    onnx_file: experiments/models/mlp/mlp_2_layers_128_width.onnx
+    input_file: experiments/models/mlp/input.json
+    input_shapes:
+      input:
+      - 1
+      - 784

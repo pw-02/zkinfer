@@ -1,0 +1,24 @@
+INFO:preparation:Preparing request req_5d100f1d3e89 using split_mode=none operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/1 | mlp_2_layers_128_width
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /home/ubuntu/zkinfer/storage/cache/mlp_2_layers_128_width_f68839fe0865d8fa/monolithic_simplified/monolithic_f68839fe0865d8fa
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error  | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error  | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+| -0.000023024342 | 0.00002425909 | 0.00012357533 | -0.00030937046 | 0.000103777835 | 0.00002425909    | 0.00030937046 | 0.000014415011 | 0.0000000170625    | -0.004519176       | 0.0074639753           |
++-----------------+---------------+---------------+----------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 6.46s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | circuit cache miss | calibration 6.46s | compilation 0.02s
+INFO:zkinfer.preparation.progress:Partition 1/1 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | witness ready | 0.29s | logrows=17
+INFO:preparation:Materialized 1 jobs into setup/request storage in 0.003s model + 0.001s input
