@@ -95,8 +95,6 @@ class Coordinator:
         )
         self.preparation_dispatch = getattr(runtime_config.coordinator, "preparation_dispatch", "batch")
         self.preparation_rayon_threads = runtime_config.coordinator.rayon_threads
-        if self.request_builder.witness_preparation == "upfront" and not self.verifier:
-            raise ValueError("Upfront witness preparation requires an enabled verifier")
         self.lock = threading.RLock()
         self.profile_locks: Dict[str, threading.Lock] = {}
         self.pending_job_reports: set[str] = set()
