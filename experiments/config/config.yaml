@@ -1,7 +1,7 @@
 # Edit this file, then run: bash experiments/scripts/launch_tmux.sh
 # Logs, measurements and reports are always retained in experiments/runs/.
 
-workload: mlp_2_layers_128_width
+workload: nano_gpt_2_layers_32_embd
  # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
 
 partitioning:
@@ -25,7 +25,7 @@ scheduling:
   memory_reserve_gib: 8 # RAM reserved for the OS and other processes.
 
 proving:
-  key_representation: compact # full | reduced | compact (newly generated keys).
+  key_representation: full # full | reduced | compact (newly generated keys).
   evict_pk_page_cache: true # Linux: flush and request eviction of only the PK before proving.
 
 cache:
