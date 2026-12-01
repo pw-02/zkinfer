@@ -1,0 +1,32 @@
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: batch
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_concurrent_jobs: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+proving:
+  key_representation: full
+  evict_pk_page_cache: false
+cache:
+  circuits: true
+  keys: true
+resources:
+  coordinator_threads: 16
+  prover_threads: 16
+resource_model:
+  use_history: false
+  update_history: false
+profiling:
+  mode: research
+  sampling_interval_sec: 0.25
+output:
+  keep_proofs: false
