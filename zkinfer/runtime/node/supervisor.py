@@ -666,17 +666,6 @@ class NodeSupervisor:
                 commitment = str(settings.get("commitment", "KZG")).lower()
                 srs = Path(srs_dir) / f"{'ipa' if commitment == 'ipa' else 'kzg'}{settings['logrows']}.srs"
                 setup_ref = from_pb_artifact(lease.setup_cache)
-                if setup_ref.backend == "s3":
-                    from zkinfer.storage.shared_srs import cached_srs
-                    selected = cached_srs(
-                        setup_ref, self.cfg.node.key_representation, setup_key,
-                        srs.name, srs_dir, {
-                            "settings.json": checked_digest(prepared_settings_path),
-                            "network.compiled": checked_digest(prepared_compiled_path),
-                        })
-                    if selected is not None:
-                        srs = selected
-                        srs_dir = str(selected.parent)
                 if srs.is_file():
                     setup_metrics = transfer.restore_setup(setup_ref, setup_key, setup_dir, True,
                                                           srs_digest=checked_digest(srs),

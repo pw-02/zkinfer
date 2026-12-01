@@ -384,6 +384,11 @@ class EZKLProofStages:
         logrows = settings["run_args"]["logrows"]
 
 
+        if os.environ.get("ZKINFER_SHARED_SRS") == "1":
+            from zkinfer.storage.shared_srs import require_srs
+            require_srs(self.srs_path)
+            return
+
         if os.path.exists(self.srs_path) and not self.proving_cache_overwrite:
             self.logger.info(
                 "Using existing SRS: %s size=%.2f MB",

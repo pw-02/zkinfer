@@ -294,7 +294,7 @@ class RuntimeVerifier:
             vk = self._materialize(
                 bundle.backend, bundle.s3_bucket, bundle.vk_path, tmp_dir / "vk.json"
             )
-            srs_path = self._resolve_srs(settings, bundle)
+            srs_path = self._resolve_srs(settings)
 
             for path in (proof, settings, vk, srs_path):
                 if not path.is_file():
@@ -348,14 +348,11 @@ class RuntimeVerifier:
             return local_path
         raise ValueError(f"Unsupported verification artifact backend: {backend}")
 
-    def _resolve_srs(self, settings_path: Path, bundle=None) -> Path:
+    def _resolve_srs(self, settings_path: Path) -> Path:
         with open(settings_path, "r", encoding="utf-8") as file:
             settings = json.load(file)
         run_args = settings.get("run_args", {})
         logrows = int(run_args["logrows"])
         commitment = str(run_args.get("commitment", "KZG")).lower()
         filename = f"ipa{logrows}.srs" if commitment == "ipa" else f"kzg{logrows}.srs"
-        if bundle is not None:
-            from zkinfer.storage.shared_srs import verification_srs
-            return verification_srs(bundle, self.srs_dir, filename)
         return self.srs_dir if self.srs_dir.is_file() else self.srs_dir / filename

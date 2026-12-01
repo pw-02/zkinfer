@@ -131,16 +131,23 @@ def run_automatic(args, user, cfg, topology, nodes):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     (root / "git_commit.txt").write_text(commit + "\\n")
     try:
-        if cfg.storage.backend == "s3" and cfg.cache.keys:
-            from zkinfer.storage.shared_srs import seed_backups
-            seed_backups(cfg.storage.s3_bucket, Path.home() / "srs-backup")
+        from zkinfer.storage.shared_srs import sync_srs
+        sync_srs(cfg.storage.s3_bucket, cfg.verification.srs_dir)
         for name, host in nodes.items():
             worker = RemoteWorker(name, host, topology.get("ssh", {}), root, args.run_id,
                                   args.config, args.topology, args.workload, logger, active_log)
             workers.append(worker)
             worker.check(commit)
             worker.stage()
-        group.add(ManagedProcess("coordinator", coordinator_command(cfg), make_env(cfg), logger, active_log))
+            logger.info("Checking shared SRS on %s", name)
+            command = f"cd {shlex.quote(worker.repo)} && " + shlex.join([
+                worker.python, "-m", "zkinfer.storage.shared_srs", "sync",
+                str(cfg.storage.s3_bucket), str(cfg.verification.srs_dir),
+            ])
+            subprocess.run(worker.ssh_command(command), check=True)
+        env = make_env(cfg)
+        env["ZKINFER_SHARED_SRS"] = "1"
+        group.add(ManagedProcess("coordinator", coordinator_command(cfg), env, logger, active_log))
         wait_for_port("127.0.0.1", cfg.coordinator.port, 30, group)
         for worker in workers:
             started.append(worker)
@@ -244,7 +251,11 @@ def main():
         with snapshot.open("x", encoding="utf-8") as stream:
             OmegaConf.save(payload, stream, resolve=True)
         print(f"Run directory: {root}", flush=True)
-        os.execvpe(command[0], command, make_env(cfg))
+        from zkinfer.storage.shared_srs import sync_srs
+        sync_srs(cfg.storage.s3_bucket, cfg.verification.srs_dir)
+        env = make_env(cfg)
+        env["ZKINFER_SHARED_SRS"] = "1"
+        os.execvpe(command[0], command, env)
 
     if args.role == "submit":
         logging.basicConfig(level=logging.INFO)
