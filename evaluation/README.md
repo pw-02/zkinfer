@@ -52,3 +52,5 @@ Bundles use canonical filenames; a temporary S3 publication lock serializes writ
 sync over a live remote cache. Collect worker profiling directories separately
 before running collect_reports. The campaign runner remains gated pending
 end-to-end validation. SRS files must be provisioned separately.
+
+`cache.persist_downloads: false` is the default for S3-backed experiments. Existing local cache hits are still used; remote hits and newly generated artifacts are temporary. Set `true` to retain downloads and new artifacts in the mirrored local cache.

@@ -19,10 +19,11 @@ class ArtifactTransfer:
     SETUP_FILES = ("settings.json", "network.compiled", "pk.json", "vk.json")
     KEY_FILES = ("pk.json", "vk.json")
 
-    def __init__(self, workspace, local_cache=None, remote_root=None):
+    def __init__(self, workspace, local_cache=None, remote_root=None, persist_downloads=False):
         self.workspace = Path(workspace)
         self.local_cache = local_cache
         self.remote_root = remote_root
+        self.persist_downloads = persist_downloads
 
     def materialize(self, ref, filename, reusable=False):
         if ref.is_empty:
@@ -34,21 +35,27 @@ class ArtifactTransfer:
         elif ref.backend == "s3":
             path = None
             if reusable and self.local_cache and self.remote_root and ref.sha256:
-                from zkinfer.storage.remote_cache import fetch_file, local_prefix, restore_group
+                from zkinfer.storage.remote_cache import fetch_file, local_prefix, restore_group, local_group
                 if ref.uri.startswith(self.remote_root.rstrip("/") + "/"):
                     candidate = local_prefix(self.local_cache, self.remote_root, ref.uri)
                     if candidate.name in ("settings.json", "network.compiled"):
                         prefix = str(Path(ref.uri).parent)
-                        entry, copied = restore_group(ref.s3_bucket, prefix, candidate.parent, "circuit",
-                            lambda info: info.get("sha256", {}).get(candidate.name) == ref.sha256
+                        compatible = lambda info: (info.get("sha256", {}).get(candidate.name) == ref.sha256
                             and set(info.get("sha256", {})) == {"settings.json", "network.compiled"})
-                        if entry:
-                            path = candidate
-                    elif candidate.name == "model.onnx":
-                        with partition_lock(candidate.parent):
-                            if not candidate.exists() or checked_digest(candidate) == ref.sha256:
-                                copied = fetch_file(ref.s3_bucket, ref.uri, candidate, ref.sha256)
+                        if local_group(candidate.parent, "circuit", compatible):
+                            path, copied = candidate, 0
+                        elif self.persist_downloads:
+                            entry, copied = restore_group(ref.s3_bucket, prefix, candidate.parent, "circuit", compatible)
+                            if entry:
                                 path = candidate
+                    elif candidate.name == "model.onnx":
+                        if candidate.is_file() and checked_digest(candidate) == ref.sha256:
+                            path, copied = candidate, 0
+                        elif self.persist_downloads:
+                            with partition_lock(candidate.parent):
+                                if not candidate.exists() or checked_digest(candidate) == ref.sha256:
+                                    copied = fetch_file(ref.s3_bucket, ref.uri, candidate, ref.sha256)
+                                    path = candidate
             if path is None:
                 self.workspace.mkdir(parents=True, exist_ok=True)
                 path = self.workspace / filename
@@ -87,15 +94,21 @@ class ArtifactTransfer:
                         metrics["bytes_referenced"] += size
                         metrics["files"][name] = {"bytes": size, "source": "shared_filesystem"}
         elif not ref.is_empty and ref.backend == "s3":
-            from zkinfer.storage.remote_cache import local_prefix, restore_group
+            from zkinfer.storage.remote_cache import local_prefix, restore_group, local_group
             prefix = str(representation_root(ref.uri, representation))
             root = local_prefix(self.local_cache, self.remote_root, prefix)
-            entry, count = restore_group(ref.s3_bucket, prefix, root, "keys",
-                lambda info: info.get("setup_key") == setup_key and info.get("representation") == representation
+            compatible = lambda info: (info.get("setup_key") == setup_key and info.get("representation") == representation
                 and info.get("srs_sha256") == srs_digest and set(info.get("sha256", {})) == set(files))
+            entry = local_group(root, "keys", compatible)
+            local_hit = entry is not None
+            count = 0
+            if not local_hit:
+                if not self.persist_downloads or metadata(root).get("keys"):
+                    root = self.workspace / "keys" / representation
+                entry, count = restore_group(ref.s3_bucket, prefix, root, "keys", compatible)
             if entry:
                 metrics["bytes_downloaded"] = count
-                if not count:
+                if local_hit:
                     from zkinfer.storage.remote_cache import publish_bundle
                     uploaded, _ = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys",
                                                   {name: root / name for name in files})
@@ -141,7 +154,7 @@ class ArtifactTransfer:
                      "sha256": {name: checked_digest(path) for name, path in sources.items()},
                      "srs_sha256": srs_digest, "circuit_sha256": circuit_hashes}
             count, committed = publish_bundle(ref.s3_bucket, prefix, {"keys": entry}, "keys", sources)
-            if committed:
+            if committed and self.persist_downloads:
                 root = local_prefix(self.local_cache, self.remote_root, prefix)
                 with partition_lock(root) as root:
                     info = metadata(root)

@@ -157,7 +157,7 @@ class ProfileIndependenceTests(unittest.TestCase):
         method = next(n for n in cls.body if isinstance(n, ast.FunctionDef)
                       and n.name == "prepare_local_task")
         transfer = SimpleNamespace(
-            materialize=lambda ref, name: (name, {"materialize_time(s)": 0.0}),
+            materialize=lambda ref, name, **kwargs: (name, {"materialize_time(s)": 0.0}),
             restore_setup=Mock(side_effect=AssertionError("cold must not restore setup")),
         )
         ns = dict(time=time, shutil=shutil, Path=Path, copy_run_metadata=lambda *a: None,

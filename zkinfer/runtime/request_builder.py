@@ -1,6 +1,8 @@
 import logging
+import hashlib
 import os
 import time
+import tempfile
 from pathlib import Path
 from dataclasses import asdict
 from typing import Any, Callable, Dict, List
@@ -54,6 +56,18 @@ class RequestBuilder:
         on_job_ready: Callable[[ProofJob], None] | None = None,
         on_plan: Callable[[int], None] | None = None,
     ) -> List[ProofJob]:
+        if getattr(shared_storage, "backend", "filesystem") == "s3":
+            # All request-local preparation files can be removed after the
+            # descriptors have been published. They never back filesystem refs.
+            with tempfile.TemporaryDirectory(prefix=".prepare-", dir=request.run_dir) as workspace:
+                return self._build_jobs(request, shared_storage, setup_store, max_retries,
+                                        transfer_only, on_job_ready=on_job_ready,
+                                        on_plan=on_plan, workspace=Path(workspace))
+        return self._build_jobs(request, shared_storage, setup_store, max_retries,
+                                transfer_only, on_job_ready=on_job_ready, on_plan=on_plan)
+
+    def _build_jobs(self, request, shared_storage, setup_store, max_retries,
+                    transfer_only=False, *, on_job_ready=None, on_plan=None, workspace=None):
         # transfer_only is retained only for compatibility with historical tests
         # and stored runtime state. New configuration cannot enable it.
         materialized_partitions = list(self._load_or_split_model(request))
@@ -69,11 +83,13 @@ class RequestBuilder:
                          else self.preparation_cache_enabled)
         remote = getattr(shared_storage, "backend", "filesystem") == "s3"
         if remote:
-            from zkinfer.storage.remote_cache import local_prefix, restore_group, publish_bundle
+            from zkinfer.storage.remote_cache import local_prefix, restore_group, publish_bundle, local_group
             from zkinfer.storage import s3
             from zkinfer.storage.partition_cache import metadata
             from zkinfer.storage.shared_store import sha256_file
             local_cache = setup_store.local_cache_path
+            persist = setup_store.persist_downloads
+            circuit_roots = {}
             if not local_cache:
                 raise ValueError("S3 preparation requires a local cache path")
         model_refs = {}
@@ -104,6 +120,17 @@ class RequestBuilder:
             if remote:
                 if cache_enabled or setup_store.enabled:
                     namespace = partition_path(partition)
+                    candidate = Path(local_cache) / namespace / "model.onnx"
+                    if not persist:
+                        if candidate.is_file() and sha256_file(candidate) == hashlib.sha256(model_bytes).hexdigest():
+                            local_model = candidate
+                        else:
+                            local_model = Path(directory) / "model.onnx"
+                            local_model.write_bytes(model_bytes)
+                        ref = shared_storage.put_model(model_bytes, partition_path=namespace)
+                        model_refs[partition.name] = ref
+                        total_model_store_time += time.perf_counter() - started
+                        return str(local_model)
                     local_store = SharedStorage("filesystem", local_cache, str(Path(directory) / "requests"))
                     nodes = getattr(getattr(partition.model, "graph", None), "node", ())
                     label = "monolithic" if request.split_mode == "none" else "_".join(dict.fromkeys(node.op_type.lower() for node in nodes)) or "partition"
@@ -261,14 +288,18 @@ class RequestBuilder:
                     return Path(shared_storage.setup_root) / partition_path(partition)
                 prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
                 root = local_prefix(local_cache, shared_storage.setup_root, prefix)
-                restore_group(shared_storage.s3_bucket, prefix, root, "circuit",
-                              lambda entry: set(entry.get("sha256", {})) == {"settings.json", "network.compiled"})
+                compatible = lambda entry: set(entry.get("sha256", {})) == {"settings.json", "network.compiled"}
+                if not local_group(root, "circuit", compatible):
+                    if not persist or metadata(root).get("circuit"):
+                        root = workspace / "circuits" / partition_path(partition)
+                    restore_group(shared_storage.s3_bucket, prefix, root, "circuit", compatible)
+                circuit_roots[partition.name] = root
                 return root
 
             def persist_circuit(partition, part):
                 if remote and cache_enabled:
                     prefix = os.path.join(shared_storage.setup_root, partition_path(partition))
-                    root = local_prefix(local_cache, shared_storage.setup_root, prefix)
+                    root = circuit_roots[partition.name]
                     info = metadata(root)
                     if info.get("circuit"):
                         publish_bundle(shared_storage.s3_bucket, prefix, info, "circuit",
@@ -284,8 +315,8 @@ class RequestBuilder:
 
             prepared = prepare_partitions(
                 materialized_partitions,
-                (Path(request.run_dir) / "prepared" if remote else Path(shared_storage.requests_root) / request.request_id / "prepared"),
-                cache_root=(Path(local_cache if remote else shared_storage.setup_root) if cache_enabled else None),
+                (workspace / "prepared" if remote else Path(shared_storage.requests_root) / request.request_id / "prepared"),
+                cache_root=(Path((local_cache if persist else workspace / "circuits") if remote else shared_storage.setup_root) if cache_enabled else None),
                 cache_root_for_partition=circuit_root if cache_enabled else None,
                 model_path_for_partition=model_path_for_partition,
                 max_propagated_scale=self.max_propagated_scale,

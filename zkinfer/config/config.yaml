@@ -50,6 +50,7 @@ cache:
   path: storage/cache
   circuits: true # Reuse compatible calibrated settings and compiled circuits.
   keys: true # Independently reuse compatible proving and verification keys.
+  persist_downloads: false # S3 only: retain newly materialized/generated artifacts locally.
 
 resource_model:
   use_history: true # Read estimates for scheduling and admission.

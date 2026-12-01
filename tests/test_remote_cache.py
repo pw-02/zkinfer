@@ -18,7 +18,7 @@ class RemoteCacheTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch(
             "zkinfer.storage.remote_cache.read_metadata", side_effect=lambda bucket, prefix: {"keys": entry} if prefix.endswith("/compact") else {}
         ), patch("zkinfer.storage.remote_cache.s3.download_file", side_effect=download) as dl:
-            transfer = ArtifactTransfer(Path(tmp)/"work", Path(tmp)/"cache", "storage/cache")
+            transfer = ArtifactTransfer(Path(tmp)/"work", Path(tmp)/"cache", "storage/cache", persist_downloads=True)
             ref = ArtifactRef("s3", "storage/cache/part", s3_bucket="bucket")
             first = transfer.restore_setup(ref, "setup", tmp, True, "srs", "compact")
             self.assertEqual(first["bytes_downloaded"], 4)
@@ -27,6 +27,44 @@ class RemoteCacheTests(unittest.TestCase):
             self.assertEqual(dl.call_count, 2)
             self.assertEqual(Path(second["paths"]["pk.json"]), Path(tmp)/"cache"/"part"/"compact"/"pk.json")
             self.assertFalse(transfer.restore_setup(ref, "setup", tmp, True, "srs", "full")["paths"])
+
+    def test_nonpersistent_downloads_are_job_private(self):
+        files = {"pk.json": b"pk", "vk.json": b"vk"}
+        entry = {"setup_key": "setup", "representation": "compact",
+                 "srs_sha256": "srs", "sha256": {
+                     n: hashlib.sha256(v).hexdigest() for n,v in files.items()}}
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "zkinfer.storage.remote_cache.read_metadata", return_value={"keys": entry}
+        ), patch("zkinfer.storage.remote_cache.s3.download_file",
+                 side_effect=lambda b,k,p: Path(p).write_bytes(files[k.rsplit("/",1)[-1]])) as dl:
+            cache = Path(tmp)/"cache"
+            ref = ArtifactRef("s3", "storage/cache/part", s3_bucket="bucket")
+            for i in range(2):
+                with tempfile.TemporaryDirectory(dir=tmp) as job:
+                    transfer = ArtifactTransfer(job, cache, "storage/cache")
+                    result = transfer.restore_setup(ref, "setup", job, True, "srs", "compact")
+                    self.assertEqual(result["bytes_downloaded"], 4)
+                    self.assertTrue(Path(result["paths"]["pk.json"]).is_relative_to(job))
+                self.assertFalse(Path(result["paths"]["pk.json"]).exists())
+            self.assertFalse(cache.exists())
+            self.assertEqual(dl.call_count, 4)
+
+    def test_nonpersistent_publication_does_not_populate_cache(self):
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "zkinfer.storage.remote_cache.publish_bundle", return_value=(4, True)
+        ):
+            cache = Path(tmp)/"cache"
+            transfer = ArtifactTransfer(Path(tmp)/"work", cache, "storage/cache")
+            source = Path(tmp)/"setup"
+            source.mkdir()
+            for name in ("pk.json", "vk.json"):
+                (source/name).write_bytes(b"ok")
+            ref = ArtifactRef("s3", "storage/cache/part", s3_bucket="bucket")
+            result = transfer.publish_setup(ref, "setup", source, True, "srs",
+                {"settings.json": "settings", "network.compiled": "compiled"}, "compact")
+            self.assertEqual(result["bytes_uploaded"], 4)
+            self.assertFalse(cache.exists())
+            self.assertTrue((source/"pk.json").exists())
 
     def test_corrupt_download_rejected(self):
         with tempfile.TemporaryDirectory() as tmp, patch(

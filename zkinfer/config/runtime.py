@@ -69,6 +69,7 @@ class SetupStoreConfig:
     resource_profiles_root_dir: Optional[str] = None
     resource_profiles_update_history: Optional[bool] = None
     local_cache_path: Optional[str] = None
+    persist_downloads: bool = False
 
 
 @dataclass(frozen=True)
@@ -176,6 +177,7 @@ def _resolve_setup_store_config(cfg: DictConfig) -> SetupStoreConfig:
             s3_bucket=cfg.storage.s3_bucket,
             s3_prefix=full_prefix,
             local_cache_path=str(_resolve_path(setup_path)),
+            persist_downloads=bool(reusable_setup.get("persist_downloads", False)),
         )
     raise ValueError(f"Unsupported storage.backend: {backend}")
 
@@ -283,7 +285,8 @@ def normalize_runtime_config(cfg: DictConfig) -> DictConfig:
             "s3_bucket": cfg.storage.get("s3_bucket"),
             "s3_prefix": cfg.storage.get("s3_prefix", ""),
             "request_data": {"path": cfg.storage.request_path},
-            "reusable_setup": {"enabled": cfg.cache["keys"], "path": cfg.cache.path},
+            "reusable_setup": {"enabled": cfg.cache["keys"], "path": cfg.cache.path,
+                               "persist_downloads": cfg.cache.get("persist_downloads", False)},
             "resource_profiles": {
                 "enabled": cfg.resource_model.use_history,
                 "update_history": cfg.resource_model.update_history,

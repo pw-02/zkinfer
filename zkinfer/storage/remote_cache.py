@@ -31,6 +31,15 @@ def read_metadata(bucket, prefix):
     key = prefix.rstrip("/") + "/metadata.json"
     return s3.get_json(bucket, key) if s3.exists(bucket, key) else {}
 
+def local_group(root, group, expected=None):
+    """Read a complete immutable local group without creating directories."""
+    root = Path(root)
+    entry = metadata(root).get(group, {})
+    if entry and (expected is None or expected(entry)) and matches(root, entry.get("sha256", {})):
+        return entry
+    return None
+
+
 def restore_group(bucket, prefix, local_root, group, expected=None):
     """Restore one committed group; caller owns no locks."""
     with partition_lock(local_root) as root:
