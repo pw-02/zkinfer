@@ -40,7 +40,8 @@ def main():
                         help="Per-run submission polling timeout (seconds)")
     parser.add_argument("--warm-only", action="store_true",
                         help="Skip initial run and use the existing configured cache")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--fresh-cache", action="store_true", help="Use a new isolated cache and force an initial run")
+    parser.add_argument("--dry-run", action="store_true", help="Inspect cache and print plan without launching experiments")
     args = parser.parse_args()
     if (any(n < 1 for n in args.concurrency)
             or len(set(args.concurrency)) != len(args.concurrency)
@@ -52,11 +53,27 @@ def main():
         parser.error("Both circuit and key caches must be enabled")
     sweep_id = datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + uuid.uuid4().hex[:8]
     sweep_dir = Path("experiments/sweeps") / sweep_id
-    # cache.path is both the reusable S3 object prefix (under storage.s3_prefix)
-    # and the local cache root. A fresh path isolates both without deleting data.
-    if not args.warm_only:
+    # Reuse the configured shared cache by default; isolate only on explicit request.
+    if args.fresh_cache:
         user.cache.path = str(user.cache.path).rstrip("/") + "/sweeps/" + sweep_id
-    plan = ([] if args.warm_only else [("initial", 1, 1)])
+    if args.warm_only and args.fresh_cache:
+        parser.error("--warm-only and --fresh-cache cannot be combined")
+    _, runtime, _, _ = load_distributed_config(args.config, args.topology,
+        run_id=sweep_id, workload=args.workload, role="run")
+    if args.fresh_cache:
+        runtime.cache.path = user.cache.path
+    if args.warm_only:
+        initial = False
+    elif args.fresh_cache:
+        initial = True
+    else:
+        from experiments.scripts.sweep_cache_check import inspect_cache
+        ready, total = inspect_cache(runtime)
+        print(f"Compatible S3 cache bundles: {ready}/{total}", flush=True)
+        initial = ready != total
+        print("Initial R1 required (missing bundles)" if initial else
+              "Cache complete: skipping initial R1", flush=True)
+    plan = ([("initial", 1, 1)] if initial else [])
     plan += [("warm", n, rep) for n in args.concurrency
              for rep in range(1, args.warm_repeats + 1)]
     print(f"Sweep: {sweep_id} | workload: {user.workload}", flush=True)
