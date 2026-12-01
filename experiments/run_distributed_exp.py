@@ -110,27 +110,9 @@ def run_automatic(args, user, cfg, topology, nodes):
         for worker in workers:
             started.append(worker)
             group.add(worker)
-        # Check worker-to-coordinator TCP connectivity before submission.
-        # The workers then register through their ordinary polling/heartbeat RPCs.
-        deadline = time.monotonic() + 60
-        while time.monotonic() < deadline:
-            group.raise_if_any_failed()
-            if all(w.returncode() is None for w in workers):
-                # gRPC health is checked remotely before submission below.
-                ready = True
-                for worker in workers:
-                    check = "import socket; socket.create_connection((" + repr(str(topology.coordinator.host)) + "," + str(cfg.coordinator.port) + "),5).close()"
-                    try:
-                        subprocess.run(worker.ssh_command(shlex.join([worker.python, "-c", check])),
-                                       check=True, timeout=15)
-                    except (subprocess.SubprocessError, OSError):
-                        ready = False
-                        break
-                if ready:
-                    break
-            time.sleep(1)
-        else:
-            raise TimeoutError("Workers cannot reach coordinator")
+        from experiments.scripts.worker_readiness import wait_for_workers
+        wait_for_workers(cfg.coordinator.state_db_path, nodes, group, logger,
+                         timeout=args.worker_ready_timeout)
         client_cfg = OmegaConf.create(OmegaConf.to_container(cfg, resolve=True))
         client_cfg.coordinator.host = "127.0.0.1"
         submit(client_cfg, args.timeout, group, requests.append)
@@ -179,10 +161,12 @@ def main():
     parser.add_argument("--node")
     parser.add_argument("--workload")
     parser.add_argument("--timeout", type=float, default=3600, help="Submission polling limit in seconds")
+    parser.add_argument("--worker-ready-timeout", type=float, default=120,
+                        help="Seconds to wait for every worker to poll the coordinator")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if args.timeout <= 0:
-        parser.error("--timeout must be positive")
+    if args.timeout <= 0 or args.worker_ready_timeout <= 0:
+        parser.error("Timeouts must be positive")
     if args.run_id is None:
         if args.role != "run":
             parser.error("--run-id is required for manual roles")

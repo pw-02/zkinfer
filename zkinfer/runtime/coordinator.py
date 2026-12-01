@@ -81,6 +81,7 @@ class Coordinator:
         self.active_requests: Dict[str, InferenceRequest] = {}
         self.active_jobs: Dict[str, ProofJob] = {}
         self.node_heartbeats: Dict[str, datetime] = {}
+        self.polling_nodes: set[str] = set()
         self.node_status: Dict[str, dict] = {}
         self.scheduler = JobScheduler(policy=self.scheduler_policy)
         self.scheduler_policy = self.scheduler.policy
@@ -389,6 +390,11 @@ class Coordinator:
         with self.lock:
             self._record_node_locked(node=node, status="POLLING")
             job = self.scheduler.next_job(node)
+            if node.node_id not in self.polling_nodes:
+                if self.state_store:
+                    self.state_store.append_event("node_ready", payload={"node_id": node.node_id})
+                self.polling_nodes.add(node.node_id)
+                self.logger.info("Node %s | ready to accept jobs", node.node_id)
             if job is None:
                 return None
             self._mark_job_in_progress_locked(job, node.node_id)
@@ -466,6 +472,10 @@ class Coordinator:
                 ]
                 for job_id in leased_jobs:
                     self._requeue_active_job_locked(job_id)
+                if node_id in self.polling_nodes:
+                    if self.state_store:
+                        self.state_store.append_event("node_unready", payload={"node_id": node_id})
+                    self.polling_nodes.discard(node_id)
                 self.node_heartbeats.pop(node_id, None)
                 self.node_status.pop(node_id, None)
 

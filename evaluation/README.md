@@ -124,3 +124,5 @@ commit must be available from origin. Set false for check-only behavior.
 Run this only on dedicated, idle workers; do not share a checkout with another
 active experiment. Git fetch or checkout failures not resolved by force
 checkout abort the launch rather than deleting arbitrary files.
+
+Automatic distributed runs now wait for every configured worker's first successful scheduler poll (recorded in the fresh coordinator state database). TCP connectivity alone is no longer sufficient. A worker heartbeat timeout invalidates its readiness; early process exit or missing workers abort before submission. Default startup wait is 120 seconds, adjustable with `--worker-ready-timeout`. This excludes runtime startup from measured request latency without changing request timing definitions.
