@@ -1,0 +1,26 @@
+INFO:preparation:Preparing request req_97fad51cbea9 using split_mode=fixed operators_per_partition=16 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/4 | sub_model_1
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p16_simplified/conv_relu_add_c38d4b019f56d70b
+INFO:zkinfer.preparation.progress:Partition 1/4 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 1/4 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/4 | witness ready | 21.53s | logrows=24
+INFO:zkinfer.preparation.progress:Partition 2/4 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p16_simplified/relu_conv_add_e6604f43d91d5f1b
+INFO:zkinfer.preparation.progress:Partition 2/4 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 2/4 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/4 | witness ready | 14.83s | logrows=24
+INFO:zkinfer.preparation.progress:Partition 3/4 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p16_simplified/relu_conv_add_bd43efa6e4739d55
+INFO:zkinfer.preparation.progress:Partition 3/4 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 3/4 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/4 | witness ready | 10.95s | logrows=23
+INFO:zkinfer.preparation.progress:Partition 4/4 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /data/shared/pwatters/project/zkinfer/storage/cache/resnet20_cifar100_c31e037317c00fc3/p16_simplified/relu_averagepool_reshape_gemm_a1f799543482fdd4
+INFO:zkinfer.preparation.progress:Partition 4/4 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 4/4 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/4 | witness ready | 0.77s | logrows=17
+INFO:preparation:Materialized 4 jobs into setup/request storage in 0.007s model + 0.056s input

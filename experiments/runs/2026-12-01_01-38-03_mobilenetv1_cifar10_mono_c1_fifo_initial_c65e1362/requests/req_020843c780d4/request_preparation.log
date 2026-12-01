@@ -1,0 +1,28 @@
+INFO:preparation:Preparing request req_020843c780d4 using split_mode=none operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/1 | mobilenetv1_cifar10
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/storage/cache/mobilenetv1_cifar10_0ac96f99eac94b43/monolithic_simplified/monolithic_0ac96f99eac94b43
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+INFO:tract_linalg.x86_64_fma:qmmm_i32: x86_64/avx2 activated
+INFO:tract_linalg.x86_64_fma:found f16c, added fake-f16 and q40-able kernels
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32, sigmoid_f32, tanh_f32: x86_64/fma activated
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32: x86_64/avx512f activated
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++----------------+--------------+-------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error     | median_error | max_error   | min_error    | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++----------------+--------------+-------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.00083821715 | 0.010982513  | 0.010982513 | -0.027972698 | 0.0077732233   | 0.010982513      | 0.027972698   | 0.0025029182  | 0.000113870854     | -0.0058129737      | 0.0070235757           |
++----------------+--------------+-------------+--------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 1138.87s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | circuit cache miss | calibration 1138.87s | compilation 0.75s
+INFO:zkinfer.preparation.progress:Partition 1/1 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | witness ready | 61.55s | logrows=24
+INFO:preparation:Materialized 1 jobs into setup/request storage in 0.036s model + 0.001s input
