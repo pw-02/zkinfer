@@ -128,7 +128,7 @@ if __name__ == "__main__":
         # "_tmp/split_mnist_classifier",
         # "_tmp/split_mnist_gan",
         # "_tmp/split_mobilenet",
-         "_tmp/split_nanoGPT",
+         "experiments\models\mnist_gan",
     ]
     for path in paths:
         gen_settings_files_for_all_models(path=path, run_args=run_args, run_calibration=run_calibration)
