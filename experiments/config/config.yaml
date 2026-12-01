@@ -5,7 +5,7 @@ workload: nano_gpt_2_layers_32_embd
  # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
 
 requests:
-  concurrency: 2 # Number of inference requests in one distributed burst.
+  concurrency: 4 # Number of inference requests in one distributed burst.
 
 partitioning:
   enabled: true # false proves the entire model as one job.
