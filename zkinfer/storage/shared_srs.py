@@ -104,9 +104,11 @@ def initialize_public_srs(bucket, sizes):
         for k in sizes:
             path = Path(tmp) / f"kzg{k}.srs"
             LOG.info("Retrieving EZKL public SRS: %s", path.name)
-            result = ezkl.get_srs(logrows=k, srs_path=str(path))
-            if inspect.isawaitable(result):
-                result = asyncio.run(result)
+            async def download():
+                result = ezkl.get_srs(logrows=k, srs_path=str(path))
+                return await result if inspect.isawaitable(result) else result
+
+            result = asyncio.run(download())
             if result is False or not path.is_file() or not path.stat().st_size:
                 raise RuntimeError(f"Public SRS unavailable: {path.name}")
         initialize_srs(bucket, tmp)
