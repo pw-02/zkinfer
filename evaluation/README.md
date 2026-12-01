@@ -54,3 +54,34 @@ before running collect_reports. The campaign runner remains gated pending
 end-to-end validation. SRS files must be provisioned separately.
 
 `cache.persist_downloads: false` is the default for S3-backed experiments. Existing local cache hits are still used; remote hits and newly generated artifacts are temporary. Set `true` to retain downloads and new artifacts in the mirrored local cache.
+
+## Manual distributed experiment launcher
+
+Run on already-provisioned hosts from the repository root with the same checkout,
+EZKL build, SRS and Conda environment. Edit `experiments/config/distributed.yaml`
+with the private coordinator/worker addresses and S3 bucket. Use the same
+`experiments/config/config.yaml` (or --config path) and topology on all hosts.
+Choose a fresh common run ID for every experiment.
+
+```bash
+# Coordinator terminal
+python -m experiments.run_distributed_exp coordinator --run-id pilot-01
+
+# Worker terminal (on the corresponding EC2 instance)
+python -m experiments.run_distributed_exp worker --run-id pilot-01 --node prover-1
+
+# Separate coordinator terminal, after worker startup
+python -m experiments.run_distributed_exp submit --run-id pilot-01
+```
+
+Add --dry-run to inspect resolved runtime settings without starting anything.
+Use Ctrl-C on workers after completion, then stop the coordinator. Each host
+writes under experiments/runs/pilot-01 in its own checkout. Copy worker logs
+and request artifact directories to the coordinator before running the collect
+role there. For retries across workers, use the coordinator's job_report.csv
+node_id to identify the accepted job directory; preserve other attempts separately.
+Do not overwrite accepted job artifacts with a stale attempt. The manual launcher
+does not provision instances, start remote processes, synchronize reports, or
+delete S3 request artifacts. Those steps are deliberately separate for the first
+cross-host smoke test. gRPC is unauthenticated: allow port 50051 only from trusted
+private hosts. No worker inbound gRPC port is needed.

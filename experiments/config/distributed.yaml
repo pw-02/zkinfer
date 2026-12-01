@@ -1,0 +1,14 @@
+# Deployment topology only. Workload and experiment settings remain in config.yaml.
+# Run the launcher on each host from its own repository checkout.
+coordinator:
+  host: null # Coordinator private IPv4 address or private DNS name.
+  port: 50051
+
+nodes:
+  - node_id: prover-1
+    host: null # Prover private IPv4 address or private DNS name.
+
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
