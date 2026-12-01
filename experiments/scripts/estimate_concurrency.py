@@ -114,3 +114,54 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+'''
+python -m experiments.scripts.estimate_concurrency \
+    --run experiments/runs/2026-11-29_*_nano_gpt_2_layers_32_embd_p1_* \
+    --memory-gib 64 \
+    --margin 0
+'''
+
+# Yes. \\(M\_{\text{node}}\\) is the **total physical RAM of a single prover instance**, not the combined memory of your four provers.
+
+# The parameters are:
+
+# | Parameter                  | Meaning                                                  |
+# | -------------------------- | -------------------------------------------------------- |
+# | \\(M\_{\text{node}}\\)     | Total RAM per prover                                     |
+# | \\(8\\)                    | Reserved memory per prover (GiB)                         |
+# | \\(M\_{\text{peak,max}}\\) | Largest observed peak memory of any individual proof job |
+# | \\(C\_{\text{static}}\\)   | Maximum concurrent jobs per prover                       |
+
+# For example, suppose each of your four provers has 64 GiB RAM and the largest proof job requires 18 GiB.
+
+# \\[ C\_{\text{static}}= \left\lfloor\frac{64-8}{18}\right\rfloor=3 \\]
+
+# You would configure:
+
+# ```
+# scheduling:
+#   max_jobs_per_prover: 3
+#   memory_admission: disabled
+#   memory_reserve_gib: 8
+# ```
+
+# Across your four provers, this allows up to **12 simultaneous proof jobs**.
+
+# To obtain the actual memory capacity, run this on any prover:
+
+# ```
+# free -h
+# ```
+
+# Or, for a more precise value in GiB:
+
+# ```
+# awk '/MemTotal/ {printf "%.3f GiB\n", $2/1048576}' /proc/meminfo
+# ```
+
+# Use that value for `--memory-gib` in the estimator, assuming all four provers are identical.
+
+# Remember that this is a memory-based concurrency estimate, not a guarantee of optimal performance or OOM prevention.

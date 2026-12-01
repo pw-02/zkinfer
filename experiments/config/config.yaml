@@ -23,7 +23,7 @@ preparation:
 
 scheduling:
   policy: fifo # fifo | lpt | resource_aware
-  max_jobs_per_prover: 1 # 1 = isolated; 2/4 = fixed cap; null = admission-controlled.
+  max_jobs_per_prover: 2 # 1 = isolated; 2/4 = fixed cap; null = admission-controlled.
   memory_admission: disabled # disabled | whole_job | stage
   memory_reserve_gib: 8 # RAM reserved for the OS and other processes.
 
@@ -32,7 +32,7 @@ proving:
   evict_pk_page_cache: true # Linux: flush and request eviction of only the PK before proving.
 
 verification:
-  enabled: true # false = skip proof and boundary verification for benchmarking only.
+  enabled: false # false = skip proof and boundary verification for benchmarking only.
 
 cache:
   path: storage/cache
@@ -43,8 +43,8 @@ cache:
   persist_downloads: false
 
 resources:
-  coordinator_threads: null # Rayon pool for preparation and verification; null = auto.
-  prover_threads: null # Rayon pool per proof subprocess; null = auto.
+  coordinator_threads: 32 # Rayon pool for preparation and verification; null = auto.
+  prover_threads: 16 # Rayon pool per proof subprocess; null = auto.
 
 resource_model:
   use_history: false # Load historical estimates for scheduling and admission.
@@ -64,3 +64,24 @@ storage:
   s3_bucket: zkinfer
   s3_prefix: ""
   request_path: storage/requests
+
+
+
+
+# | Specification        | c5a.8xlarge   |
+# | -------------------- | ------------- |
+# | Processor            | AMD EPYC 7R32 |
+# | Physical cores       | 16            |
+# | Logical CPUs (vCPUs) | 32            |
+# | RAM                  | 64 GiB        |
+# | Network bandwidth    | 10 Gbps       |
+
+# ### **Revised Rayon configuration**
+
+# | Max jobs per prover | Rayon threads per job |
+# | ------------------- | --------------------- |
+# | 1                   | 32                    |
+# | 2                   | 16                    |
+# | 4                   | 8                     |
+# | 8                   | 4                     |
+
