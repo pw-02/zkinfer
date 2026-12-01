@@ -58,6 +58,32 @@ def add_request(coordinator: Coordinator, setup_key="circuit"):
     return request, job
 
 
+class VerificationOptOutTests(unittest.TestCase):
+    def test_upfront_request_completes_unverified(self):
+        import json
+        from dataclasses import replace
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = runtime_config(Path(tmp))
+            cfg = replace(cfg, verification=replace(cfg.verification, enabled=False))
+            coordinator = Coordinator(cfg, logging.getLogger("test-unverified"))
+            try:
+                request, job = add_request(coordinator)
+                request.preparation_metrics["witness_preparation_mode"] = "upfront"
+                job.job_status = JobStatus.COMPLETED
+                with patch.object(coordinator, "_verify_request_if_enabled") as verify:
+                    coordinator._finalize_request(request.request_id)
+                    verify.assert_not_called()
+                self.assertEqual(request.request_status, RequestStatus.COMPLETED)
+                self.assertEqual(request.preparation_metrics["verification_status"], "skipped")
+                self.assertEqual(request.preparation_metrics["verification_time(s)"], 0.0)
+                report = json.loads((Path(request.reports_dir) / "verification_report.json").read_text())
+                self.assertFalse(report["enabled"])
+                self.assertIsNone(report["valid"])
+                self.assertEqual(report["status"], "skipped")
+            finally:
+                coordinator.shutdown()
+
+
 class ResultAcceptanceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

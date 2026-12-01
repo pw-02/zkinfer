@@ -829,6 +829,8 @@ class Coordinator:
                 return
 
         verification_report: Optional[Dict] = None
+        parent_request.preparation_metrics["verification_enabled"] = self.verification_config.enabled
+        parent_request.preparation_metrics["verification_status"] = "not_run"
         if parent_request.preparation_error is not None:
             final_status = RequestStatus.FAILED
             error_message = f"Preparation failed: {parent_request.preparation_error}"
@@ -846,7 +848,7 @@ class Coordinator:
                 failed_count,
             )
         else:
-            if self.verifier:
+            if self.verification_config.enabled:
                 self.logger.info("Request %s | verifying %d proofs", parent_request.request_id, len(parent_request.proof_jobs))
                 verify_started = time.perf_counter()
                 verification_report = self._verify_request_if_enabled(parent_request)
@@ -857,13 +859,20 @@ class Coordinator:
                                  "passed" if verification_report and verification_report.get("valid") else "failed",
                                  parent_request.preparation_metrics["verification_time(s)"])
             else:
-                exact = parent_request.preparation_metrics.get("witness_preparation_mode") == "upfront"
                 verification_report = {
-                    "enabled": False, "valid": not exact,
-                    "error": "Upfront requests require verification" if exact else "",
+                    "request_id": parent_request.request_id,
+                    "enabled": False, "valid": None, "status": "skipped",
+                    "total_verification_time_s": 0.0,
                 }
+                parent_request.preparation_metrics["verification_time(s)"] = 0.0
+                self.logger.warning("Request %s | verification skipped (benchmark only)",
+                                    parent_request.request_id)
 
-            if verification_report and not verification_report.get("valid", True):
+            verified = bool(verification_report and verification_report.get("valid") is True)
+            parent_request.preparation_metrics["verification_status"] = (
+                ("passed" if verified else "failed") if self.verification_config.enabled else "skipped"
+            )
+            if self.verification_config.enabled and not verified:
                 final_status = RequestStatus.FAILED
                 error_message = "Proof verification failed."
                 self.logger.error(
@@ -873,7 +882,8 @@ class Coordinator:
             else:
                 final_status = RequestStatus.COMPLETED
                 error_message = None
-                self.logger.info("Request %s completed.", parent_request.request_id)
+                self.logger.info("Request %s completed%s.", parent_request.request_id,
+                                 "" if self.verification_config.enabled else " (unverified)")
 
         with self.lock:
             parent_request.request_status = final_status
@@ -890,6 +900,9 @@ class Coordinator:
                 )
 
         try:
+            if verification_report is not None and not self.verification_config.enabled:
+                save_json(verification_report, str(Path(parent_request.reports_dir) / "verification_report.json"),
+                          storage_type="filesystem")
             write_request_report(
                 parent_request,
                 out_dir=parent_request.reports_dir,
@@ -918,7 +931,8 @@ class Coordinator:
         request: InferenceRequest,
     ) -> Optional[Dict]:
         if not self.verifier:
-            return {"enabled": False, "valid": True}
+            return {"enabled": self.verification_config.enabled, "valid": None,
+                    "status": "not_run"}
         try:
             report = run_verification(request, self.verifier, self.preparation_rayon_threads)
             if request.reports_dir:

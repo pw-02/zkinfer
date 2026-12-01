@@ -144,3 +144,7 @@ python -m experiments.scripts.estimate_concurrency --run experiments/runs/<run-i
 ````
 
 Use actual reported RAM (not nominal EC2 capacity), and optionally supply several matching cold/warm runs to capture key generation and cache-hit paths. The estimate is floor((RAM - reserve)/(maximum sampled process-tree RSS * (1 + margin))). The reserve defaults to the saved run setting; margin defaults to 0.1. Missing job measurements and incomplete/failed profiles are rejected. No config is changed automatically. Sampled RSS is not a hard peak bound and does not include all supervisor/transfer overhead; validate under load and control CPU threads. Keep the resulting cap fixed when varying request concurrency. A zero cap means the workload does not fit the chosen budget.
+
+### Verification-free benchmarking
+
+Verification remains enabled by default. Set `verification.enabled: false` in the experiment YAML to skip coordinator-side proof and split-chain verification. Successful proof jobs still complete normally; the request is explicitly unverified (`verification_status=skipped`, `valid=null`, zero verification time). Failed preparation or proof jobs still fail the request. Do not treat these results as cryptographically validated. Keep verification settings identical across performance comparisons. If later verification is needed, retain proof artifacts with `output.keep_proofs: true`.

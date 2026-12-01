@@ -84,6 +84,7 @@ def _validate(user: DictConfig) -> None:
         raise ValueError("partitioning.max_propagated_scale must be in [0, 62]")
     _boolean(user.partitioning.get("allow_boundary_rescale", True),
              "partitioning.allow_boundary_rescale")
+    _boolean(user.get("verification", {}).get("enabled", True), "verification.enabled")
     _positive_int(user.get("requests", {}).get("concurrency", 1), "requests.concurrency")
     preparation = user.get("preparation", {})
     _choice(preparation.get("dispatch", "batch"), "preparation.dispatch", ("batch", "streaming"))

@@ -206,6 +206,8 @@ def write_request_report(request, out_dir: str = "reports") -> Dict[str, Any]:
         "queue_wait_time(s)": queue_wait_time_s,
         "request_runtime(s)": request_runtime_s,
         "total_elapsed_time(s)": total_elapsed_time_s,
+        "verification_enabled": request.preparation_metrics.get("verification_enabled"),
+        "verification_status": request.preparation_metrics.get("verification_status"),
         "verification_time(s)": float(request.preparation_metrics.get("verification_time(s)", 0.0) or 0.0),
         "witness_preparation_mode": request.preparation_metrics.get("witness_preparation_mode", "independent"),
         "preparation_dispatch": request.preparation_metrics.get("preparation_dispatch", "batch"),

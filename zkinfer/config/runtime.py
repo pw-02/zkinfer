@@ -197,8 +197,11 @@ def _resolve_state_store_config(cfg: DictConfig) -> StateStoreConfig:
 
 def _resolve_verification_config(cfg: DictConfig) -> VerificationConfig:
     verification = cfg.get("verification", {})
+    enabled = verification.get("enabled", True)
+    if type(enabled) is not bool:
+        raise ValueError("verification.enabled must be a boolean")
     return VerificationConfig(
-        enabled=bool(verification.get("enabled", cfg.coordinator.get("witness_preparation", "upfront") == "upfront")),
+        enabled=enabled,
         srs_dir=str(_resolve_path(verification.get("srs_dir", "srs"))),
         require_split_chain=bool(verification.get("require_split_chain", False)),
         write_request_manifest=bool(verification.get("write_request_manifest", True)),
@@ -293,7 +296,7 @@ def normalize_runtime_config(cfg: DictConfig) -> DictConfig:
                 "path": cfg.resource_model.path,
             },
         },
-        "verification": {"enabled": True, "require_split_chain": False,
+        "verification": {"enabled": cfg.get("verification", {}).get("enabled", True), "require_split_chain": False,
                          "write_request_manifest": True},
     })
 
@@ -383,9 +386,6 @@ def build_runtime_config(cfg: DictConfig, process_role: Optional[str] = None) ->
     witness_preparation = str(cfg.coordinator.get("witness_preparation", "upfront"))
     if witness_preparation not in {"independent", "upfront"}:
         raise ValueError("coordinator.witness_preparation must be independent or upfront")
-    if witness_preparation == "upfront":
-        if not verification.enabled:
-            raise ValueError("Upfront witness preparation requires verification.enabled=true")
 
     scale_cap = cfg.coordinator.get("max_propagated_scale", 0)
     if type(scale_cap) is not int or not 0 <= scale_cap <= 62:

@@ -48,6 +48,7 @@ def write_burst_report(root, cfg, outcomes, errors, num_nodes):
         "memory_admission": cfg.scheduling.memory_admission,
         "scheduler": cfg.scheduling.policy,
         "key_representation": cfg.proving.key_representation,
+        "verification_enabled": getattr(getattr(cfg, "verification", None), "enabled", True),
         "accepted_requests": len(outcomes),
         "completed_requests": sum(s == "completed" for s in outcomes.values()),
         "unsuccessful_requests": sum(s != "completed" for s in outcomes.values()),

@@ -35,6 +35,22 @@ class LauncherConfigTests(unittest.TestCase):
             "2026-11-25_12-30-00_bert_p4_c1_fifo_abcd",
         )
 
+    def test_verification_opt_out(self):
+        from zkinfer.config.runtime import build_runtime_config
+        from experiments.run_local_exp import common_overrides
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.yaml"
+            for enabled in (True, False):
+                self.user.verification = {"enabled": enabled}
+                OmegaConf.save(self.user, path)
+                _, cfg = load_config(path, run_dir=tmp)
+                self.assertIs(build_runtime_config(cfg).verification.enabled, enabled)
+                self.assertIn(f"verification.enabled={str(enabled).lower()}", common_overrides(cfg))
+            self.user.verification.enabled = "false"
+            OmegaConf.save(self.user, path)
+            with self.assertRaisesRegex(ValueError, "verification.enabled"):
+                load_config(path)
+
     def test_public_cap_translation_and_legacy_alias(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.yaml"
