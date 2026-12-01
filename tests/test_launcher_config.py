@@ -29,11 +29,31 @@ class LauncherConfigTests(unittest.TestCase):
         self.user.cache["keys"] = False
         self.user.scheduling.policy = "fifo"
         self.user.scheduling.memory_admission = "disabled"
-        self.user.scheduling.max_concurrent_jobs = 1
+        self.user.scheduling.max_jobs_per_prover = 1
         self.assertEqual(
             make_run_name(self.user, now=self.now, suffix="abcd"),
             "2026-11-25_12-30-00_bert_p4_c1_fifo_abcd",
         )
+
+    def test_public_cap_translation_and_legacy_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.yaml"
+            self.user.scheduling.max_jobs_per_prover = 2
+            OmegaConf.save(self.user, path)
+            user, cfg = load_config(path)
+            self.assertEqual(user.scheduling.max_jobs_per_prover, 2)
+            self.assertEqual(cfg.scheduling.max_concurrent_jobs, 2)
+            self.assertNotIn("max_jobs_per_prover", cfg.scheduling)
+            self.user.scheduling.pop("max_jobs_per_prover")
+            self.user.scheduling.max_concurrent_jobs = 4
+            OmegaConf.save(self.user, path)
+            user, cfg = load_config(path)
+            self.assertEqual(user.scheduling.max_jobs_per_prover, 4)
+            self.assertEqual(cfg.scheduling.max_concurrent_jobs, 4)
+            self.user.scheduling.max_jobs_per_prover = 2
+            OmegaConf.save(self.user, path)
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                load_config(path)
 
     def test_sweep_metadata_and_run_name(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +83,7 @@ class LauncherConfigTests(unittest.TestCase):
 
     def test_monolithic_and_auto(self):
         self.user.partitioning.enabled = False
-        self.user.scheduling.max_concurrent_jobs = None
+        self.user.scheduling.max_jobs_per_prover = None
         self.user.scheduling.memory_admission = "stage"
         self.assertIn("_mono_", make_run_name(self.user, now=self.now))
         self.assertIn("_cauto_", make_run_name(self.user, now=self.now))
@@ -136,7 +156,7 @@ class LauncherConfigTests(unittest.TestCase):
     def test_invalid_configuration(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.yaml"
-            self.user.scheduling.max_concurrent_jobs = None
+            self.user.scheduling.max_jobs_per_prover = None
             self.user.scheduling.memory_admission = "disabled"
             OmegaConf.save(self.user, path)
             with self.assertRaisesRegex(ValueError, "requires memory admission"):

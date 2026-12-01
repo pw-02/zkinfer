@@ -131,4 +131,16 @@ Automatic distributed runs now wait for every configured worker's first successf
 
 Set `requests.concurrency` in `experiments/config/config.yaml` (default 1). The automatic distributed launcher submits one finite burst of that many independent requests using the configured model and input, waits for all accepted requests to finish, and collects per-request reports. Keep the preparation queue large enough for the burst (workers + max_pending >= concurrency). This is not a sustained arrival-rate benchmark. Failed bursts retain S3 artifacts and report the failure; successful throughput is intentionally blank for incomplete bursts. `burst_report.csv` uses coordinator timestamps, with proof delivery defined as the last successful proof job completion and verification-inclusive latency reported separately. P95 uses nearest rank and needs repeated observations.
 
-For admission ablation, keep model, partitioning, key representation, cache state, scheduler and thread budget fixed. Existing scheduling.max_concurrent_jobs and scheduling.memory_admission support Static-1/2/4 (disabled) and Dynamic (4, whole_job or stage). Use whole_job for a peak-memory admission comparison and ensure compatible resource history is populated and enabled if required. The baseline still has the supervisor's common free-memory safety guard. Do not equate a configured cap with observed simultaneous jobs. Do not change config on a running experiment.
+For admission ablation, keep model, partitioning, key representation, cache state, scheduler and thread budget fixed. Existing scheduling.max_jobs_per_prover and scheduling.memory_admission support Static-1/2/4 (disabled) and Dynamic (4, whole_job or stage). Use whole_job for a peak-memory admission comparison and ensure compatible resource history is populated and enabled if required. The baseline still has the supervisor's common free-memory safety guard. Do not equate a configured cap with observed simultaneous jobs. Do not change config on a running experiment.
+
+### Profile-derived static admission
+
+The experiment-facing cap is now `scheduling.max_jobs_per_prover`; older experiment files using `max_concurrent_jobs` remain accepted. The internal runtime and resolved run snapshots retain the old name. Conflicting values are rejected.
+
+After a successful isolated profiling run, use:
+
+```bash
+python -m experiments.scripts.estimate_concurrency --run experiments/runs/<run-id> --memory-gib 64
+````
+
+Use actual reported RAM (not nominal EC2 capacity), and optionally supply several matching cold/warm runs to capture key generation and cache-hit paths. The estimate is floor((RAM - reserve)/(maximum sampled process-tree RSS * (1 + margin))). The reserve defaults to the saved run setting; margin defaults to 0.1. Missing job measurements and incomplete/failed profiles are rejected. No config is changed automatically. Sampled RSS is not a hard peak bound and does not include all supervisor/transfer overhead; validate under load and control CPU threads. Keep the resulting cap fixed when varying request concurrency. A zero cap means the workload does not fit the chosen budget.

@@ -46,6 +46,16 @@ def _reuse(user: DictConfig, kind: str) -> bool:
     return user.cache[kind]
 
 
+def prover_cap(scheduling):
+    """Accept the public name or legacy runtime name, but reject ambiguity."""
+    if "max_jobs_per_prover" in scheduling:
+        cap = scheduling.max_jobs_per_prover
+        if "max_concurrent_jobs" in scheduling and scheduling.max_concurrent_jobs != cap:
+            raise ValueError("Conflicting max_jobs_per_prover and max_concurrent_jobs")
+        return cap
+    return scheduling.max_concurrent_jobs
+
+
 def _validate(user: DictConfig) -> None:
     workload = user.workload
     if (
@@ -95,9 +105,9 @@ def _validate(user: DictConfig) -> None:
         _boolean(user.resource_model[kind], f"resource_model.{kind}")
     _choice(user.scheduling.policy, "scheduling.policy", SCHEDULERS)
     _choice(user.scheduling.memory_admission, "scheduling.memory_admission", ADMISSION_MODES)
-    cap = user.scheduling.max_concurrent_jobs
+    cap = prover_cap(user.scheduling)
     if cap is not None:
-        _positive_int(cap, "scheduling.max_concurrent_jobs")
+        _positive_int(cap, "scheduling.max_jobs_per_prover")
     elif user.scheduling.memory_admission == "disabled":
         raise ValueError("Unlimited concurrency requires memory admission")
     _number(user.scheduling.memory_reserve_gib, "scheduling.memory_reserve_gib", allow_zero=True)
@@ -134,7 +144,7 @@ def make_run_name(
     """Describe requested settings, not observed cache hits or run outcomes."""
     timestamp = (now or datetime.now()).strftime("%Y-%m-%d_%H-%M-%S")
     partition = f"p{user.partitioning.size}" if user.partitioning.enabled else "mono"
-    cap = user.scheduling.max_concurrent_jobs
+    cap = prover_cap(user.scheduling)
     concurrency = f"c{cap}" if cap is not None else "cauto"
     policy = {"fifo": "fifo", "lpt": "lpt", "resource_aware": "resource"}[user.scheduling.policy]
     unique = suffix if suffix is not None else uuid.uuid4().hex[:8]
@@ -169,8 +179,15 @@ def load_config(
         user.requests.concurrency = 1
     _validate(user)
 
+    cap = prover_cap(user.scheduling)
+    user.scheduling.pop("max_concurrent_jobs", None)
+    user.scheduling.max_jobs_per_prover = cap
+    runtime_user = OmegaConf.create(OmegaConf.to_container(user, resolve=True))
+    runtime_user.scheduling.pop("max_jobs_per_prover")
+    runtime_user.scheduling.max_concurrent_jobs = cap
+
     defaults = OmegaConf.load(CONFIG_DIR.parents[1] / "zkinfer/config/config.yaml")
-    cfg = OmegaConf.merge(defaults, user, {
+    cfg = OmegaConf.merge(defaults, runtime_user, {
         "suite": {"workloads": [user.workload]},
         "node": {"node_id": "local-node"},
         "paths": {"runs_dir": "experiments/runs"},
