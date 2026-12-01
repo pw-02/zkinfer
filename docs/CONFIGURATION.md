@@ -79,7 +79,7 @@ or NFS reads.
 
 ### Proving-key representation
 
-`proving.key_representation: full | reduced | compact` selects the persistent format of newly generated keys. The default is `full`. The node passes this setting to each prover subprocess as `EZKL_PK_REPRESENTATION`. Updated EZKL/Halo2 bindings automatically detect the stored representation when reading. Existing cached keys are reused irrespective of the requested representation; to compare formats set `cache.keys: false` (or use separate cache roots). This setting does not change the in-memory proving algorithm or verification keys. Results record the requested representation, not necessarily the format of a cache hit.
+`proving.key_representation: full | reduced | compact` selects the persistent format of newly generated keys. The default is `full`. The node passes this setting to each prover subprocess as `EZKL_PK_REPRESENTATION`. Updated EZKL/Halo2 bindings automatically detect the stored representation when reading. Keys are cached beneath each partition in `full/`, `reduced/` or `compact/`, with per-representation metadata. The model and prepared circuit remain shared at the partition root. Old unlabelled root-level keys are retained but not restored, because their format cannot be inferred from the old metadata. They can be explicitly migrated after independently establishing their representation; otherwise the next request generates the selected format. This setting does not change the in-memory proving algorithm or verification keys. Reports record both requested and observed representations.
 
 ### Proving-key profiling
 

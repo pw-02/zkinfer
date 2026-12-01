@@ -9,6 +9,12 @@ from zkinfer.storage.partition_cache import (
 )
 
 
+def representation_root(root, representation):
+    if representation not in ("full", "reduced", "compact"):
+        raise ValueError("Invalid proving-key representation")
+    return Path(root) / representation
+
+
 class ArtifactTransfer:
     SETUP_FILES = ("settings.json", "network.compiled", "pk.json", "vk.json")
     KEY_FILES = ("pk.json", "vk.json")
@@ -40,16 +46,18 @@ class ArtifactTransfer:
             "local_path": str(path),
         }
 
-    def restore_setup(self, ref, setup_key, directory, prepared, srs_digest=None):
+    def restore_setup(self, ref, setup_key, directory, prepared, srs_digest=None, representation="full"):
         started = time.perf_counter()
         files = self.KEY_FILES if prepared else self.SETUP_FILES
         metrics = {"setup_key": setup_key, "shared_setup_uri": ref.uri,
                    "files": {}, "paths": {}, "bytes_downloaded": 0, "bytes_referenced": 0}
         if not ref.is_empty and ref.backend == "filesystem":
             with partition_lock(ref.uri) as root:
+                root = representation_root(root, representation)
                 info = metadata(root).get("keys", {})
                 hashes = info.get("sha256", {})
                 if (info.get("setup_key") == setup_key
+                        and info.get("representation") == representation
                         and info.get("srs_sha256") == srs_digest
                         and set(hashes) == set(files) and matches(root, hashes)):
                     for name in files:
@@ -61,13 +69,15 @@ class ArtifactTransfer:
         metrics["restore_time(s)"] = time.perf_counter() - started
         return metrics
 
-    def publish_setup(self, ref, setup_key, directory, prepared, srs_digest=None, circuit_hashes=None):
+    def publish_setup(self, ref, setup_key, directory, prepared, srs_digest=None, circuit_hashes=None, representation="full"):
         started = time.perf_counter()
         count = 0
         if not ref.is_empty and ref.backend == "filesystem":
             with partition_lock(ref.uri) as root:
+                canonical = metadata(root).get("circuit", {}).get("sha256", {})
+                root = representation_root(root, representation)
+                root.mkdir(parents=True, exist_ok=True)
                 info = metadata(root)
-                canonical = info.get("circuit", {}).get("sha256", {})
                 if "keys" in info:
                     logging.getLogger(__name__).info("Key cache publication skipped: committed keys exist at %s", root)
                 elif prepared and (not circuit_hashes or set(circuit_hashes) != {"settings.json", "network.compiled"}):
@@ -80,7 +90,7 @@ class ArtifactTransfer:
                     hashes = {name: checked_digest(path) for name, path in sources.items()}
                     count = sum(path.stat().st_size for path in sources.values())
                     publish_group(root, info, "keys",
-                                  {"setup_key": setup_key, "sha256": hashes,
+                                  {"setup_key": setup_key, "representation": representation, "sha256": hashes,
                                    "srs_sha256": srs_digest, "circuit_sha256": circuit_hashes}, sources)
         return {"bytes_uploaded": 0, "bytes_published": count,
                 "publish_time(s)": time.perf_counter() - started}

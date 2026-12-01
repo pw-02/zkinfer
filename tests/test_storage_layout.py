@@ -155,14 +155,14 @@ class NodeSetupLayoutTests(unittest.TestCase):
                 job.setup_cache_ref, job.artifact_key, task.setup_dir, False)
             bundle = Path(job.setup_cache_ref.uri)
             self.assertTrue((bundle / "model.onnx").exists())
-            self.assertTrue((bundle / "pk.json").exists())
-            self.assertTrue((bundle / "metadata.json").exists())
+            self.assertTrue((bundle / "full" / "pk.json").exists())
+            self.assertTrue((bundle / "full" / "metadata.json").exists())
             second_cfg = replace(cfg, node=replace(cfg.node,
                 runs_dir=str(root / "second-runs"), runtime_state_dir=str(root / "second-runtime")))
             second = NodeSupervisor(second_cfg)
             warm = second.prepare_local_task(lease_for(job, "warm"))
             self.assertNotEqual(warm.setup_dir, task.setup_dir)
-            self.assertEqual(Path(warm.cached_pk_path), bundle / "pk.json")
+            self.assertEqual(Path(warm.cached_pk_path), bundle / "full" / "pk.json")
             self.assertEqual(warm.transfer_metrics["model"]["bytes_downloaded"], 0)
             self.assertGreater(warm.transfer_metrics["setup"]["bytes_referenced"], 0)
             cold_node = NodeSupervisor(replace(second_cfg, setup_store=replace(cfg.setup_store, enabled=False)))
@@ -170,7 +170,7 @@ class NodeSetupLayoutTests(unittest.TestCase):
             self.assertFalse((Path(cold.setup_dir) / "pk.json").exists())
             self.assertEqual(cold.transfer_metrics["setup"]["bytes_downloaded"], 0)
             self.assertNotIn("cache_hit", cold.transfer_metrics["model"])
-            self.assertEqual((bundle / "pk.json").read_bytes(), b"derived setup")
+            self.assertEqual((bundle / "full" / "pk.json").read_bytes(), b"derived setup")
 
     def test_cold_request_still_has_reusable_model_reference(self):
         with tempfile.TemporaryDirectory() as tmp:

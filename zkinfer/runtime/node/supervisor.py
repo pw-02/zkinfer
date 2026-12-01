@@ -26,7 +26,7 @@ import zkinfer.proto.zkservice_pb2_grpc as pb_grpc
 from zkinfer.config.runtime import RuntimeConfig, build_runtime_config
 from zkinfer.runtime.data_plane import ArtifactRef
 from zkinfer.runtime.rayon_config import rayon_environment
-from zkinfer.runtime.node.artifact_transfer import ArtifactTransfer
+from zkinfer.runtime.node.artifact_transfer import ArtifactTransfer, representation_root
 from zkinfer.runtime.node.stage_admission import (
     StageAdmissionController,
     StageResourceHistory,
@@ -522,6 +522,7 @@ class NodeSupervisor:
                     local_task.setup_dir, bool(local_task.prepared_witness_path),
                     srs_digest=result.metrics.get("prover_srs_sha256"),
                     circuit_hashes=circuit_hashes,
+                    representation=self.cfg.node.key_representation,
                 )
                 self.logger.info("Key cache | job=%s | bytes saved=%s",
                                  lease.job_id, setup_publish_metrics.get("bytes_published", 0))
@@ -651,18 +652,21 @@ class NodeSupervisor:
                 setup_ref = from_pb_artifact(lease.setup_cache)
                 if srs.is_file():
                     setup_metrics = transfer.restore_setup(setup_ref, setup_key, setup_dir, True,
-                                                          srs_digest=checked_digest(srs))
+                                                          srs_digest=checked_digest(srs),
+                                                          representation=self.cfg.node.key_representation)
                 cached_pk_path = setup_metrics.get("paths", {}).get("pk.json")
                 cached_vk_path = setup_metrics.get("paths", {}).get("vk.json")
                 if not cached_pk_path:
                     with partition_lock(setup_ref.uri) as root:
-                        if "keys" not in metadata(root):
+                        key_root = representation_root(root, self.cfg.node.key_representation)
+                        if "keys" not in metadata(key_root):
                             setup_dir = tempfile.mkdtemp(prefix=".keys-", dir=root)
                             publish_keys = True
         elif self.cfg.setup_store.enabled:
             # Historical programmatic callers, not the supported linked path.
             setup_metrics = transfer.restore_setup(from_pb_artifact(lease.setup_cache),
-                                                   setup_key, setup_dir, False)
+                                                   setup_key, setup_dir, False,
+                                                   representation=self.cfg.node.key_representation)
             for name, path in setup_metrics.get("paths", {}).items():
                 if name == "settings.json":
                     prepared_settings_path = path
