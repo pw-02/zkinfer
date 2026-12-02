@@ -36,8 +36,8 @@ def main():
     parser.add_argument("--workload")
     parser.add_argument("--concurrency", nargs="+", type=int, default=[1, 2, 4, 8])
     parser.add_argument("--warm-repeats", type=int, default=1)
-    parser.add_argument("--timeout", type=float, default=7200,
-                        help="Per-run submission polling timeout (seconds)")
+    parser.add_argument("--timeout", type=float, default=21600,
+                        help="Per-run submission polling timeout in seconds (default: 6 hours)")
     parser.add_argument("--warm-only", action="store_true",
                         help="Skip initial run and use the existing configured cache")
     parser.add_argument("--fresh-cache", action="store_true", help="Use a new isolated cache and force an initial run")
