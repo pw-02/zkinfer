@@ -26,7 +26,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
 # ========================== DATA: EDIT HERE ==========================
-SYNTHETIC = True
+SYNTHETIC = False
 MODELS = ['NanoGPT', 'ResNet20', 'MobileNetV1', 'VAE Decoder']
 SYSTEMS = ['EZKL', 'EZKL (Parallel)', 'zkComposer*', 'ZkServe']
 BURSTS = [1, 2, 4, 8]
@@ -37,8 +37,8 @@ NODES = [1, 2, 4, 8]
 # The examples are illustrative, not estimates of EC2 feasibility.
 SERVING = {
     'NanoGPT': {
-        'latency': [[ 'OOM']*4, [350,390,540,930], [420,460,620,1100], [300,340,450,750]],
-        'throughput': [['OOM']*4, [10.0,17,22,25], [8.3,14,19,21], [12,20,27,33]],
+        'latency': [[ 'OOM']*4, [704.12,913.77,1437.76,2890.58], [420,460,620,1100], [300,340,450,750]],
+        'throughput': [['OOM']*4, [5.11,6.66,8.01,8.33], [8.3,14,19,21], [12,20,27,33]],
     },
     'ResNet20': {
         'latency': [['OOM']*4, [230,270,410,690], [200,240,350,620], [180,210,290,490]],
