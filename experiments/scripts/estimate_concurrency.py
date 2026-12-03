@@ -119,7 +119,7 @@ if __name__ == "__main__":
 
 '''
 python -m experiments.scripts.estimate_concurrency \
-    --run experiments/runs/2026-12-01_12-40-30_mobilenetv1_cifar10_p1_* \
+    --run experiments/runs/2026-12-02_01-13-00_mobilenetv1_cifar10_p1_c1_* \
     --memory-gib 64 \
     --margin 0
 '''

@@ -18,12 +18,12 @@ partitioning:
 
 preparation:
   dispatch: batch # batch | streaming
-  workers: 1 # Concurrent request preparations; independent of proof workers.
+  workers: 2 # Concurrent request preparations; independent of proof workers.
   max_pending: 8 # Waiting preparations; reject new requests when full.
 
 scheduling:
   policy: fifo # fifo | lpt | resource_aware
-  max_jobs_per_prover: 2 # 1 = isolated; 2/4 = fixed cap; null = admission-controlled.
+  max_jobs_per_prover: 1 # 1 = isolated; 2/4 = fixed cap; null = admission-controlled.
   memory_admission: disabled # disabled | whole_job | stage
   memory_reserve_gib: 8 # RAM reserved for the OS and other processes.
 
