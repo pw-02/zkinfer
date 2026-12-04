@@ -1,0 +1,145 @@
+INFO:preparation:Preparing request req_869907adfd4a using split_mode=fixed operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/6 | sub_model_1
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/gemm_7bbaf06f79a15e01
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+----------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error   | max_error    | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+----------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.00000033397225 | 0.000012263656 | 0.0001315698 | -0.00012054667 | 0.000024896592 | 0.000012263656   | 0.0001315698  | 0             | 0.0000000009778277 | -0.002381198       | 0.0054029333           |
++------------------+----------------+--------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 105.45s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/6 | circuit cache miss | calibration 105.45s | compilation 0.43s
+INFO:zkinfer.preparation.progress:Partition 1/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/6 | witness ready | 2.83s | logrows=21
+INFO:zkinfer.preparation.progress:Partition 2/6 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/reshape_fe594cf676349422
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error   | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000002701854 | 0.000006452203 | 0.000061035156 | -0.000061020255 | 0.000030308656 | 0.000006452203   | 0.000061035156 | 0             | 0.0000000012291008 | 0.0008852105       | 0.0037270088           |
++-----------------+----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 13.55s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/6 | circuit cache miss | calibration 13.55s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 2/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/6 | witness ready | 0.40s | logrows=18
+INFO:zkinfer.preparation.progress:Partition 3/6 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/convtranspose_dd5eaca9af4a8a04
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-------------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error        | median_error    | max_error     | min_error      | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-------------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.000000039498868 | -0.000012006611 | 0.00013939664 | -0.00013189018 | 0.000027083068 | 0.000012006611   | 0.00013939664 | 0             | 0.0000000011651766 | -0.0060466947      | 0.0129102              |
++-------------------+-----------------+---------------+----------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 280.17s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/6 | circuit cache miss | calibration 280.17s | compilation 0.01s
+INFO:zkinfer.preparation.progress:Partition 3/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/6 | witness ready | 9.23s | logrows=25
+INFO:zkinfer.preparation.progress:Partition 4/6 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/relu_8c2f946c877187a1
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++--------------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error         | median_error | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++--------------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| -0.000000090060894 | 0            | 0.000061020255 | -0.000061035156 | 0.000016098584 | 0                | 0.000061035156 | 0             | 0.0000000006553202 | 0.00044049296      | 0.0031306397           |
++--------------------+--------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 37.65s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/6 | circuit cache miss | calibration 37.65s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 4/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 4/6 | witness ready | 1.14s | logrows=20
+INFO:zkinfer.preparation.progress:Partition 5/6 | sub_model_5
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/convtranspose_5caae84a65f50b6f
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++------------------+-------------------+----------------+-----------------+----------------+-------------------+----------------+---------------+----------------------+--------------------+------------------------+
+| mean_error       | median_error      | max_error      | min_error       | mean_abs_error | median_abs_error  | max_abs_error  | min_abs_error | mean_squared_error   | mean_percent_error | mean_abs_percent_error |
++------------------+-------------------+----------------+-----------------+----------------+-------------------+----------------+---------------+----------------------+--------------------+------------------------+
+| -0.0000015064712 | 0.000000052154064 | 0.000028098933 | -0.000037424266 | 0.00000836969  | 0.000000052154064 | 0.000037424266 | 0             | 0.000000000106263304 | -0.00037794645     | 0.002021715            |
++------------------+-------------------+----------------+-----------------+----------------+-------------------+----------------+---------------+----------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 116.75s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/6 | circuit cache miss | calibration 116.75s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 5/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 5/6 | witness ready | 3.22s | logrows=22
+INFO:zkinfer.preparation.progress:Partition 6/6 | sub_model_6
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-03_10-54-53_vae_decoder_medium_p1_c1_fifo_ab57548e/requests/req_869907adfd4a/.prepare-9tro5hq8/circuits/vae_decoder_medium_f67e702ba9022fab/p1_simplified/sigmoid_b2c2d23c90d19f33
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+INFO:tract_linalg.x86_64_fma:qmmm_i32: x86_64/avx2 activated
+INFO:tract_linalg.x86_64_fma:found f16c, added fake-f16 and q40-able kernels
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32, sigmoid_f32, tanh_f32: x86_64/fma activated
+INFO:tract_linalg.x86_64_fma:mmm_f32, mmv_f32: x86_64/avx512f activated
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 10) ------------->
+
++-----------------+-----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error      | median_error    | max_error      | min_error      | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-----------------+-----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| 0.0000028365127 | -0.000028908253 | 0.000076293945 | -0.00007620454 | 0.000031524305 | 0.000028908253   | 0.000076293945 | 0             | 0.0000000013818592 | 0.0000053161325    | 0.00006205486          |
++-----------------+-----------------+----------------+----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 9.95s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/6 | circuit cache miss | calibration 9.95s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 6/6 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 6/6 | witness ready | 0.34s | logrows=18
+INFO:zkinfer.preparation.progress:Partition sub_model_1 | Circuit cache miss
+INFO:zkinfer.preparation.progress:Partition sub_model_2 | Circuit cache miss
+INFO:zkinfer.preparation.progress:Partition sub_model_3 | Circuit cache miss
+INFO:zkinfer.preparation.progress:Partition sub_model_4 | Circuit cache miss
+INFO:zkinfer.preparation.progress:Partition sub_model_5 | Circuit cache miss
+INFO:zkinfer.preparation.progress:Partition sub_model_6 | Circuit cache miss
+INFO:preparation:Materialized 6 jobs into setup/request storage in 14.227s model + 21.288s input
