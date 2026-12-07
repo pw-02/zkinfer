@@ -32,3 +32,26 @@ git config --global credential.helper store
 git add experiments/runs/ experiments/config/config.yaml && \
 git commit -m "Update serving experiment results" && \
 git pull --rebase && git push
+
+
+git pull origin ccgrid-upstream-v23
+tmux new -s scheduling
+for model in nano_gpt_2_layers_32_embd resnet20_cifar100; do
+    python -u -m experiments.run_local_exp \
+        --config experiments/config/scheduling_eval.yaml \
+        --workload "$model" \
+        --timeout 21600 || break
+done
+
+
+3. Determine the memory budget
+Before proceeding, I want to examine the resulting memory measurements.
+
+Your server has 755 GiB of RAM, so using its entire memory capacity may make dynamic memory admission largely redundant at eight concurrent prover processes.
+
+We need a budget that satisfies two conditions:
+- Every individual proof job can execute within the budget.
+- The combined memory requirements of some groups of proof jobs exceed the budget.
+This allows us to demonstrate the benefit of admitting jobs according to their individual resource requirements.
+
+I would determine this from the new profiling results rather than arbitrarily selecting 64 GiB.
