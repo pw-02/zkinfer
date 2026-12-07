@@ -29,7 +29,7 @@ def worker(args):
         pk.parent.mkdir(parents=True, exist_ok=True)
         temp = pk.with_suffix(".tmp")
         if not ezkl.setup(model, str(pk.parent / "vk.key"), str(temp),
-                          str(Path(cfg.srs).resolve()), None, False):
+                          str(Path(cfg.srs).resolve()), cfg.get("witness"), False):
             raise RuntimeError("EZKL setup failed")
         temp.replace(pk)
         return
@@ -41,8 +41,14 @@ def worker(args):
         import boto3
         pk = trial / "pk.key"
         client = boto3.client("s3")
+        from boto3.s3.transfer import TransferConfig
+        limit = cfg.get("bandwidth_mib_s")
+        options = dict(max_concurrency=10, preferred_transfer_client="classic")
+        if limit is not None:
+            options["max_bandwidth"] = int(limit * 2**20)
         start = time.perf_counter()
-        client.download_file(cfg.s3_bucket, f"{cfg.s3_prefix.rstrip('/')}/{args.mode}/pk.key", str(pk))
+        client.download_file(cfg.s3_bucket, f"{cfg.s3_prefix.rstrip('/')}/{args.mode}/pk.key",
+                             str(pk), Config=TransferConfig(**options))
         transfer = time.perf_counter() - start
     try:
         size = pk.stat().st_size
@@ -55,6 +61,7 @@ def worker(args):
             if k not in metrics:
                 raise RuntimeError(f"Missing metric {k}")
         row = dict(representation=args.mode, backend=args.backend, repetition=args.rep,
+                   bandwidth_mib_s=cfg.get("bandwidth_mib_s"),
                    size_bytes=size, size_gib=size/2**30, transfer_s=transfer,
                    deserialize_s=metrics["pk_deserialization_time(s)"],
                    reconstruct_s=metrics["pk_reconstruction_time(s)"],
