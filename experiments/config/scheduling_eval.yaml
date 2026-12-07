@@ -1,0 +1,62 @@
+# Single-node scheduling evaluation: offline resource profiling.
+# Keep proving, cache and thread settings unchanged for measured runs.
+# python -m experiments.run_local_exp --config experiments/config/scheduling_eval.yaml
+
+workload: nano_gpt_2_layers_32_embd
+
+requests:
+  concurrency: 1
+
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+
+preparation:
+  dispatch: batch
+  workers: 1
+  max_pending: 8
+
+scheduling:
+  policy: fifo
+  max_jobs_per_prover: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+  memory_budget_gib: null # Set after examining the profiling results.
+
+proving:
+  key_representation: full
+  evict_pk_page_cache: true
+
+verification:
+  enabled: false # Proof delivery benchmark, excludes verification.
+
+cache:
+  path: storage/cache
+  circuits: true
+  keys: true
+  persist_downloads: false
+
+resources:
+  coordinator_threads: 16
+  prover_threads: 8
+  prover_cpu_budget: 64
+
+resource_model:
+  use_history: false
+  update_history: true
+
+profiling:
+  mode: research
+  sampling_interval_sec: 0.1
+
+output:
+  keep_proofs: false
+
+storage:
+  backend: filesystem
+  s3_bucket: null
+  s3_prefix: ""
+  request_path: storage/requests
