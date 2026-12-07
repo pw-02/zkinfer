@@ -16,7 +16,19 @@ from experiments.scripts.launcher_config import (
 
 class LauncherConfigTests(unittest.TestCase):
     def setUp(self):
-        self.user, self.cfg = load_config(CONFIG_DIR / "config.yaml", workload="bert")
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "config.yaml"
+        fixture = OmegaConf.load(CONFIG_DIR / "config.yaml")
+        fixture.preparation.dispatch = "streaming"
+        fixture.resources.coordinator_threads = None
+        fixture.resources.prover_threads = None
+        fixture.storage.backend = "filesystem"
+        fixture.cache.path = "storage/cache"
+        fixture.cache.circuits = True
+        fixture.requests = {"concurrency": 1}
+        OmegaConf.save(fixture, path)
+        self.user, self.cfg = load_config(path, workload="bert")
         self.now = datetime(2026, 11, 25, 12, 30, 0)
 
     def test_effective_workload_and_name(self):

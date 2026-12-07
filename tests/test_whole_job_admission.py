@@ -177,17 +177,18 @@ class WholeJobAdmissionTests(unittest.TestCase):
         tree = ast.parse((ROOT / "experiments/run_local_exp.py").read_text())
         nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
                  and n.name in {"node_command", "common_overrides"}]
-        ns = {"DictConfig": object, "List": list, "Path": Path,
+        ns = {"DictConfig": object, "List": list, "Path": Path, "OmegaConf": OmegaConf,
               "sys": SimpleNamespace(executable="python")}
         exec(compile(ast.Module(body=nodes, type_ignores=[]), "launcher", "exec"), ns)
-        cfg = OmegaConf.load(ROOT / "experiments/config/config.yaml")
-        cfg.node.max_concurrent_jobs = None
-        cfg.node.stage_admission.mode = "whole_job"
+        from experiments.scripts.launcher_config import load_config
+        _, cfg = load_config(ROOT / "experiments/config/config.yaml")
+        cfg.scheduling.max_concurrent_jobs = None
+        cfg.scheduling.memory_admission = "whole_job"
         command = ns["node_command"](cfg)
-        self.assertIn("node.max_concurrent_jobs=null", command)
-        self.assertIn("node.stage_admission.mode=whole_job", command)
-        cfg.node.max_concurrent_jobs = 4
-        self.assertIn("node.max_concurrent_jobs=4", ns["node_command"](cfg))
+        self.assertIn("scheduling.max_concurrent_jobs=null", command)
+        self.assertIn("scheduling.memory_admission=whole_job", command)
+        cfg.scheduling.max_concurrent_jobs = 4
+        self.assertIn("scheduling.max_concurrent_jobs=4", ns["node_command"](cfg))
 
     def test_runner_holds_through_publication_and_releases_on_failure(self):
         # Exercise the real runner lifecycle with proof computation replaced by
@@ -196,7 +197,8 @@ class WholeJobAdmissionTests(unittest.TestCase):
         node = next(n for n in tree.body if isinstance(n, ast.ClassDef)
                     and n.name == "ProverTaskRunner")
         ns = {"os": os, "json": json, "logging": logging,
-              "ProverTaskResult": lambda **kwargs: SimpleNamespace(**kwargs)}
+              "ProverTaskResult": lambda **kwargs: SimpleNamespace(**kwargs),
+              "save_circuit_features": Mock(return_value={}), "write_execution_trace": Mock(side_effect=OSError("mock trace"))}
         exec(compile(ast.Module(body=[node], type_ignores=[]), "runner", "exec",
                      flags=__future__.annotations.compiler_flag), ns)
         for fail_at in (None, "proof", "publication"):
@@ -204,7 +206,7 @@ class WholeJobAdmissionTests(unittest.TestCase):
                 controller = self.controller()
                 task = SimpleNamespace(output_dir=self.temp.name, tmp_dir=self.temp.name,
                                        setup_key="job", stage_admission_enabled=True,
-                                       admission_mode="whole_job", transfer_metrics={})
+                                       admission_mode="whole_job", transfer_metrics={}, publish_keys=False)
                 def proof(**kwargs):
                     with controller.hold("PROVING"):
                         self.assertEqual(controller.current_reservations()["memory_gb"], 40)

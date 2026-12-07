@@ -21,7 +21,7 @@ from zkinfer.runtime.resource_profiles import (
     get_profile_estimates,
     update_resource_profile,
 )
-from zkinfer.runtime.scheduler import JobScheduler
+from zkinfer.runtime.scheduler import JobScheduler, remaining_score
 from zkinfer.runtime.state_store import CoordinatorStateStore
 
 
@@ -44,7 +44,7 @@ def _wait_on_stage_admission(root: str, output: mp.Queue) -> None:
         root_dir=root,
         setup_key="setup-a",
         enabled=True,
-        fallback_memory_gb=0.01,
+        fallback_memory_gb=40.0,
         memory_safety_reserve_gb=0,
         poll_interval_s=0.02,
     )
@@ -182,6 +182,29 @@ class SchedulerTests(unittest.TestCase):
         self.assertIsNone(scheduler.next_job(node))
 
 
+class PeakSchedulerTests(unittest.TestCase):
+    def test_priority_formula(self):
+        self.assertEqual(remaining_score([(10, 8), (20, 16)], 2, 10, "request_priority"), 40)
+        self.assertEqual(remaining_score([(10, 8), (20, 16)], 2, 10, "srw"), 30)
+
+    def test_priority_backfill_and_longest_first(self):
+        scheduler = JobScheduler("request_priority")
+        blocked, short, long = _job("a", "blocked"), _job("b", "short"), _job("b", "long")
+        blocked.predicted_peak_memory_gb = 20
+        short.predicted_duration_s = 1
+        long.predicted_duration_s = 5
+        scheduler.add_jobs([blocked, short, long])
+        scheduler.request_scores = {"a": 1, "b": 10}
+        self.assertIs(scheduler.next_job(NodeResources("n", memory_available_gb=10)), long)
+
+    def test_missing_peak_not_admitted(self):
+        job = _job("a", "unknown")
+        job.predicted_peak_memory_gb = 0
+        scheduler = JobScheduler("peak_lpt")
+        scheduler.add_jobs([job])
+        self.assertIsNone(scheduler.next_job(NodeResources("n", memory_available_gb=64)))
+
+
 class ResourceProfileTests(unittest.TestCase):
     def test_profile_keeps_bounded_history_and_uses_multiple_runs(self):
         profile = {}
@@ -299,7 +322,7 @@ class StageAdmissionTests(unittest.TestCase):
                 root_dir=tmp,
                 setup_key="setup-a",
                 enabled=True,
-                fallback_memory_gb=0.01,
+                fallback_memory_gb=40.0,
                 memory_safety_reserve_gb=0,
                 poll_interval_s=0.02,
             )
