@@ -1,11 +1,11 @@
-# Single-node scheduling evaluation: offline resource profiling.
+# Single-node scheduling evaluation: dynamic proof concurrency.
 # Keep proving, cache and thread settings unchanged for measured runs.
 # python -m experiments.run_local_exp --config experiments/config/scheduling_eval.yaml
 
 workload: nano_gpt_2_layers_32_embd
 
 requests:
-  concurrency: 1
+  concurrency: 8
 
 partitioning:
   enabled: true
@@ -20,11 +20,11 @@ preparation:
   max_pending: 8
 
 scheduling:
-  policy: fifo
-  max_jobs_per_prover: 1
-  memory_admission: disabled
+  policy: peak_lpt
+  max_jobs_per_prover: null
+  memory_admission: whole_job
   memory_reserve_gib: 8
-  memory_budget_gib: null # Set after examining the profiling results.
+  memory_budget_gib: 64
 
 proving:
   key_representation: full
@@ -45,8 +45,8 @@ resources:
   prover_cpu_budget: 64
 
 resource_model:
-  use_history: false
-  update_history: true
+  use_history: true
+  update_history: false
 
 profiling:
   mode: research
