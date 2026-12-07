@@ -25,7 +25,7 @@ from zkinfer.runtime.models import (
 from zkinfer.runtime.request_builder import RequestBuilder
 from zkinfer.runtime.preparation_runner import run_preparation
 from zkinfer.runtime.resource_profiles import get_profile_estimates, max_stage_memory_gb
-from zkinfer.runtime.scheduler import JobScheduler
+from zkinfer.runtime.scheduler import JobScheduler, PEAK_POLICIES, remaining_score
 from zkinfer.runtime.state_store import CoordinatorStateStore
 from zkinfer.storage.shared_store import SharedStorage
 from zkinfer.storage.io import save_json
@@ -84,6 +84,10 @@ class Coordinator:
         self.polling_nodes: set[str] = set()
         self.node_status: Dict[str, dict] = {}
         self.scheduler = JobScheduler(policy=self.scheduler_policy)
+        self.prover_threads = runtime_config.node.rayon_threads or 1
+        self.prover_cpu_budget = runtime_config.node.cpu_budget
+        self.prover_cap = runtime_config.node.max_concurrent_jobs
+        self.memory_budget = runtime_config.node.memory_budget_gib
         self.scheduler_policy = self.scheduler.policy
         self.request_builder = RequestBuilder(
             logger=logger,
@@ -248,6 +252,9 @@ class Coordinator:
                 return
 
             jobs = self._build_prepared_jobs(request)
+            if self.scheduler_policy in PEAK_POLICIES:
+                for job in jobs:
+                    self._validate_profile(job)
             if not jobs:
                 raise ValueError("Request contains no proof jobs")
             ready_s = time.perf_counter() - started
@@ -288,6 +295,14 @@ class Coordinator:
         finally:
             self.preparation_slots.release()
 
+    def _validate_profile(self, job):
+        import math
+        if not all(math.isfinite(v) and v > 0 for v in
+                   (job.predicted_duration_s, job.predicted_peak_memory_gb)):
+            raise ValueError(f"Missing compatible resource profile for {job.model_name}; run offline profiling")
+        if self.memory_budget is not None and job.predicted_peak_memory_gb > self.memory_budget:
+            raise ValueError(f"Job {job.model_name} exceeds configured memory budget")
+
     def _prepare_streaming_request(self, request: InferenceRequest) -> None:
         """Publish ready jobs under the scheduler lock; seal before verification."""
         started = time.perf_counter()
@@ -301,6 +316,8 @@ class Coordinator:
                     self.state_store.save_request(request)
 
         def publish(job: ProofJob) -> None:
+            if self.scheduler_policy in PEAK_POLICIES:
+                self._validate_profile(job)
             with self.lock:
                 if request.preparation_complete:
                     raise RuntimeError("Cannot publish to a sealed request")
@@ -319,8 +336,15 @@ class Coordinator:
                     self.state_store.save_request(request)
                     self.state_store.append_event("job_ready", request_id=request.request_id, job_id=job.job_id)
 
+        def register_resources(resources):
+            with self.lock:
+                request.planned_resources = resources
+                if self.state_store:
+                    self.state_store.save_request(request)
+
         try:
-            self._build_prepared_jobs(request, on_job_ready=publish, on_plan=register_plan)
+            kwargs = {"on_resources": register_resources} if self.scheduler_policy in {"srw", "request_priority"} else {}
+            self._build_prepared_jobs(request, on_job_ready=publish, on_plan=register_plan, **kwargs)
             if not request.expected_job_count or len(request.proof_jobs) != request.expected_job_count:
                 raise RuntimeError("Preparation did not publish every planned job")
         except Exception as exc:
@@ -384,9 +408,37 @@ class Coordinator:
                 "failed_jobs": sum(1 for job in jobs if job.job_status == JobStatus.FAILED),
             }
 
+    def _refresh_request_scores(self):
+        now = datetime.now(timezone.utc)
+        concurrency = sum(min(self.prover_cap or 10**9,
+                              max(1, int(min(n["cpu_total_cores"], self.prover_cpu_budget or float("inf")) // self.prover_threads)))
+                          for n in self.node_status.values() if n.get("cpu_total_cores"))
+        memory = sum(n.get("memory_total_gb", 0) for n in self.node_status.values())
+        scores = {}
+        for rid, request in self.active_requests.items():
+            work = []
+            published = {j.model_name for j in request.proof_jobs}
+            for j in request.proof_jobs:
+                if j.job_status not in {JobStatus.PREPARING, JobStatus.QUEUED, JobStatus.IN_PROGRESS}:
+                    continue
+                duration = j.predicted_duration_s
+                if j.job_status == JobStatus.IN_PROGRESS and j.started_time:
+                    duration = max(0.0, duration - (now - j.started_time).total_seconds())
+                work.append((duration, j.predicted_peak_memory_gb))
+            if not request.preparation_complete:
+                work.extend((v[0], v[1]) for name, v in request.planned_resources.items()
+                            if name not in published)
+                if request.expected_job_count is None or len(published | set(request.planned_resources)) < request.expected_job_count:
+                    scores[rid] = float("inf")
+                    continue
+            scores[rid] = remaining_score(work, concurrency, memory, self.scheduler_policy)
+        self.scheduler.request_scores = scores
+
     def poll_node(self, node: NodeResources) -> Optional[ProofJob]:
         with self.lock:
             self._record_node_locked(node=node, status="POLLING")
+            if self.scheduler_policy in {"srw", "request_priority"}:
+                self._refresh_request_scores()
             job = self.scheduler.next_job(node)
             if node.node_id not in self.polling_nodes:
                 if self.state_store:

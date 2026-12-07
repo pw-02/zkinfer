@@ -26,6 +26,7 @@ import zkinfer.proto.zkservice_pb2_grpc as pb_grpc
 from zkinfer.config.runtime import RuntimeConfig, build_runtime_config
 from zkinfer.runtime.data_plane import ArtifactRef
 from zkinfer.runtime.rayon_config import rayon_environment
+from zkinfer.runtime.scheduler import PEAK_POLICIES
 from zkinfer.runtime.node.artifact_transfer import ArtifactTransfer, representation_root
 from zkinfer.runtime.node.stage_admission import (
     StageAdmissionController,
@@ -107,6 +108,13 @@ class NodeSupervisor:
         self.target = f"{self.cfg.coordinator.host}:{self.cfg.coordinator.port}"
         self.poll_interval_sec = self.cfg.node.job_poll_interval_sec
         self.stage_cfg = self.cfg.node.stage_admission
+        self.peak_admission = self.stage_cfg.enabled and self.stage_cfg.mode == "whole_job" and self.cfg.jobs.scheduling_policy in PEAK_POLICIES
+        cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (psutil.cpu_count() or 1)
+        threads = self.cfg.node.rayon_threads or cpus
+        self.cpu_budget = min(cpus, self.cfg.node.cpu_budget or cpus)
+        self.cpu_cap = max(1, self.cpu_budget // threads)
+        if self.cfg.node.cpu_budget is not None and threads > min(cpus, self.cfg.node.cpu_budget):
+            raise ValueError("Prover threads exceed CPU budget")
         self.grpc_max_message_bytes = self.cfg.coordinator.grpc_max_message_mb * 1024 * 1024
 
         self.stage_admission_dir = Path(self.cfg.node.runtime_state_dir)
@@ -231,6 +239,10 @@ class NodeSupervisor:
 
     def can_accept_more_work(self) -> bool:
         max_concurrent_jobs = self.cfg.node.max_concurrent_jobs
+        if self.peak_admission or self.cfg.node.cpu_budget is not None:
+            max_concurrent_jobs = min(max_concurrent_jobs or self.cpu_cap, self.cpu_cap)
+        if self.peak_admission and self._has_unprofiled_active_job():
+            return False
         if max_concurrent_jobs is not None:
             if self.active_job_count() >= max_concurrent_jobs:
                 return False
@@ -276,6 +288,17 @@ class NodeSupervisor:
             resource_available_gb,
         )
 
+        if self.cfg.jobs.scheduling_policy in PEAK_POLICIES:
+            with self.active_lock:
+                reserved = sum(self.lease_memory_reservations_gb.values())
+                unknown = any(v <= 0 for v in self.lease_memory_reservations_gb.values())
+            usable = min(self.cfg.node.memory_budget_gib or float("inf"),
+                         max(0.0, total_memory_gb - self.stage_cfg.memory_safety_reserve_gb))
+            reported_available_gb = 0.0 if unknown else min(
+                max(0.0, usable - reserved) if self.peak_admission else usable,
+                max(0.0, actual_available_gb - self.stage_cfg.memory_safety_reserve_gb))
+            total_memory_gb = usable
+            cpu_total = self.cpu_budget
         return pb.NodeStatus(
             node_id=self.node_id,
             memory_total_gb=total_memory_gb,
@@ -744,7 +767,7 @@ class NodeSupervisor:
             input_materialize_time_s=input_materialize_time_s,
             transfer_metrics=transfer_metrics,
             stage_admission_dir=str(self.stage_admission_dir),
-            stage_admission_enabled=self.stage_cfg.enabled,
+            stage_admission_enabled=self.stage_cfg.enabled and not self.peak_admission,
             admission_mode=self.stage_cfg.mode,
             memory_safety_reserve_gb=self.stage_cfg.memory_safety_reserve_gb,
             history_percentile=self.stage_cfg.history_percentile,

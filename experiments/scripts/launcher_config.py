@@ -11,7 +11,7 @@ from omegaconf import DictConfig, OmegaConf
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
 DEFAULT_CONFIG = "experiments/config/config.yaml"
-SCHEDULERS = ("fifo", "lpt", "resource_aware")
+SCHEDULERS = ("fifo", "lpt", "resource_aware", "peak_lpt", "peak_fifo", "srw", "request_priority")
 ADMISSION_MODES = ("disabled", "whole_job", "stage")
 PROFILING_MODES = ("basic", "research", "debug")
 
@@ -92,7 +92,7 @@ def _validate(user: DictConfig) -> None:
     pending = preparation.get("max_pending", 8)
     if type(pending) is not int or pending < 0:
         raise ValueError("preparation.max_pending must be a non-negative integer")
-    for kind in ("coordinator_threads", "prover_threads"):
+    for kind in ("coordinator_threads", "prover_threads", "prover_cpu_budget"):
         value = user.get("resources", {}).get(kind)
         if value is not None:
             _positive_int(value, f"resources.{kind}")
@@ -112,6 +112,16 @@ def _validate(user: DictConfig) -> None:
     elif user.scheduling.memory_admission == "disabled":
         raise ValueError("Unlimited concurrency requires memory admission")
     _number(user.scheduling.memory_reserve_gib, "scheduling.memory_reserve_gib", allow_zero=True)
+    if user.scheduling.get("memory_budget_gib") is not None:
+        _number(user.scheduling.memory_budget_gib, "scheduling.memory_budget_gib")
+    mix = user.requests.get("mix")
+    if mix is not None:
+        for name, count in mix.items():
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not (CONFIG_DIR / "workload" / f"{name}.yaml").is_file():
+                raise ValueError(f"Unknown mixed workload {name}")
+            _positive_int(count, "requests.mix count")
+        if sum(mix.values()) != user.requests.concurrency:
+            raise ValueError("Mixed workload counts must sum to request concurrency")
     _choice(user.profiling.mode, "profiling.mode", PROFILING_MODES)
     _number(user.profiling.sampling_interval_sec, "profiling.sampling_interval_sec")
 
@@ -147,11 +157,11 @@ def make_run_name(
     partition = f"p{user.partitioning.size}" if user.partitioning.enabled else "mono"
     cap = prover_cap(user.scheduling)
     concurrency = f"c{cap}" if cap is not None else "cauto"
-    policy = {"fifo": "fifo", "lpt": "lpt", "resource_aware": "resource"}[user.scheduling.policy]
+    policy = {"fifo": "fifo", "lpt": "lpt", "resource_aware": "resource", "peak_lpt": "peaklpt", "peak_fifo": "peakfifo", "srw": "srw", "request_priority": "priority"}[user.scheduling.policy]
     unique = suffix if suffix is not None else uuid.uuid4().hex[:8]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", unique):
         raise ValueError("Invalid run suffix")
-    parts = [timestamp, user.workload, partition, concurrency, policy]
+    parts = [timestamp, "mixed" if user.requests.get("mix") else user.workload, partition, concurrency, policy]
     if user.get("requests", {}).get("concurrency", 1) != 1:
         parts.append(f"r{user.requests.concurrency}")
     experiment = user.get("experiment")
@@ -189,7 +199,7 @@ def load_config(
 
     defaults = OmegaConf.load(CONFIG_DIR.parents[1] / "zkinfer/config/config.yaml")
     cfg = OmegaConf.merge(defaults, runtime_user, {
-        "suite": {"workloads": [user.workload]},
+        "suite": {"workloads": list(user.requests.mix) if user.requests.get("mix") else [user.workload]},
         "node": {"node_id": "local-node"},
         "paths": {"runs_dir": "experiments/runs"},
         "launch": {"coordinator_ready_timeout_sec": 30, "node_startup_delay_sec": 1,

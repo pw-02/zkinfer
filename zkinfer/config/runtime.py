@@ -46,6 +46,8 @@ class NodeConfig:
     rayon_threads: Optional[int] = None
     key_representation: str = "full"
     evict_pk_page_cache: bool = False
+    cpu_budget: Optional[int] = None
+    memory_budget_gib: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -437,6 +439,8 @@ def build_runtime_config(cfg: DictConfig, process_role: Optional[str] = None) ->
             rayon_threads=resources.get("prover_threads"),
             key_representation=key_representation,
             evict_pk_page_cache=evict_pk_page_cache,
+            cpu_budget=resources.get("prover_cpu_budget"),
+            memory_budget_gib=cfg.scheduling.get("memory_budget_gib"),
         ),
         request_store=request_store,
         setup_store=setup_store,

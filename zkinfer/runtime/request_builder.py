@@ -55,29 +55,30 @@ class RequestBuilder:
         *,
         on_job_ready: Callable[[ProofJob], None] | None = None,
         on_plan: Callable[[int], None] | None = None,
+        on_resources=None,
     ) -> List[ProofJob]:
         from zkinfer.profiling.transfer_metrics import capture
         with capture() as transfers:
             try:
                 return self._build_jobs_with_workspace(request, shared_storage, setup_store, max_retries,
-                    transfer_only, on_job_ready=on_job_ready, on_plan=on_plan)
+                    transfer_only, on_job_ready=on_job_ready, on_plan=on_plan, on_resources=on_resources)
             finally:
                 request.preparation_metrics["s3_transfers"] = dict(transfers)
 
     def _build_jobs_with_workspace(self, request, shared_storage, setup_store, max_retries,
-                                    transfer_only=False, *, on_job_ready=None, on_plan=None):
+                                    transfer_only=False, *, on_job_ready=None, on_plan=None, on_resources=None):
         if getattr(shared_storage, "backend", "filesystem") == "s3":
             # All request-local preparation files can be removed after the
             # descriptors have been published. They never back filesystem refs.
             with tempfile.TemporaryDirectory(prefix=".prepare-", dir=request.run_dir) as workspace:
                 return self._build_jobs(request, shared_storage, setup_store, max_retries,
                                         transfer_only, on_job_ready=on_job_ready,
-                                        on_plan=on_plan, workspace=Path(workspace))
+                                        on_plan=on_plan, on_resources=on_resources, workspace=Path(workspace))
         return self._build_jobs(request, shared_storage, setup_store, max_retries,
-                                transfer_only, on_job_ready=on_job_ready, on_plan=on_plan)
+                                transfer_only, on_job_ready=on_job_ready, on_plan=on_plan, on_resources=on_resources)
 
     def _build_jobs(self, request, shared_storage, setup_store, max_retries,
-                    transfer_only=False, *, on_job_ready=None, on_plan=None, workspace=None):
+                    transfer_only=False, *, on_job_ready=None, on_plan=None, on_resources=None, workspace=None):
         # transfer_only is retained only for compatibility with historical tests
         # and stored runtime state. New configuration cannot enable it.
         materialized_partitions = list(self._load_or_split_model(request))
@@ -164,6 +165,23 @@ class RequestBuilder:
             model_refs[partition.name] = ref
             total_model_store_time += time.perf_counter() - started
             return ref.uri
+
+        def profile_path(partition):
+            root = setup_store.resource_profiles_root_dir or setup_store.root_dir
+            filename = "resource_profile.json" if setup_store.enabled else "cold_resource_profile.json"
+            threads = "rayon-auto" if self.prover_threads is None else f"rayon-{self.prover_threads}"
+            return os.path.join(root, partition_path(partition), threads, filename)
+
+        if on_resources is not None:
+            resources = {}
+            for partition in materialized_partitions:
+                profile = self._load_resource_profile(partition.name, profile_path(partition), setup_store)
+                duration = float(get_profile_estimates(profile).get("job_runtime_s") or 0.0)
+                peak = max_stage_memory_gb(profile)
+                if duration <= 0 or peak <= 0:
+                    raise ValueError(f"Missing planned resource profile for {partition.name}")
+                resources[partition.name] = [duration, peak]
+            on_resources(resources)
 
         def materialize_job(index, partition, prepared_part=None):
             nonlocal total_model_store_time, total_input_store_time

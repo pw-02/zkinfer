@@ -58,6 +58,7 @@ def run(task_file, event_dir):
             setup_store=SetupStoreConfig(**task["setup_store"]),
             max_retries=task["max_retries"],
             on_plan=lambda count: send("plan", count=count),
+            **({"on_resources": lambda resources: send("resources", resources=resources)} if task.get("plan_resources") else {}),
             on_job_ready=(lambda job: send("job", job=CoordinatorStateStore._job_to_dict(job)))
             if streaming else None,
         )

@@ -117,6 +117,7 @@ class InferenceRequest:
     # Streaming requests are open until every planned job has been published.
     preparation_complete: bool = True
     expected_job_count: Optional[int] = None
+    planned_resources: Dict = field(default_factory=dict)
     preparation_error: Optional[str] = None
     created_time: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     queued_time: Optional[datetime] = None

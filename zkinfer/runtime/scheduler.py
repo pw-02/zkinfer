@@ -1,8 +1,21 @@
 from collections import deque
+import math
 from typing import Iterable, List, Optional
 
 from zkinfer.runtime.models import NodeResources, ProofJob
 from zkinfer.runtime.resource_profiles import max_stage_memory_gb
+
+
+PEAK_POLICIES = frozenset({'peak_fifo', 'peak_lpt', 'srw', 'request_priority'})
+
+
+def remaining_score(work, concurrency, memory, policy):
+    """Work contains (remaining seconds, reserved GiB) pairs."""
+    total = sum(t for t, _ in work)
+    if policy == 'srw':
+        return total
+    return max(total / max(1, concurrency), max((t for t, _ in work), default=0),
+               sum(t * m for t, m in work) / max(memory, 1e-9))
 
 
 class JobScheduler:
@@ -17,8 +30,9 @@ class JobScheduler:
 
     def __init__(self, policy: str = "fifo"):
         self.policy = (policy or "fifo").lower()
-        if self.policy not in {"fifo", "lpt", "resource_aware"}:
+        if self.policy not in {"fifo", "lpt", "resource_aware"} | PEAK_POLICIES:
             raise ValueError(f"Unsupported scheduling policy: {self.policy}")
+        self.request_scores = {}
         self._queue: List[ProofJob] = []
         self._request_order: deque[str] = deque()
 
@@ -58,11 +72,14 @@ class JobScheduler:
         chosen_request = next(
             request_id for request_id in self._request_order if request_id in request_ids
         )
+        if self.policy in {"srw", "request_priority"}:
+            chosen_request = min((rid for rid in self._request_order if rid in request_ids),
+                                 key=lambda rid: self.request_scores.get(rid, math.inf))
         candidates = [
             item for item in feasible if item[1].inference_request_id == chosen_request
         ]
 
-        if self.policy == "fifo":
+        if self.policy in {"fifo", "peak_fifo"}:
             return min(candidates, key=lambda item: item[0])[0]
 
         # Both policies prioritize duration within the selected request.
@@ -80,6 +97,9 @@ class JobScheduler:
         return predicted_peak
 
     def _fits_node(self, job: ProofJob, node: NodeResources) -> bool:
+        if self.policy in PEAK_POLICIES:
+            required = float(job.predicted_peak_memory_gb or 0.0)
+            return required > 0 and required <= node.memory_available_gb
         if self.policy != "resource_aware":
             # Baseline policies retain their original conservative whole-job
             # admission using the coordinator's attached peak estimate.

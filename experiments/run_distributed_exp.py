@@ -23,19 +23,21 @@ from zkinfer.client.api import ZKInferenceClient
 def submit(cfg, timeout, group=None, on_submitted=None):
     """Submit one finite burst; do not wait for completion between submissions."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
-    workload = load_workload_cfg(cfg.suite.workloads[0])
     count = int(cfg.requests.concurrency)
+    mix = cfg.requests.get("mix")
+    workloads = ([load_workload_cfg(name) for name, n in mix.items() for _ in range(n)]
+                 if mix else [load_workload_cfg(cfg.suite.workloads[0])] * count)
     target = f"{cfg.coordinator.host}:{cfg.coordinator.port}"
     deadline = time.monotonic() + timeout
 
-    def submit_one():
+    def submit_one(workload):
         client = ZKInferenceClient(target=target, rpc_timeout=min(30, timeout))
         return submit_workload(client, cfg, workload)
 
     requests = []
     errors = []
     with ThreadPoolExecutor(max_workers=count) as pool:
-        futures = [pool.submit(submit_one) for _ in range(count)]
+        futures = [pool.submit(submit_one, workload) for workload in workloads]
         for future in as_completed(futures):
             try:
                 request_id = future.result()

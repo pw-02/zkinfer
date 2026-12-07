@@ -14,7 +14,7 @@ from zkinfer.runtime.state_store import CoordinatorStateStore
 
 
 def run_preparation(request, builder, shared, setup_store, max_retries,
-                    rayon_threads, *, on_plan=None, on_job_ready=None):
+                    rayon_threads, *, on_plan=None, on_job_ready=None, on_resources=None):
     run_dir = Path(request.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     log_path = run_dir / "request_preparation.log"
@@ -40,6 +40,7 @@ def run_preparation(request, builder, shared, setup_store, max_retries,
             "setup_store": asdict(setup_store),
             "max_retries": max_retries,
             "streaming": on_job_ready is not None,
+            "plan_resources": on_resources is not None,
         }))
         with log_path.open("w", encoding="utf-8") as log:
             proc = subprocess.Popen(
@@ -75,6 +76,9 @@ def run_preparation(request, builder, shared, setup_store, max_retries,
                         logger.info("Request %s | planned %d proof jobs", request.request_id, count)
                         if on_plan is not None:
                             on_plan(count)
+                    elif kind == "resources":
+                        if on_resources is not None:
+                            on_resources(event["resources"])
                     elif kind == "progress":
                         logger.info("Request %s | %s", request.request_id, event["message"])
                     elif kind == "job":

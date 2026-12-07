@@ -36,11 +36,13 @@ scheduling:
   max_concurrent_jobs: 1 # null requires memory admission.
   memory_admission: disabled # disabled | whole_job | stage
   memory_reserve_gib: 8
+  memory_budget_gib: null # Optional usable prover memory budget (GiB).
   history_percentile: 0.90 # Conservative stage estimate; sparse history uses maximum.
 
 resources:
   coordinator_threads: null # Native Rayon pool for preparation and verification.
   prover_threads: null # Rayon pool per prover process. null = automatic.
+  prover_cpu_budget: null # Optional logical CPU budget for all prover processes.
 
 proving:
   key_representation: full # full | reduced | compact (newly generated keys).
