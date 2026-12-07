@@ -17,7 +17,7 @@ class JobScheduler:
 
     def __init__(self, policy: str = "fifo"):
         self.policy = (policy or "fifo").lower()
-        if self.policy not in {"fifo", "lpt", "resource_aware"}:
+        if self.policy not in {"fifo", "lpt", "resource_aware", "peak_lpt"}:
             raise ValueError(f"Unsupported scheduling policy: {self.policy}")
         self._queue: List[ProofJob] = []
         self._request_order: deque[str] = deque()
@@ -80,6 +80,9 @@ class JobScheduler:
         return predicted_peak
 
     def _fits_node(self, job: ProofJob, node: NodeResources) -> bool:
+        if self.policy == "peak_lpt":
+            required = float(job.predicted_peak_memory_gb or 0.0)
+            return required > 0 and required <= node.memory_available_gb
         if self.policy != "resource_aware":
             # Baseline policies retain their original conservative whole-job
             # admission using the coordinator's attached peak estimate.

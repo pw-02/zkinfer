@@ -11,7 +11,7 @@ from omegaconf import DictConfig, OmegaConf
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
 DEFAULT_CONFIG = "experiments/config/config.yaml"
-SCHEDULERS = ("fifo", "lpt", "resource_aware")
+SCHEDULERS = ("fifo", "lpt", "resource_aware", "peak_lpt")
 ADMISSION_MODES = ("disabled", "whole_job", "stage")
 PROFILING_MODES = ("basic", "research", "debug")
 
@@ -92,7 +92,7 @@ def _validate(user: DictConfig) -> None:
     pending = preparation.get("max_pending", 8)
     if type(pending) is not int or pending < 0:
         raise ValueError("preparation.max_pending must be a non-negative integer")
-    for kind in ("coordinator_threads", "prover_threads"):
+    for kind in ("coordinator_threads", "prover_threads", "prover_cpu_budget"):
         value = user.get("resources", {}).get(kind)
         if value is not None:
             _positive_int(value, f"resources.{kind}")
@@ -147,7 +147,7 @@ def make_run_name(
     partition = f"p{user.partitioning.size}" if user.partitioning.enabled else "mono"
     cap = prover_cap(user.scheduling)
     concurrency = f"c{cap}" if cap is not None else "cauto"
-    policy = {"fifo": "fifo", "lpt": "lpt", "resource_aware": "resource"}[user.scheduling.policy]
+    policy = {"fifo": "fifo", "lpt": "lpt", "resource_aware": "resource", "peak_lpt": "peaklpt"}[user.scheduling.policy]
     unique = suffix if suffix is not None else uuid.uuid4().hex[:8]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", unique):
         raise ValueError("Invalid run suffix")

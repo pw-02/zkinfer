@@ -352,7 +352,7 @@ def prune_empty_run_dirs(run_dir: Path, request_ids: List[str]) -> None:
                 pass  # Never remove nonempty directories.
 
 
-def run(cfg: DictConfig, workloads=None) -> None:
+def run(cfg: DictConfig, workloads=None, timeout=21600) -> None:
     active_log = ActiveRunLog()
     active_log.set_path(Path(str(cfg.paths.runs_dir)) / "logs" / "run.log")
     logger = setup_logger(active_log)
@@ -360,6 +360,7 @@ def run(cfg: DictConfig, workloads=None) -> None:
     env = make_env(cfg)
     submitted_request_ids: List[str] = []
     successful = False
+    outcomes, errors = {}, []
 
     try:
         group.add(
@@ -392,32 +393,13 @@ def run(cfg: DictConfig, workloads=None) -> None:
         client = ZKInferenceClient(
             target=f"{cfg.coordinator.host}:{cfg.coordinator.port}"
         )
-        failures = []
-
-        for workload_name in cfg.suite.workloads:
-            try:
-                workload_cfg = (workloads[workload_name] if workloads is not None
-                                else load_workload_cfg(workload_name))
-                logger.info("Running workload: %s", workload_cfg.name)
-                request_id = submit_workload(client, cfg, workload_cfg)
-                submitted_request_ids.append(request_id)
-                logger.info("Submitted request %s", request_id)
-                wait_for_request(
-                    client,
-                    request_id,
-                    int(cfg.launch.poll_completion_interval_sec),
-                    group,
-                    logger,
-                )
-                logger.info("Finished workload: %s", workload_cfg.name)
-            except Exception as exc:
-                logger.exception("Workload failed: %s", workload_name)
-                failures.append((workload_name, str(exc)))
-
-        if failures:
-            for name, error in failures:
-                logger.warning("FAILED %s: %s", name, error)
-            raise RuntimeError("One or more workloads failed")
+        # Reuse the distributed burst implementation, including concurrent submission.
+        from experiments.run_distributed_exp import submit
+        outcomes, errors = submit(cfg, timeout, group, submitted_request_ids.append)
+        if errors or len(outcomes) != int(cfg.requests.concurrency) or any(
+            status != "completed" for status in outcomes.values()
+        ):
+            raise RuntimeError("Local burst did not complete successfully")
         successful = True
         logger.info("All workloads completed")
     finally:
@@ -434,6 +416,10 @@ def run(cfg: DictConfig, workloads=None) -> None:
                 logger.info("Generating request profiling reports (including partial results)")
                 for report, count in collect(Path(str(cfg.paths.runs_dir))):
                     logger.info("Saved %s (%d phase occurrences)", report, count)
+            if submitted_request_ids or errors:
+                from experiments.scripts.burst_report import write_burst_report
+                write_burst_report(Path(str(cfg.paths.runs_dir)), cfg,
+                                   {rid: outcomes.get(rid, "unknown") for rid in submitted_request_ids}, errors, 1)
         except Exception:
             reports_ok = False
             logger.exception("Report collection failed; retaining diagnostic storage")
@@ -455,6 +441,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="experiments/config/config.yaml")
     parser.add_argument("--workload")
+    parser.add_argument("--timeout", type=float, default=21600)
     args = parser.parse_args()
     from experiments.scripts.launcher_config import (
         configure_run_paths,
@@ -472,7 +459,7 @@ def main():
     }})
     OmegaConf.save(snapshot, run_dir / "config.yaml", resolve=True)
     print(f"Run directory: {run_dir}", flush=True)
-    run(cfg, workloads)
+    run(cfg, workloads, timeout=args.timeout)
 
 
 if __name__ == "__main__":
