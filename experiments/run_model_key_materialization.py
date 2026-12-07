@@ -9,6 +9,7 @@ import logging
 import os
 import random
 import subprocess
+import statistics
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,11 +37,12 @@ def main():
     repeats = a.repeats if a.repeats is not None else int(cfg.repeats)
     if repeats < 1 or int(cfg.threads) < 1:
         p.error("Positive threads and repetitions required")
-    if any(x is not None and x <= 0 for x in cfg.bandwidths_mib_s):
-        p.error("Bandwidths must be positive or null")
+    cfg.repeats = repeats
+    # This evaluation measures native S3 performance, not a bandwidth sweep.
+    cfg.bandwidths_mib_s = [None]
     base = Path(cfg.workspace).resolve() / a.workload
     prefix = cfg.s3_prefix.rstrip("/") + "/" + a.workload
-    print(f"Model: {a.workload}; S3: s3://{cfg.s3_bucket}/{prefix}; bandwidths: {list(cfg.bandwidths_mib_s)}; repeats: {repeats}", flush=True)
+    print(f"Model: {a.workload}; S3: s3://{cfg.s3_bucket}/{prefix}; unrestricted S3 loading; repeats: {repeats}", flush=True)
     if a.dry_run:
         return
     os.environ["RAYON_NUM_THREADS"] = str(cfg.threads)
@@ -154,7 +156,7 @@ def main():
     if a.prepare_only:
         return
 
-    conditions = [(mode, bw, rep) for mode in MODES for bw in cfg.bandwidths_mib_s for rep in range(1, repeats+1)]
+    conditions = [(mode, None, rep) for mode in MODES for rep in range(1, repeats+1)]
     rng = random.Random(int(cfg.seed))
     rng.shuffle(conditions)
     rows = []
@@ -178,6 +180,8 @@ def main():
                 row = json.loads((trial / "result.json").read_text())
                 if row["size_bytes"] != inventory[(identity, mode)]["bytes"]:
                     raise RuntimeError("Downloaded key size mismatch")
+                row["loading_s"] = row["acquisition_s"]
+                row["materialization_other_s"] = row["materialize_s"] - row["deserialize_s"] - row["reconstruct_s"]
                 row["status"] = "completed"
             except (subprocess.CalledProcessError, OSError, ValueError, RuntimeError) as exc:
                 row = dict(status="failed", error=str(exc))
@@ -188,15 +192,36 @@ def main():
             group.append(row)
             write_csv(out / "key_measurements.csv", rows)
         total = dict(workload=a.workload, representation=mode, bandwidth_mib_s=bw if bw is not None else "unrestricted",
-                     repetition=rep, unique_keys=len(ids), completed_keys=sum(r["status"]=="completed" for r in group))
+                     repetition=rep, aggregation="sum_unique_keys", partition_count=sum(len(manifest[i]["partitions"]) for i in ids), unique_keys=len(ids), completed_keys=sum(r["status"]=="completed" for r in group))
         total["status"] = "completed" if total["completed_keys"] == len(ids) else "failed"
         if total["status"] == "completed":
-            for field in ("size_bytes", "size_gib", "transfer_s", "deserialize_s", "reconstruct_s", "materialize_s", "acquisition_s"):
+            for field in ("size_bytes", "size_gib", "transfer_s", "deserialize_s", "reconstruct_s", "materialize_s", "acquisition_s", "loading_s", "materialization_other_s"):
                 total[field] = sum(r[field] for r in group)
             total["download_mib_s"] = total["size_bytes"]/2**20/total["transfer_s"]
             total["peak_rss_gib"] = max(r["peak_rss_gib"] for r in group)
         totals.append(total)
         write_csv(out / "summary.csv", totals)
+        # Aggregate complete model-level repetitions, not individual key samples.
+        statistics_rows = []
+        for representation in MODES:
+            selected = [r for r in totals if r["representation"] == representation]
+            complete = [r for r in selected if r["status"] == "completed"]
+            stat = dict(workload=a.workload, representation=representation,
+                        aggregation="sum_unique_keys", unique_keys=len(manifest),
+                        partition_count=sum(len(m["partitions"]) for m in manifest.values()),
+                        expected_repeats=repeats, attempted_repeats=len(selected),
+                        completed_repeats=len(complete),
+                        status="completed" if len(complete) == repeats else "incomplete")
+            # Avoid success-only averages when any requested repetition is missing.
+            if stat["status"] == "completed":
+                for field in ("size_bytes", "size_gib", "transfer_s", "deserialize_s",
+                              "reconstruct_s", "materialization_other_s", "materialize_s",
+                              "loading_s", "download_mib_s", "peak_rss_gib"):
+                    values = [r[field] for r in complete]
+                    stat[field + "_mean"] = statistics.mean(values)
+                    stat[field + "_std"] = statistics.stdev(values) if len(values) > 1 else None
+            statistics_rows.append(stat)
+        write_csv(out / "model_statistics.csv", statistics_rows)
     print(f"Results: {out}")
 
 
