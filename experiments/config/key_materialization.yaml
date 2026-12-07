@@ -1,0 +1,11 @@
+# Supply a compiled circuit and matching SRS from an existing setup.
+compiled_circuit: storage/key_benchmark/model.compiled
+srs: srs/kzg22.srs
+key_dir: storage/key_benchmark/keys
+threads: 32
+repeats: 3
+seed: 42
+backends: [filesystem, s3]
+evict_page_cache: true
+s3_bucket: zkinfer
+s3_prefix: key_materialization/nanogpt_pilot
