@@ -1,0 +1,193 @@
+{
+  "role": "node",
+  "started_at": "2026-12-08T01:11:53.087829+00:00",
+  "pid": 1353443,
+  "code": {
+    "commit": "fd847adc56252bc45ad2ccb26ea9788c24d7d866",
+    "dirty": true,
+    "tracked_changes": [
+      "M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_1ff0dc82da61/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_1ff0dc82da61/reports/job_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_46805dfc6198/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_46805dfc6198/reports/job_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_78c3f8cce71d/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_78c3f8cce71d/reports/job_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/circuit_features.json",
+      " D experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/halo2_stage_transitions.csv",
+      " D experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/halo2_structure.json",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/prover_process.log",
+      " D experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/rayon_pool_size.txt",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/resource_usage.csv",
+      " D experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/stage_transitions.csv",
+      " D experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_900a05a98d41/artifacts/jobs/sub_model_20_6a7c0539/status.txt",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_a0c90b508caa/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_a0c90b508caa/reports/job_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_a6eba5be2223/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_a6eba5be2223/reports/job_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_cee4bd5c2af0/reports/cache_report.csv",
+      " M experiments/runs/2026-12-07_12-18-17_nano_gpt_2_layers_32_embd_p1_c1_peaklpt_r8_4a3d4646/requests/req_cee4bd5c2af0/reports/job_report.csv",
+      " M experiments/sweeps/proof_concurrency_20261207_113629_809373/nano_gpt_2_layers_32_embd_fixed_1_1.log"
+    ]
+  },
+  "packages": {
+    "ezkl": "0.0.0",
+    "grpcio": "1.80.0",
+    "protobuf": "6.33.6",
+    "hydra-core": "1.3.2"
+  },
+  "resolved_config": {
+    "coordinator": {
+      "host": "localhost",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/logs",
+      "state_db_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/.runtime/coordinator_state.sqlite3"
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/logs",
+      "runtime_state_dir": "storage/node/runtime",
+      "job_poll_interval_sec": 0.5
+    },
+    "partitioning": {
+      "enabled": true,
+      "size": 1,
+      "simplify": true,
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true
+    },
+    "preparation": {
+      "dispatch": "batch",
+      "workers": 1,
+      "max_pending": 8
+    },
+    "scheduling": {
+      "policy": "fifo",
+      "max_concurrent_jobs": 1,
+      "memory_admission": "disabled",
+      "memory_reserve_gib": 8,
+      "memory_budget_gib": null,
+      "history_percentile": 0.9
+    },
+    "resources": {
+      "coordinator_threads": 16,
+      "prover_threads": 8,
+      "prover_cpu_budget": 64
+    },
+    "proving": {
+      "key_representation": "full",
+      "evict_pk_page_cache": true
+    },
+    "cache": {
+      "path": "storage/cache",
+      "circuits": true,
+      "keys": true,
+      "persist_downloads": false
+    },
+    "resource_model": {
+      "use_history": false,
+      "update_history": true,
+      "path": null
+    },
+    "profiling": {
+      "mode": "research",
+      "sampling_interval_sec": 0.1
+    },
+    "verification": {
+      "enabled": false,
+      "srs_dir": "srs",
+      "trusted_vk_manifest": null
+    },
+    "storage": {
+      "backend": "filesystem",
+      "s3_bucket": null,
+      "s3_prefix": "",
+      "request_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/.runtime/storage/requests"
+    },
+    "jobs": {
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    }
+  },
+  "runtime_config": {
+    "coordinator": {
+      "host": "localhost",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "grpc_max_message_mb": 128,
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/logs",
+      "witness_preparation": "upfront",
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true,
+      "preparation_workers": 1,
+      "preparation_max_pending": 8,
+      "preparation_dispatch": "batch",
+      "preparation_cache_enabled": true,
+      "rayon_threads": 16
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/requests",
+      "logs_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/logs",
+      "job_poll_interval_sec": 0,
+      "resource_sampling_interval_sec": 0.1,
+      "max_concurrent_jobs": 1,
+      "stage_admission": {
+        "enabled": false,
+        "memory_safety_reserve_gb": 8.0,
+        "history_percentile": 0.9,
+        "mode": "stage"
+      },
+      "runtime_state_dir": "/data/shared/pwatters/project/zkinfer/storage/node/runtime",
+      "rayon_threads": 8,
+      "key_representation": "full",
+      "evict_pk_page_cache": true,
+      "cpu_budget": 64,
+      "memory_budget_gib": null
+    },
+    "request_store": {
+      "backend": "filesystem",
+      "root_dir": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/.runtime/storage/requests",
+      "s3_bucket": null,
+      "s3_prefix": ""
+    },
+    "setup_store": {
+      "enabled": true,
+      "backend": "filesystem",
+      "root_dir": "/data/shared/pwatters/project/zkinfer/storage/cache",
+      "s3_bucket": null,
+      "s3_prefix": "",
+      "resource_profiles_enabled": false,
+      "resource_profiles_root_dir": "/data/shared/pwatters/project/zkinfer/storage/cache",
+      "resource_profiles_update_history": true,
+      "local_cache_path": null,
+      "persist_downloads": false
+    },
+    "jobs": {
+      "scheduling_policy": "fifo",
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    },
+    "state_store": {
+      "enabled": true,
+      "db_path": "/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_17-11-51_resnet20_cifar100_p1_c1_fifo_0c797ba8/.runtime/coordinator_state.sqlite3"
+    },
+    "verification": {
+      "enabled": false,
+      "srs_dir": "/data/shared/pwatters/project/zkinfer/srs",
+      "require_split_chain": false,
+      "write_request_manifest": true,
+      "trusted_vk_manifest": null
+    }
+  },
+  "rayon_num_threads_env": null
+}
