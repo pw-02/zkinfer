@@ -1,0 +1,49 @@
+workload: resnet20_cifar100
+requests:
+  concurrency: 1
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: batch
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_jobs_per_prover: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+proving:
+  key_representation: full
+  evict_pk_page_cache: true
+verification:
+  enabled: true
+cache:
+  path: storage/cache
+  circuits: true
+  keys: true
+  persist_downloads: false
+resources:
+  coordinator_threads: null
+  prover_threads: null
+  prover_cpu_budget: null
+resource_model:
+  use_history: false
+  update_history: false
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+output:
+  keep_proofs: false
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
+  request_path: storage/requests
+experiment:
+  sweep_id: execution_20261208_111324_715de8
+  cache_phase: warm
+  repetition: 1
