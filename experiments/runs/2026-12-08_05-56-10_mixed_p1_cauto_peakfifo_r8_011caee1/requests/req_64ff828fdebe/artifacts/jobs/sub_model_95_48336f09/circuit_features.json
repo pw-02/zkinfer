@@ -1,0 +1,147 @@
+{
+  "setup_key": "dec0014df8d5075997f528b3e5f83f0401638cb78daba31c5d76eee743db5807",
+  "lease_id": "sub_model_95_48336f09-144ddf82",
+  "profiling_mode": "research",
+  "rayon_num_threads": "8",
+  "settings": {
+    "run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 10,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 16,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "num_rows": 53920,
+    "total_assignments": 107840,
+    "total_const_size": 668,
+    "total_dynamic_col_size": 0,
+    "max_dynamic_input_len": 0,
+    "num_dynamic_lookups": 0,
+    "num_shuffles": 0,
+    "total_shuffle_col_size": 0,
+    "einsum_params": {
+      "equations": [
+        [
+          "abcd,abcd->abc",
+          {
+            "a": 1,
+            "c": 32,
+            "d": 2,
+            "b": 64
+          }
+        ],
+        [
+          "amk,kn->amn",
+          {
+            "n": 65,
+            "m": 64,
+            "k": 32,
+            "a": 1
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "a": 1,
+            "c": 65,
+            "b": 64
+          }
+        ],
+        [
+          "abcd,abcd->abc",
+          {
+            "d": 2,
+            "c": 65,
+            "a": 1,
+            "b": 64
+          }
+        ]
+      ],
+      "total_einsum_col_size": 8484
+    },
+    "model_instance_shapes": [
+      [
+        1,
+        64,
+        32
+      ],
+      [
+        1,
+        64,
+        65
+      ]
+    ],
+    "model_output_scales": [
+      26
+    ],
+    "model_input_scales": [
+      13
+    ],
+    "module_sizes": {
+      "polycommit": [],
+      "poseidon": [
+        0,
+        [
+          0
+        ]
+      ]
+    },
+    "required_lookups": [],
+    "required_range_checks": [
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        16383
+      ]
+    ],
+    "check_mode": "UNSAFE",
+    "version": "0.0.0",
+    "num_blinding_factors": null,
+    "timestamp": 1795976483149,
+    "input_types": [
+      "F32"
+    ],
+    "output_types": [
+      "F32"
+    ]
+  },
+  "halo2": {
+    "blinding_factors": 5,
+    "cs_degree": 5,
+    "k": 16,
+    "minimum_rows": 8,
+    "n": 65536,
+    "num_advice_columns": 18,
+    "num_challenges": 2,
+    "num_fixed_columns": 21,
+    "num_instance_columns": 1,
+    "num_selectors": 44
+  },
+  "rayon_pool_size": 8
+}
