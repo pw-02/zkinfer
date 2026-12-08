@@ -1,271 +1,346 @@
-from pathlib import Path
-import csv
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-from matplotlib.ticker import MaxNLocator
 
-# =========================================================
-# Configuration
-# =========================================================
+# --------------------------------------------------
+# Data
+# --------------------------------------------------
 
-ROOT = Path("experiments/runs")
-OUT = Path("figures/eval_ccgrid/figures")
-OUT.mkdir(parents=True, exist_ok=True)
+models = ["GPT", "ResNet", "MobileNet"]
+representations = ["Full", "Partial", "Minimal"]
 
-RUNS = {
-    "NanoGPT":
-        "pk_loading_nano_gpt_2_layers_32_embd_20261207_205826_877863",
-
-    "ResNet20":
-        "pk_loading_resnet20_cifar100_20261208_064442_539089",
-
-    "MobileNetV1":
-        "pk_loading_mobilenetv1_cifar10_20261208_110208_542800",
+# Aggregate proving-key storage (GiB)
+storage = {
+    "Full":    [74.682382, 180.426055, 130.784909],
+    "Partial": [25.936271,  71.035422,  50.034898],
+    "Minimal": [10.196018,  27.433851,  20.261449],
 }
 
-MODELS = list(RUNS)
-REPS = ["full", "reduced", "compact"]
-REP_LABELS = ["Full", "Reduced", "Compact"]
-
-REP_COLORS = ["#858585", "#C19A58", "#246D83"]
-REP_HATCHES = ["///", "\\\\", ""]
-
-STAGE_COLORS = {
-    "Download": "#7399B5",
-    "Deserialize": "#B9BDC2",
-    "Reconstruct": "#C19A58",
+# Cumulative transfer time (seconds)
+transfer = {
+    "Full":    [268.162525, 554.283077, 407.745335],
+    "Partial": [105.709665, 228.934320, 169.028415],
+    "Minimal": [ 51.642843,  99.475904,  77.719502],
 }
+
+# Deserialization time (seconds)
+deserialize = {
+    "Full":    [62.203375, 150.422859, 106.773610],
+    "Partial": [27.795075,  73.406406,  51.043061],
+    "Minimal": [12.965618,  33.832257,  25.499865],
+}
+
+# Other materialization overhead (seconds)
+other = {
+    "Full":    [0.229318, 0.129921, 0.141438],
+    "Partial": [0.220029, 0.129863, 0.140975],
+    "Minimal": [0.208112, 0.122711, 0.132818],
+}
+
+# Polynomial reconstruction time (seconds)
+reconstruct = {
+    "Full":    [  0.000000,   0.000000,   0.000000],
+    "Partial": [119.593201, 271.662428, 190.362372],
+    "Minimal": [167.376419, 401.447263, 273.056966],
+}
+
+# Measured total loading time (seconds)
+loading = {
+    "Full":    [330.595218, 704.835857, 514.660384],
+    "Partial": [253.317970, 574.133018, 410.574823],
+    "Minimal": [232.192993, 534.878135, 376.409151],
+}
+
+# Standard deviation over three repetitions
+loading_std = {
+    "Full":    [1.298576, 2.086221, 2.167311],
+    "Partial": [1.207029, 3.116986, 0.223167],
+    "Minimal": [2.139758, 1.616901, 1.410092],
+}
+
+# Combine negligible miscellaneous materialization
+# overhead with deserialization.
+deserialize = {
+    rep: np.array(deserialize[rep]) + np.array(other[rep])
+    for rep in representations
+}
+
+# Check that the stacked components sum to the
+# measured cumulative loading time.
+for rep in representations:
+    total = (
+        np.array(transfer[rep])
+        + deserialize[rep]
+        + np.array(reconstruct[rep])
+    )
+
+    assert np.allclose(
+        total, loading[rep], atol=1e-4
+    ), f"Loading time mismatch for {rep}"
+
+# --------------------------------------------------
+# Styling
+# --------------------------------------------------
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 8,
     "axes.labelsize": 8,
     "axes.titlesize": 8,
+    "axes.linewidth": 0.65,
     "xtick.labelsize": 7,
     "ytick.labelsize": 7,
     "legend.fontsize": 7,
-    "axes.linewidth": 0.65,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "hatch.linewidth": 0.5,
-    "savefig.dpi": 300,
 })
 
-# =========================================================
-# Load measured results
-# =========================================================
+# Same palette as the other evaluation figures.
+rep_colors = {
+    "Full":    "#B9BDC2",
+    "Partial": "#7399B5",
+    "Minimal": "#C19A58",
+}
 
-DATA = {}
+# Distinguish representations in both panels.
+rep_hatches = {
+    "Full":    "//",
+    "Partial": "\\\\",
+    "Minimal": "",
+}
 
-for model, run in RUNS.items():
+# Loading-stage colours.
+stage_colors = {
+    "Transfer":      "#7399B5",
+    "Deserialize":   "#B9BDC2",
+    "Reconstruct":   "#C19A58",
+}
 
-    path = ROOT / run / "model_statistics.csv"
+abbreviations = {
+    "Full": "F",
+    "Partial": "P",
+    "Minimal": "M",
+}
 
-    with path.open(newline="") as f:
-        rows = list(csv.DictReader(f))
-
-    DATA[model] = {}
-
-    for row in rows:
-
-        if row["status"] != "completed":
-            raise ValueError(f"Incomplete result: {path}")
-
-        if row["completed_repeats"] != row["expected_repeats"]:
-            raise ValueError(f"Incomplete repetitions: {path}")
-
-        rep = row["representation"]
-        DATA[model][rep] = row
-
-    if set(DATA[model]) != set(REPS):
-        raise ValueError(f"Missing representations: {path}")
-
-
-def values(rep, field):
-    return np.array([
-        float(DATA[m][rep][field])
-        for m in MODELS
-    ])
-
-
-def style(ax):
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color="#D9D9D9", linewidth=0.5)
-    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
-    ax.set_ylim(bottom=0)
-    ax.tick_params(length=2.5, pad=2)
-
-
-# =========================================================
+# --------------------------------------------------
 # Figure
-# =========================================================
+# --------------------------------------------------
 
 fig, axes = plt.subplots(
     1, 2,
-    figsize=(7.16, 2.15),
+    figsize=(7.16, 2.0),
 )
 
-x = np.arange(len(MODELS))
-w = 0.23
+x = np.arange(len(models))
+width = 0.24
 
-# ---------------------------------------------------------
-# (a) Storage footprint
-# ---------------------------------------------------------
+# --------------------------------------------------
+# Common axis styling
+# --------------------------------------------------
+
+def style_axis(ax):
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(models)
+
+    ax.set_xlim(-0.5, len(models) - 0.5)
+    ax.set_ylim(bottom=0)
+
+    ax.grid(
+        axis="y",
+        linestyle=":",
+        linewidth=0.5,
+        alpha=0.5,
+        zorder=0,
+    )
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    ax.tick_params(
+        direction="out",
+        length=2.5,
+        width=0.6,
+        pad=2,
+    )
+
+
+# --------------------------------------------------
+# (a) Aggregate key storage
+# --------------------------------------------------
 
 ax = axes[0]
 
-for j, rep in enumerate(REPS):
+for i, rep in enumerate(representations):
 
-    pos = x + (j - 1) * w
-    y = values(rep, "size_gib_mean")
+    offset = (i - 1) * width
 
     ax.bar(
-        pos, y, width=w * 0.92,
-        color=REP_COLORS[j],
-        hatch=REP_HATCHES[j],
+        x + offset,
+        storage[rep],
+        width=width * 0.94,
+        label=rep,
+        color=rep_colors[rep],
+        hatch=rep_hatches[rep],
         edgecolor="#333333",
-        linewidth=0.4,
-        label=REP_LABELS[j],
+        linewidth=0.5,
+        zorder=3,
     )
 
-ax.set_xticks(x, MODELS)
 ax.set_ylabel("Aggregate PK size (GiB)")
-ax.set_title("(a) Storage footprint", pad=4)
-style(ax)
+ax.set_title("(a) Key storage", pad=4)
+
+style_axis(ax)
+
+ax.set_ylim(0, 200)
+ax.set_yticks([0, 40, 80, 120, 160, 200])
 
 ax.legend(
-    loc="upper center",
-    bbox_to_anchor=(0.5, 1.29),
+    loc="lower center",
+    bbox_to_anchor=(0.5, 1.12),
     ncol=3,
     frameon=False,
-    columnspacing=0.9,
-    handlelength=1.3,
+    columnspacing=1.0,
+    handlelength=1.4,
+    handletextpad=0.4,
 )
 
-# ---------------------------------------------------------
-# (b) Key acquisition
-# ---------------------------------------------------------
+# --------------------------------------------------
+# (b) Cumulative key loading time
+# --------------------------------------------------
 
 ax = axes[1]
 
-for j, rep in enumerate(REPS):
+for i, rep in enumerate(representations):
 
-    pos = x + (j - 1) * w
+    positions = x + (i - 1) * width
+    bottom = np.zeros(len(models))
 
-    download = values(rep, "transfer_s_mean")
+    stages = [
+        ("Transfer", np.array(transfer[rep])),
+        ("Deserialize", deserialize[rep]),
+        ("Reconstruct", np.array(reconstruct[rep])),
+    ]
 
-    deserialize = (
-        values(rep, "deserialize_s_mean")
-        + values(rep, "materialization_other_s_mean")
-    )
-
-    reconstruct = values(rep, "reconstruct_s_mean")
-
-    total = values(rep, "loading_s_mean")
-    std = values(rep, "loading_s_std")
-
-    bottom = np.zeros(len(MODELS))
-
-    for label, stage in [
-        ("Download", download),
-        ("Deserialize", deserialize),
-        ("Reconstruct", reconstruct),
-    ]:
+    for stage, values in stages:
 
         ax.bar(
-            pos, stage,
+            positions,
+            values,
             bottom=bottom,
-            width=w * 0.92,
-            color=STAGE_COLORS[label],
-            hatch=REP_HATCHES[j],
+            width=width * 0.94,
+            color=stage_colors[stage],
+            hatch=rep_hatches[rep],
             edgecolor="#333333",
-            linewidth=0.4,
+            linewidth=0.5,
+            zorder=3,
         )
 
-        bottom += stage
+        bottom += values
+
+    # Error bars for total loading time.
+    total = np.array(loading[rep])
+    std = np.array(loading_std[rep])
 
     ax.errorbar(
-        pos, total, yerr=std,
+        positions,
+        total,
+        yerr=std,
         fmt="none",
         ecolor="#333333",
         elinewidth=0.6,
         capsize=1.5,
         capthick=0.6,
+        zorder=4,
     )
 
-    for p, t in zip(pos, total):
+    # Identify the representation above each stack.
+    for xpos, ypos, error in zip(positions, total, std):
+
         ax.annotate(
-            REP_LABELS[j][0],
-            (p, t),
-            xytext=(0, 4),
+            abbreviations[rep],
+            xy=(xpos, ypos + error),
+            xytext=(0, 3),
             textcoords="offset points",
             ha="center",
             va="bottom",
-            fontsize=6,
+            fontsize=7,
         )
 
-ax.set_xticks(x, MODELS)
-ax.set_ylabel("Cumulative acquisition (s)")
-ax.set_title("(b) Key acquisition time", pad=4)
-style(ax)
-ax.set_ylim(top=ax.get_ylim()[1] * 1.12)
+ax.set_ylabel("Cumulative loading time (s)")
+ax.set_title("(b) Key loading", pad=4)
 
-handles = [
+style_axis(ax)
+
+ax.set_ylim(0, 800)
+ax.set_yticks([0, 200, 400, 600, 800])
+
+# Stage legend, independent of representation hatching.
+stage_handles = [
     Patch(
         facecolor=color,
         edgecolor="#333333",
-        linewidth=0.4,
-        label=label,
+        linewidth=0.5,
+        label=stage,
     )
-    for label, color in STAGE_COLORS.items()
+    for stage, color in stage_colors.items()
 ]
 
 ax.legend(
-    handles=handles,
-    loc="upper center",
-    bbox_to_anchor=(0.5, 1.29),
+    handles=stage_handles,
+    loc="lower center",
+    bbox_to_anchor=(0.5, 1.12),
     ncol=3,
     frameon=False,
-    columnspacing=0.9,
-    handlelength=1.3,
+    columnspacing=1.0,
+    handlelength=1.4,
+    handletextpad=0.4,
 )
 
+# --------------------------------------------------
+# Layout and export
+# --------------------------------------------------
+
 fig.subplots_adjust(
-    left=0.09,
+    left=0.085,
     right=0.99,
-    bottom=0.16,
-    top=0.73,
+    bottom=0.14,
+    top=0.76,
     wspace=0.32,
 )
 
-for ext in ["pdf", "png"]:
-    path = OUT / f"key_materialization.{ext}"
-    fig.savefig(path, dpi=300, facecolor="white")
-    print(f"Saved {path}")
+fig.savefig(
+    "key_materialization.pdf",
+    bbox_inches="tight",
+    pad_inches=0.02,
+)
 
-plt.close(fig)
+fig.savefig(
+    "key_materialization.png",
+    dpi=300,
+    bbox_inches="tight",
+    pad_inches=0.02,
+)
 
-# =========================================================
+plt.show()
+
+# --------------------------------------------------
 # Summary statistics
-# =========================================================
+# --------------------------------------------------
 
-for model in MODELS:
+for i, model in enumerate(models):
 
-    full = DATA[model]["full"]
-    compact = DATA[model]["compact"]
+    storage_saving = 100 * (
+        1 - storage["Minimal"][i] / storage["Full"][i]
+    )
 
-    fs = float(full["size_gib_mean"])
-    cs = float(compact["size_gib_mean"])
-
-    ft = float(full["loading_s_mean"])
-    ct = float(compact["loading_s_mean"])
+    loading_saving = 100 * (
+        1 - loading["Minimal"][i] / loading["Full"][i]
+    )
 
     print(
         f"{model}: "
-        f"storage reduction={fs/cs:.2f}x, "
-        f"storage savings={100*(1-cs/fs):.1f}%, "
-        f"acquisition reduction={100*(1-ct/ft):.1f}%"
+        f"Storage reduction = {storage_saving:.1f}%, "
+        f"Loading reduction = {loading_saving:.1f}%"
     )
