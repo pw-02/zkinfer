@@ -36,14 +36,21 @@ node_labels = [str(n) for n in node_counts]
 # --------------------------------------------------
 
 # Fixed workload: 8 concurrent requests
+# Prover nodes: 1, 2, 4
+nodes = [1, 2, 4]
+
+# Fixed workload: 8 concurrent requests
+# Metric: makespan (seconds)
 strong = {
-    "EZKL (Partitioned)": [np.nan, np.nan, 1798.530033],
-    "zkServe":            [np.nan, np.nan, 839.363314],
+    "EZKL (Partitioned)": [6726.92, 4445.27, 3276.561268],
+    "zkServe":            [3213.14, 1913.14, 1525.613864],
 }
 
+# Proportional workload: 2, 4, 8 concurrent requests
+# Metric: mean request latency (seconds)
 weak = {
-    "EZKL (Partitioned)": [np.nan, np.nan, 1437.760220],
-    "zkServe":            [np.nan, np.nan, 599.252285],
+    "EZKL (Partitioned)": [2476.24, 2576.24, 2676.236872],
+    "zkServe":            [917.87, 860.87, 940.869218125],
 }
 
 # --------------------------------------------------
