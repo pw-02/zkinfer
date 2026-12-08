@@ -1,0 +1,98 @@
+defaults:
+- _self_
+- override hydra/hydra_logging: disabled
+- override hydra/job_logging: disabled
+coordinator:
+  host: localhost
+  port: 50051
+  grpc_thread_pool_size: 8
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/requests
+  logs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/logs
+  state_db_path: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/.runtime/coordinator_state.sqlite3
+node:
+  node_id: local-node
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/requests
+  logs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/logs
+  runtime_state_dir: storage/node/runtime
+  job_poll_interval_sec: 0.5
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: batch
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: peak_lpt
+  max_concurrent_jobs: null
+  memory_admission: whole_job
+  memory_reserve_gib: 8
+  memory_budget_gib: 64
+  history_percentile: 0.9
+resources:
+  coordinator_threads: 16
+  prover_threads: 8
+  prover_cpu_budget: 64
+proving:
+  key_representation: full
+  evict_pk_page_cache: true
+cache:
+  path: storage/cache
+  circuits: true
+  keys: true
+  persist_downloads: false
+resource_model:
+  use_history: true
+  update_history: false
+  path: null
+profiling:
+  mode: research
+  sampling_interval_sec: 0.1
+verification:
+  enabled: false
+  srs_dir: srs
+  trusted_vk_manifest: null
+storage:
+  backend: filesystem
+  s3_bucket: null
+  s3_prefix: ''
+  request_path: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d/.runtime/storage/requests
+jobs:
+  max_retries: 1
+heartbeat:
+  interval_sec: 15
+  timeout_sec: 60
+hydra:
+  run:
+    dir: .
+  sweep:
+    dir: .
+  output_subdir: null
+workload: resnet20_cifar100
+requests:
+  concurrency: 8
+output:
+  keep_proofs: false
+suite:
+  workloads:
+  - resnet20_cifar100
+paths:
+  runs_dir: /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_22-32-30_resnet20_cifar100_p1_cauto_peaklpt_r8_bcd51b9d
+launch:
+  coordinator_ready_timeout_sec: 30
+  node_startup_delay_sec: 1
+  poll_completion_interval_sec: 5
+workload_definitions:
+  resnet20_cifar100:
+    name: resnet20_cifar100
+    onnx_file: experiments/models/resnet20_cifar100/resnet20_cifar100.onnx
+    input_file: experiments/models/resnet20_cifar100/input.json
+    input_shapes:
+      input:
+      - 1
+      - 3
+      - 32
+      - 32
