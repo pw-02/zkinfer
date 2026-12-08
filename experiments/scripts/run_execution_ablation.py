@@ -23,16 +23,16 @@ def main():
     p.add_argument("--models", nargs="+", choices=MODELS, default=["GPT", "ResNet"])
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--jobs", type=int, default=1)
-    p.add_argument("--prover-threads", type=int, default=16)
-    p.add_argument("--coordinator-threads", type=int, default=8)
+    p.add_argument("--prover-threads", type=int, default=None)
+    p.add_argument("--coordinator-threads", type=int, default=None)
     p.add_argument("--skip-warmup", action="store_true",
                    help="Use only if compatible circuit and key caches are already warm")
     a = p.parse_args()
-    if min(a.repeats, a.jobs, a.prover_threads, a.coordinator_threads) < 1:
+    if any(v is not None and v < 1 for v in (a.repeats, a.jobs, a.prover_threads, a.coordinator_threads)):
         p.error("counts must be positive")
     available = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
-    budget = a.jobs * a.prover_threads
-    if available and budget + a.coordinator_threads > available:
+    budget = a.jobs * a.prover_threads if a.prover_threads is not None else None
+    if available and budget is not None and a.coordinator_threads is not None and budget + a.coordinator_threads > available:
         p.error(f"Requested {budget + a.coordinator_threads} threads, only {available} available")
     base = OmegaConf.load("experiments/config/ablations/execution.yaml")
     base.scheduling.max_jobs_per_prover = a.jobs
