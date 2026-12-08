@@ -1,0 +1,40 @@
+2026-12-01 14:12:22,396 [INFO] Synchronizing prover-1 to commit a1f2054ce049
+2026-12-01 14:12:24,420 [INFO] Starting coordinator: /home/ubuntu/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=0.0.0.0 coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e/requests coordinator.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e/logs coordinator.state_db_path=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e/requests node.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=false partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=streaming preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=8 scheduling.history_percentile=0.9 resources.coordinator_threads=null resources.prover_threads=null proving.key_representation=compact proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=5 verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=s3 storage.s3_bucket=zkinfer storage.s3_prefix="" storage.request_path=storage/requests/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-01 14:12:25,159 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-01 14:12:25,218 [INFO] coordinator: Coordinator gRPC server running at 0.0.0.0:50051
+2026-12-01 14:12:25,426 [INFO] Waiting for 1 prover nodes to become ready
+2026-12-01 14:12:25,426 [INFO] Provers ready: 0/1
+[prover-1] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e
+[prover-1] 2026-12-01 14:12:26,487 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-1] 2026-12-01 14:12:26,509 [INFO] node-supervisor: Node prover-1 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 14:12:26,525 [INFO] coordinator: Node prover-1 | ready to accept jobs
+2026-12-01 14:12:26,678 [INFO] Prover prover-1 | ready
+2026-12-01 14:12:26,678 [INFO] Provers ready: 1/1
+2026-12-01 14:12:26,678 [INFO] All 1 prover nodes ready | submitting workload
+[coordinator] 2026-12-01 14:12:26,712 [INFO] coordinator: Request req_308e532e3cda | preparing model
+[coordinator] 2026-12-01 14:12:27,565 [INFO] coordinator: Request req_308e532e3cda | planned 1 proof jobs
+[coordinator] 2026-12-01 14:12:27,626 [INFO] coordinator: Request req_308e532e3cda | Partition 1/1 | mlp_2_layers_128_width
+[coordinator] 2026-12-01 14:12:28,428 [INFO] coordinator: Request req_308e532e3cda | Partition 1/1 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-01 14:12:28,428 [INFO] coordinator: Request req_308e532e3cda | Partition 1/1 | generating witness
+[coordinator] 2026-12-01 14:12:28,779 [INFO] coordinator: Request req_308e532e3cda | Partition 1/1 | witness ready | 0.32s | logrows=17
+[coordinator] 2026-12-01 14:12:29,131 [INFO] coordinator: Request req_308e532e3cda | Partition mlp_2_layers_128_width | Circuit cache hit (S3)
+[coordinator] 2026-12-01 14:12:29,263 [INFO] coordinator: Request req_308e532e3cda | job ready 1/1 | mlp_2_layers_128_width_2ff45215
+[coordinator] 2026-12-01 14:12:29,292 [INFO] coordinator: Assigned job mlp_2_layers_128_width_2ff45215 to prover-1 | request=req_308e532e3cda
+[prover-1] 2026-12-01 14:12:29,293 [INFO] node-supervisor: Accepted job mlp_2_layers_128_width_2ff45215 | predicted peak memory=unknown
+[coordinator] 2026-12-01 14:12:29,464 [INFO] coordinator: Request req_308e532e3cda | preparation complete | 1 jobs | 2.75s
+[prover-1] 2026-12-01 14:12:30,452 [INFO] node-supervisor: Job mlp_2_layers_128_width_2ff45215 | Key cache hit (S3) | compact
+[prover-1] 2026-12-01 14:12:30,839 [INFO] node-supervisor: Job mlp_2_layers_128_width_2ff45215 | Key cache hit; reusing PK/VK
+[prover-1] 2026-12-01 14:12:30,846 [INFO] node-supervisor: Job mlp_2_layers_128_width_2ff45215 | Generating proof
+[prover-1] 2026-12-01 14:12:37,049 [INFO] node-supervisor: Job mlp_2_layers_128_width_2ff45215 | proof ready | key stage 0.01s | proving 5.49s | total 6.60s
+[coordinator] 2026-12-01 14:12:37,070 [INFO] coordinator: Completed job mlp_2_layers_128_width_2ff45215 | request=req_308e532e3cda | progress=1/1 (100.0%) | running=0 queued=0 failed=0
+[coordinator] 2026-12-01 14:12:37,089 [INFO] coordinator: Request req_308e532e3cda | verifying 1 proofs
+[prover-1] 2026-12-01 14:12:37,089 [INFO] node-supervisor: Reported job mlp_2_layers_128_width_2ff45215: COMPLETED
+[coordinator] 2026-12-01 14:12:37,884 [INFO] coordinator: Request req_308e532e3cda | verification passed | 0.79s
+[coordinator] 2026-12-01 14:12:37,884 [INFO] coordinator: Request req_308e532e3cda completed.
+[prover-1] 2026-12-01 14:12:41,726 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-1] 2026-12-01 14:12:41,726 [INFO] node-supervisor: Node supervisor stopped successfully
+2026-12-01 14:12:41,939 [INFO] Stopping coordinator
+[coordinator] 2026-12-01 14:12:41,939 [INFO] coordinator: Shutdown requested; stopping coordinator
+[coordinator] 2026-12-01 14:12:41,942 [INFO] coordinator: Coordinator stopped successfully
+2026-12-01 14:12:42,053 [INFO] coordinator exited successfully
+2026-12-01 14:12:42,608 [INFO] Distributed experiment completed: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-12-22_mlp_2_layers_128_width_mono_c1_fifo_7411be5e

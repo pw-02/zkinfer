@@ -1,0 +1,938 @@
+2026-12-01 19:23:59,740 [INFO] Synchronizing prover-1 to commit 9261bf86e0fe
+2026-12-01 19:24:03,065 [INFO] Checking shared SRS on prover-1
+2026-12-01 19:24:17,159 [INFO] Synchronizing prover-2 to commit 9261bf86e0fe
+2026-12-01 19:24:19,732 [INFO] Checking shared SRS on prover-2
+2026-12-01 19:24:21,874 [INFO] Synchronizing prover-3 to commit 9261bf86e0fe
+2026-12-01 19:24:24,448 [INFO] Checking shared SRS on prover-3
+2026-12-01 19:24:26,662 [INFO] Synchronizing prover-4 to commit 9261bf86e0fe
+2026-12-01 19:24:29,185 [INFO] Checking shared SRS on prover-4
+2026-12-01 19:24:31,357 [INFO] Starting coordinator: /home/ubuntu/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=0.0.0.0 coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1/requests coordinator.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1/logs coordinator.state_db_path=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1/requests node.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=2 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=8 scheduling.history_percentile=0.9 resources.coordinator_threads=32 resources.prover_threads=16 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=5 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=s3 storage.s3_bucket=zkinfer storage.s3_prefix="" storage.request_path=storage/requests/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1 jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-01 19:24:32,095 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-01 19:24:32,178 [INFO] coordinator: Coordinator gRPC server running at 0.0.0.0:50051
+2026-12-01 19:24:32,363 [INFO] Waiting for 4 prover nodes to become ready
+2026-12-01 19:24:32,363 [INFO] Provers ready: 0/4
+[prover-4] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1
+[prover-3] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1
+[prover-2] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1
+[prover-1] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1
+[prover-4] 2026-12-01 19:24:35,299 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-3] 2026-12-01 19:24:35,361 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-4] 2026-12-01 19:24:35,380 [INFO] node-supervisor: Node prover-4 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 19:24:35,396 [INFO] coordinator: Node prover-4 | ready to accept jobs
+[prover-2] 2026-12-01 19:24:35,416 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-1] 2026-12-01 19:24:35,523 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-3] 2026-12-01 19:24:35,550 [INFO] node-supervisor: Node prover-3 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 19:24:35,563 [INFO] coordinator: Node prover-3 | ready to accept jobs
+[prover-2] 2026-12-01 19:24:35,607 [INFO] node-supervisor: Node prover-2 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 19:24:35,622 [INFO] coordinator: Node prover-2 | ready to accept jobs
+2026-12-01 19:24:35,626 [INFO] Prover prover-2 | ready
+2026-12-01 19:24:35,626 [INFO] Prover prover-3 | ready
+2026-12-01 19:24:35,626 [INFO] Prover prover-4 | ready
+2026-12-01 19:24:35,626 [INFO] Provers ready: 3/4
+[prover-1] 2026-12-01 19:24:35,733 [INFO] node-supervisor: Node prover-1 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 19:24:35,753 [INFO] coordinator: Node prover-1 | ready to accept jobs
+2026-12-01 19:24:35,877 [INFO] Prover prover-1 | ready
+2026-12-01 19:24:35,877 [INFO] Provers ready: 4/4
+2026-12-01 19:24:35,877 [INFO] All 4 prover nodes ready | submitting workload
+[coordinator] 2026-12-01 19:24:35,911 [INFO] coordinator: Request req_1a7d11ff8ea5 | preparing model
+[coordinator] 2026-12-01 19:24:36,865 [INFO] coordinator: Request req_1a7d11ff8ea5 | planned 52 proof jobs
+[coordinator] 2026-12-01 19:24:36,916 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 1/52 | sub_model_1
+[coordinator] 2026-12-01 19:24:37,368 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:24:59,380 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 22.02s; compiling circuit
+[coordinator] 2026-12-01 19:24:59,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 1/52 | circuit cache miss | calibration 22.02s | compilation 0.00s
+[coordinator] 2026-12-01 19:24:59,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 1/52 | generating witness
+[coordinator] 2026-12-01 19:24:59,834 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 1/52 | witness ready | 0.43s | logrows=19
+[coordinator] 2026-12-01 19:24:59,835 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 2/52 | sub_model_2
+[coordinator] 2026-12-01 19:25:00,187 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:25:15,646 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 15.44s; compiling circuit
+[coordinator] 2026-12-01 19:25:15,647 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 2/52 | circuit cache miss | calibration 15.44s | compilation 0.00s
+[coordinator] 2026-12-01 19:25:15,647 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 2/52 | generating witness
+[coordinator] 2026-12-01 19:25:16,249 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 2/52 | witness ready | 0.52s | logrows=19
+[coordinator] 2026-12-01 19:25:16,250 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 3/52 | sub_model_3
+[coordinator] 2026-12-01 19:25:16,551 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:25:54,593 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 38.01s; compiling circuit
+[coordinator] 2026-12-01 19:25:54,594 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 3/52 | circuit cache miss | calibration 38.01s | compilation 0.00s
+[coordinator] 2026-12-01 19:25:54,594 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 3/52 | generating witness
+[coordinator] 2026-12-01 19:25:55,598 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 3/52 | witness ready | 0.95s | logrows=21
+[coordinator] 2026-12-01 19:25:55,599 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 4/52 | sub_model_4
+[coordinator] 2026-12-01 19:25:56,000 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:26:10,564 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 14.52s; compiling circuit
+[coordinator] 2026-12-01 19:26:10,564 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 4/52 | circuit cache miss | calibration 14.52s | compilation 0.00s
+[coordinator] 2026-12-01 19:26:10,564 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 4/52 | generating witness
+[coordinator] 2026-12-01 19:26:11,116 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 4/52 | witness ready | 0.51s | logrows=19
+[coordinator] 2026-12-01 19:26:11,117 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 5/52 | sub_model_5
+[coordinator] 2026-12-01 19:26:11,468 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:26:49,474 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 37.97s; compiling circuit
+[coordinator] 2026-12-01 19:26:49,475 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 5/52 | circuit cache miss | calibration 37.97s | compilation 0.00s
+[coordinator] 2026-12-01 19:26:49,475 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 5/52 | generating witness
+[coordinator] 2026-12-01 19:26:50,681 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 5/52 | witness ready | 1.14s | logrows=21
+[coordinator] 2026-12-01 19:26:50,682 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 6/52 | sub_model_6
+[coordinator] 2026-12-01 19:26:51,033 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:27:05,295 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 14.30s; compiling circuit
+[coordinator] 2026-12-01 19:27:05,345 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 6/52 | circuit cache miss | calibration 14.30s | compilation 0.00s
+[coordinator] 2026-12-01 19:27:05,396 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 6/52 | generating witness
+[coordinator] 2026-12-01 19:27:05,999 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 6/52 | witness ready | 0.55s | logrows=19
+[coordinator] 2026-12-01 19:27:05,999 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 7/52 | sub_model_7
+[coordinator] 2026-12-01 19:27:06,351 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:27:20,167 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.84s; compiling circuit
+[coordinator] 2026-12-01 19:27:20,168 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 7/52 | circuit cache miss | calibration 13.84s | compilation 0.00s
+[coordinator] 2026-12-01 19:27:20,218 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 7/52 | generating witness
+[coordinator] 2026-12-01 19:27:20,771 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 7/52 | witness ready | 0.53s | logrows=19
+[coordinator] 2026-12-01 19:27:20,772 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 8/52 | sub_model_8
+[coordinator] 2026-12-01 19:27:21,124 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:28:00,325 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 39.20s; compiling circuit
+[coordinator] 2026-12-01 19:28:00,325 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 8/52 | circuit cache miss | calibration 39.20s | compilation 0.00s
+[coordinator] 2026-12-01 19:28:00,326 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 8/52 | generating witness
+[coordinator] 2026-12-01 19:28:01,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 8/52 | witness ready | 1.00s | logrows=21
+[coordinator] 2026-12-01 19:28:01,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 9/52 | sub_model_9
+[coordinator] 2026-12-01 19:28:01,784 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:28:15,851 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 14.10s; compiling circuit
+[coordinator] 2026-12-01 19:28:15,851 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 9/52 | circuit cache miss | calibration 14.10s | compilation 0.00s
+[coordinator] 2026-12-01 19:28:15,902 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 9/52 | generating witness
+[coordinator] 2026-12-01 19:28:16,454 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 9/52 | witness ready | 0.52s | logrows=19
+[coordinator] 2026-12-01 19:28:16,455 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 10/52 | sub_model_10
+[coordinator] 2026-12-01 19:28:16,806 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:28:56,366 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 39.56s; compiling circuit
+[coordinator] 2026-12-01 19:28:56,367 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 10/52 | circuit cache miss | calibration 39.56s | compilation 0.00s
+[coordinator] 2026-12-01 19:28:56,418 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 10/52 | generating witness
+[coordinator] 2026-12-01 19:28:57,472 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 10/52 | witness ready | 1.02s | logrows=21
+[coordinator] 2026-12-01 19:28:57,473 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 11/52 | sub_model_11
+[coordinator] 2026-12-01 19:28:57,874 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:29:11,630 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.76s; compiling circuit
+[coordinator] 2026-12-01 19:29:11,630 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 11/52 | circuit cache miss | calibration 13.76s | compilation 0.00s
+[coordinator] 2026-12-01 19:29:11,681 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 11/52 | generating witness
+[coordinator] 2026-12-01 19:29:12,334 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 11/52 | witness ready | 0.57s | logrows=19
+[coordinator] 2026-12-01 19:29:12,334 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 12/52 | sub_model_12
+[coordinator] 2026-12-01 19:29:12,736 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:29:26,192 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.44s; compiling circuit
+[coordinator] 2026-12-01 19:29:26,193 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 12/52 | circuit cache miss | calibration 13.44s | compilation 0.00s
+[coordinator] 2026-12-01 19:29:26,193 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 12/52 | generating witness
+[coordinator] 2026-12-01 19:29:26,796 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 12/52 | witness ready | 0.53s | logrows=19
+[coordinator] 2026-12-01 19:29:26,796 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 13/52 | sub_model_13
+[coordinator] 2026-12-01 19:29:27,147 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:30:05,856 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 38.71s; compiling circuit
+[coordinator] 2026-12-01 19:30:05,906 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 13/52 | circuit cache miss | calibration 38.71s | compilation 0.00s
+[coordinator] 2026-12-01 19:30:05,907 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 13/52 | generating witness
+[coordinator] 2026-12-01 19:30:06,961 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 13/52 | witness ready | 0.99s | logrows=21
+[coordinator] 2026-12-01 19:30:06,961 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 14/52 | sub_model_14
+[coordinator] 2026-12-01 19:30:07,313 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:30:20,973 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.65s; compiling circuit
+[coordinator] 2026-12-01 19:30:20,974 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 14/52 | circuit cache miss | calibration 13.65s | compilation 0.00s
+[coordinator] 2026-12-01 19:30:20,975 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 14/52 | generating witness
+[coordinator] 2026-12-01 19:30:21,579 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 14/52 | witness ready | 0.53s | logrows=19
+[coordinator] 2026-12-01 19:30:21,579 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 15/52 | sub_model_15
+[coordinator] 2026-12-01 19:30:21,931 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:31:00,276 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 38.32s; compiling circuit
+[coordinator] 2026-12-01 19:31:00,277 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 15/52 | circuit cache miss | calibration 38.32s | compilation 0.00s
+[coordinator] 2026-12-01 19:31:00,277 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 15/52 | generating witness
+[coordinator] 2026-12-01 19:31:01,281 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 15/52 | witness ready | 0.97s | logrows=21
+[coordinator] 2026-12-01 19:31:01,281 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 16/52 | sub_model_16
+[coordinator] 2026-12-01 19:31:01,683 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:31:15,047 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.37s; compiling circuit
+[coordinator] 2026-12-01 19:31:15,047 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 16/52 | circuit cache miss | calibration 13.37s | compilation 0.00s
+[coordinator] 2026-12-01 19:31:15,098 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 16/52 | generating witness
+[coordinator] 2026-12-01 19:31:15,701 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 16/52 | witness ready | 0.55s | logrows=19
+[coordinator] 2026-12-01 19:31:15,702 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 17/52 | sub_model_17
+[coordinator] 2026-12-01 19:31:16,054 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:31:29,711 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 13.65s; compiling circuit
+[coordinator] 2026-12-01 19:31:29,711 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 17/52 | circuit cache miss | calibration 13.65s | compilation 0.00s
+[coordinator] 2026-12-01 19:31:29,761 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 17/52 | generating witness
+[coordinator] 2026-12-01 19:31:30,314 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 17/52 | witness ready | 0.52s | logrows=19
+[coordinator] 2026-12-01 19:31:30,314 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 18/52 | sub_model_18
+[coordinator] 2026-12-01 19:31:30,666 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:31:52,447 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 21.79s; compiling circuit
+[coordinator] 2026-12-01 19:31:52,498 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 18/52 | circuit cache miss | calibration 21.79s | compilation 0.01s
+[coordinator] 2026-12-01 19:31:52,499 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 18/52 | generating witness
+[coordinator] 2026-12-01 19:31:53,202 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 18/52 | witness ready | 0.67s | logrows=20
+[coordinator] 2026-12-01 19:31:53,203 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 19/52 | sub_model_21
+[coordinator] 2026-12-01 19:31:53,655 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:32:28,633 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 34.98s; compiling circuit
+[coordinator] 2026-12-01 19:32:28,684 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 19/52 | circuit cache miss | calibration 34.98s | compilation 0.01s
+[coordinator] 2026-12-01 19:32:28,684 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 19/52 | generating witness
+[coordinator] 2026-12-01 19:32:29,638 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 19/52 | witness ready | 0.94s | logrows=18
+[coordinator] 2026-12-01 19:32:29,638 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 20/52 | sub_model_19
+[coordinator] 2026-12-01 19:32:29,990 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:32:38,071 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.08s; compiling circuit
+[coordinator] 2026-12-01 19:32:38,072 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 20/52 | circuit cache miss | calibration 8.08s | compilation 0.00s
+[coordinator] 2026-12-01 19:32:38,073 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 20/52 | generating witness
+[coordinator] 2026-12-01 19:32:38,425 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 20/52 | witness ready | 0.30s | logrows=18
+[coordinator] 2026-12-01 19:32:38,426 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 21/52 | sub_model_20
+[coordinator] 2026-12-01 19:32:38,727 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:33:06,942 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 28.18s; compiling circuit
+[coordinator] 2026-12-01 19:33:06,943 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 21/52 | circuit cache miss | calibration 28.18s | compilation 0.01s
+[coordinator] 2026-12-01 19:33:06,944 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 21/52 | generating witness
+[coordinator] 2026-12-01 19:33:07,797 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 21/52 | witness ready | 0.84s | logrows=21
+[coordinator] 2026-12-01 19:33:07,797 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 22/52 | sub_model_22
+[coordinator] 2026-12-01 19:33:08,150 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:33:15,587 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 7.42s; compiling circuit
+[coordinator] 2026-12-01 19:33:15,588 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 22/52 | circuit cache miss | calibration 7.42s | compilation 0.00s
+[coordinator] 2026-12-01 19:33:15,589 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 22/52 | generating witness
+[coordinator] 2026-12-01 19:33:15,941 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 22/52 | witness ready | 0.31s | logrows=18
+[coordinator] 2026-12-01 19:33:15,941 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 23/52 | sub_model_23
+[coordinator] 2026-12-01 19:33:16,293 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:33:24,384 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.06s; compiling circuit
+[coordinator] 2026-12-01 19:33:24,384 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 23/52 | circuit cache miss | calibration 8.06s | compilation 0.00s
+[coordinator] 2026-12-01 19:33:24,385 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 23/52 | generating witness
+[coordinator] 2026-12-01 19:33:24,687 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 23/52 | witness ready | 0.29s | logrows=18
+[coordinator] 2026-12-01 19:33:24,688 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 24/52 | sub_model_24
+[coordinator] 2026-12-01 19:33:25,040 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:33:52,144 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 27.12s; compiling circuit
+[coordinator] 2026-12-01 19:33:52,144 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 24/52 | circuit cache miss | calibration 27.12s | compilation 0.01s
+[coordinator] 2026-12-01 19:33:52,144 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 24/52 | generating witness
+[coordinator] 2026-12-01 19:33:52,898 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 24/52 | witness ready | 0.72s | logrows=21
+[coordinator] 2026-12-01 19:33:52,899 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 25/52 | sub_model_25
+[coordinator] 2026-12-01 19:33:53,250 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:34:01,483 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.22s; compiling circuit
+[coordinator] 2026-12-01 19:34:01,483 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 25/52 | circuit cache miss | calibration 8.22s | compilation 0.00s
+[coordinator] 2026-12-01 19:34:01,483 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 25/52 | generating witness
+[coordinator] 2026-12-01 19:34:01,835 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 25/52 | witness ready | 0.31s | logrows=18
+[coordinator] 2026-12-01 19:34:01,835 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 26/52 | sub_model_26
+[coordinator] 2026-12-01 19:34:02,187 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:34:31,408 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 29.24s; compiling circuit
+[coordinator] 2026-12-01 19:34:31,409 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 26/52 | circuit cache miss | calibration 29.24s | compilation 0.01s
+[coordinator] 2026-12-01 19:34:31,459 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 26/52 | generating witness
+[coordinator] 2026-12-01 19:34:32,213 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 26/52 | witness ready | 0.76s | logrows=21
+[coordinator] 2026-12-01 19:34:32,213 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 27/52 | sub_model_27
+[coordinator] 2026-12-01 19:34:32,615 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:34:39,999 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 7.38s; compiling circuit
+[coordinator] 2026-12-01 19:34:40,000 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 27/52 | circuit cache miss | calibration 7.38s | compilation 0.00s
+[coordinator] 2026-12-01 19:34:40,000 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 27/52 | generating witness
+[coordinator] 2026-12-01 19:34:40,353 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 27/52 | witness ready | 0.30s | logrows=18
+[coordinator] 2026-12-01 19:34:40,353 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 28/52 | sub_model_28
+[coordinator] 2026-12-01 19:34:40,655 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:34:48,946 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.26s; compiling circuit
+[coordinator] 2026-12-01 19:34:48,946 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 28/52 | circuit cache miss | calibration 8.26s | compilation 0.00s
+[coordinator] 2026-12-01 19:34:48,946 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 28/52 | generating witness
+[coordinator] 2026-12-01 19:34:49,298 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 28/52 | witness ready | 0.32s | logrows=18
+[coordinator] 2026-12-01 19:34:49,298 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 29/52 | sub_model_29
+[coordinator] 2026-12-01 19:34:49,650 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:35:16,919 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 27.26s; compiling circuit
+[coordinator] 2026-12-01 19:35:16,920 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 29/52 | circuit cache miss | calibration 27.26s | compilation 0.01s
+[coordinator] 2026-12-01 19:35:16,920 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 29/52 | generating witness
+[coordinator] 2026-12-01 19:35:17,673 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 29/52 | witness ready | 0.71s | logrows=21
+[coordinator] 2026-12-01 19:35:17,674 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 30/52 | sub_model_30
+[coordinator] 2026-12-01 19:35:18,025 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:35:26,173 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.15s; compiling circuit
+[coordinator] 2026-12-01 19:35:26,173 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 30/52 | circuit cache miss | calibration 8.15s | compilation 0.00s
+[coordinator] 2026-12-01 19:35:26,173 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 30/52 | generating witness
+[coordinator] 2026-12-01 19:35:26,525 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 30/52 | witness ready | 0.32s | logrows=18
+[coordinator] 2026-12-01 19:35:26,526 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 31/52 | sub_model_31
+[coordinator] 2026-12-01 19:35:26,877 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:35:55,839 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 28.99s; compiling circuit
+[coordinator] 2026-12-01 19:35:55,840 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 31/52 | circuit cache miss | calibration 28.99s | compilation 0.01s
+[coordinator] 2026-12-01 19:35:55,890 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 31/52 | generating witness
+[coordinator] 2026-12-01 19:35:56,645 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 31/52 | witness ready | 0.76s | logrows=21
+[coordinator] 2026-12-01 19:35:56,646 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 32/52 | sub_model_32
+[coordinator] 2026-12-01 19:35:56,998 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:36:04,176 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 7.20s; compiling circuit
+[coordinator] 2026-12-01 19:36:04,176 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 32/52 | circuit cache miss | calibration 7.20s | compilation 0.00s
+[coordinator] 2026-12-01 19:36:04,227 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 32/52 | generating witness
+[coordinator] 2026-12-01 19:36:04,580 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 32/52 | witness ready | 0.31s | logrows=18
+[coordinator] 2026-12-01 19:36:04,580 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 33/52 | sub_model_33
+[coordinator] 2026-12-01 19:36:04,882 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:36:12,916 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 8.04s; compiling circuit
+[coordinator] 2026-12-01 19:36:12,917 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 33/52 | circuit cache miss | calibration 8.04s | compilation 0.00s
+[coordinator] 2026-12-01 19:36:12,968 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 33/52 | generating witness
+[coordinator] 2026-12-01 19:36:13,269 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 33/52 | witness ready | 0.29s | logrows=18
+[coordinator] 2026-12-01 19:36:13,270 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 34/52 | sub_model_34
+[coordinator] 2026-12-01 19:36:13,671 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:36:29,488 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 15.81s; compiling circuit
+[coordinator] 2026-12-01 19:36:29,489 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 34/52 | circuit cache miss | calibration 15.81s | compilation 0.01s
+[coordinator] 2026-12-01 19:36:29,489 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 34/52 | generating witness
+[coordinator] 2026-12-01 19:36:29,941 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 34/52 | witness ready | 0.43s | logrows=20
+[coordinator] 2026-12-01 19:36:29,942 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 35/52 | sub_model_37
+[coordinator] 2026-12-01 19:36:30,294 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:36:53,026 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 22.74s; compiling circuit
+[coordinator] 2026-12-01 19:36:53,027 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 35/52 | circuit cache miss | calibration 22.74s | compilation 0.00s
+[coordinator] 2026-12-01 19:36:53,077 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 35/52 | generating witness
+[coordinator] 2026-12-01 19:36:53,679 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 35/52 | witness ready | 0.60s | logrows=17
+[coordinator] 2026-12-01 19:36:53,679 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 36/52 | sub_model_35
+[coordinator] 2026-12-01 19:36:54,031 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:36:59,207 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.19s; compiling circuit
+[coordinator] 2026-12-01 19:36:59,208 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 36/52 | circuit cache miss | calibration 5.19s | compilation 0.00s
+[coordinator] 2026-12-01 19:36:59,208 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 36/52 | generating witness
+[coordinator] 2026-12-01 19:36:59,410 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 36/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-01 19:36:59,410 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 37/52 | sub_model_36
+[coordinator] 2026-12-01 19:36:59,763 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:37:22,455 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 22.68s; compiling circuit
+[coordinator] 2026-12-01 19:37:22,456 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 37/52 | circuit cache miss | calibration 22.68s | compilation 0.01s
+[coordinator] 2026-12-01 19:37:22,456 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 37/52 | generating witness
+[coordinator] 2026-12-01 19:37:23,159 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 37/52 | witness ready | 0.68s | logrows=21
+[coordinator] 2026-12-01 19:37:23,160 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 38/52 | sub_model_38
+[coordinator] 2026-12-01 19:37:23,512 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:37:28,134 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 4.64s; compiling circuit
+[coordinator] 2026-12-01 19:37:28,134 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 38/52 | circuit cache miss | calibration 4.64s | compilation 0.00s
+[coordinator] 2026-12-01 19:37:28,184 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 38/52 | generating witness
+[coordinator] 2026-12-01 19:37:28,335 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 38/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-01 19:37:28,335 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 39/52 | sub_model_39
+[coordinator] 2026-12-01 19:37:28,687 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:37:33,861 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.19s; compiling circuit
+[coordinator] 2026-12-01 19:37:33,862 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 39/52 | circuit cache miss | calibration 5.19s | compilation 0.00s
+[coordinator] 2026-12-01 19:37:33,913 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 39/52 | generating witness
+[coordinator] 2026-12-01 19:37:34,065 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 39/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-01 19:37:34,065 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 40/52 | sub_model_40
+[coordinator] 2026-12-01 19:37:34,470 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:37:53,750 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 19.28s; compiling circuit
+[coordinator] 2026-12-01 19:37:53,750 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 40/52 | circuit cache miss | calibration 19.28s | compilation 0.01s
+[coordinator] 2026-12-01 19:37:53,751 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 40/52 | generating witness
+[coordinator] 2026-12-01 19:37:54,304 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 40/52 | witness ready | 0.54s | logrows=21
+[coordinator] 2026-12-01 19:37:54,305 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 41/52 | sub_model_41
+[coordinator] 2026-12-01 19:37:54,606 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:37:59,875 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.25s; compiling circuit
+[coordinator] 2026-12-01 19:37:59,875 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 41/52 | circuit cache miss | calibration 5.25s | compilation 0.00s
+[coordinator] 2026-12-01 19:37:59,877 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 41/52 | generating witness
+[coordinator] 2026-12-01 19:38:00,078 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 41/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:38:00,079 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 42/52 | sub_model_42
+[coordinator] 2026-12-01 19:38:00,380 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:38:23,889 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 23.50s; compiling circuit
+[coordinator] 2026-12-01 19:38:23,940 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 42/52 | circuit cache miss | calibration 23.50s | compilation 0.01s
+[coordinator] 2026-12-01 19:38:23,941 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 42/52 | generating witness
+[coordinator] 2026-12-01 19:38:24,594 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 42/52 | witness ready | 0.64s | logrows=21
+[coordinator] 2026-12-01 19:38:24,595 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 43/52 | sub_model_43
+[coordinator] 2026-12-01 19:38:25,199 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:38:29,768 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 4.60s; compiling circuit
+[coordinator] 2026-12-01 19:38:29,768 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 43/52 | circuit cache miss | calibration 4.60s | compilation 0.00s
+[coordinator] 2026-12-01 19:38:29,819 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 43/52 | generating witness
+[coordinator] 2026-12-01 19:38:30,020 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 43/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:38:30,021 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 44/52 | sub_model_44
+[coordinator] 2026-12-01 19:38:30,322 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:38:35,651 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.28s; compiling circuit
+[coordinator] 2026-12-01 19:38:35,651 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 44/52 | circuit cache miss | calibration 5.28s | compilation 0.00s
+[coordinator] 2026-12-01 19:38:35,651 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 44/52 | generating witness
+[coordinator] 2026-12-01 19:38:35,852 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 44/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:38:35,853 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 45/52 | sub_model_45
+[coordinator] 2026-12-01 19:38:36,256 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:38:54,732 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 18.47s; compiling circuit
+[coordinator] 2026-12-01 19:38:54,732 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 45/52 | circuit cache miss | calibration 18.47s | compilation 0.01s
+[coordinator] 2026-12-01 19:38:54,733 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 45/52 | generating witness
+[coordinator] 2026-12-01 19:38:55,285 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 45/52 | witness ready | 0.51s | logrows=21
+[coordinator] 2026-12-01 19:38:55,285 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 46/52 | sub_model_46
+[coordinator] 2026-12-01 19:38:55,587 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:00,860 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.25s; compiling circuit
+[coordinator] 2026-12-01 19:39:00,861 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 46/52 | circuit cache miss | calibration 5.25s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:00,862 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 46/52 | generating witness
+[coordinator] 2026-12-01 19:39:01,063 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 46/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:39:01,063 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 47/52 | sub_model_47
+[coordinator] 2026-12-01 19:39:01,415 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:23,377 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 22.00s; compiling circuit
+[coordinator] 2026-12-01 19:39:23,429 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 47/52 | circuit cache miss | calibration 22.00s | compilation 0.01s
+[coordinator] 2026-12-01 19:39:23,429 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 47/52 | generating witness
+[coordinator] 2026-12-01 19:39:24,233 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 47/52 | witness ready | 0.80s | logrows=21
+[coordinator] 2026-12-01 19:39:24,233 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 48/52 | sub_model_48
+[coordinator] 2026-12-01 19:39:24,586 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:29,157 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 4.60s; compiling circuit
+[coordinator] 2026-12-01 19:39:29,158 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 48/52 | circuit cache miss | calibration 4.60s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:29,159 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 48/52 | generating witness
+[coordinator] 2026-12-01 19:39:29,359 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 48/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:39:29,359 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 49/52 | sub_model_49
+[coordinator] 2026-12-01 19:39:29,762 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:35,089 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 5.33s; compiling circuit
+[coordinator] 2026-12-01 19:39:35,089 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 49/52 | circuit cache miss | calibration 5.33s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:35,090 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 49/52 | generating witness
+[coordinator] 2026-12-01 19:39:35,291 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 49/52 | witness ready | 0.19s | logrows=17
+[coordinator] 2026-12-01 19:39:35,291 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 50/52 | sub_model_50
+[coordinator] 2026-12-01 19:39:35,744 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:51,906 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 16.13s; compiling circuit
+[coordinator] 2026-12-01 19:39:51,907 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 50/52 | circuit cache miss | calibration 16.13s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:51,908 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 50/52 | generating witness
+[coordinator] 2026-12-01 19:39:52,360 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 50/52 | witness ready | 0.46s | logrows=15
+[coordinator] 2026-12-01 19:39:52,361 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 51/52 | sub_model_51
+[coordinator] 2026-12-01 19:39:52,713 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:53,917 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 1.21s; compiling circuit
+[coordinator] 2026-12-01 19:39:53,919 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 51/52 | circuit cache miss | calibration 1.21s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:53,919 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 51/52 | generating witness
+[coordinator] 2026-12-01 19:39:53,920 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 51/52 | witness ready | 0.03s | logrows=15
+[coordinator] 2026-12-01 19:39:53,920 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 52/52 | sub_model_52
+[coordinator] 2026-12-01 19:39:54,221 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibrating circuit
+[coordinator] 2026-12-01 19:39:57,032 [INFO] coordinator: Request req_1a7d11ff8ea5 | Calibration complete | 2.79s; compiling circuit
+[coordinator] 2026-12-01 19:39:57,033 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 52/52 | circuit cache miss | calibration 2.79s | compilation 0.00s
+[coordinator] 2026-12-01 19:39:57,033 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 52/52 | generating witness
+[coordinator] 2026-12-01 19:39:57,184 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition 52/52 | witness ready | 0.13s | logrows=15
+[coordinator] 2026-12-01 19:39:57,937 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_1 | Circuit cache miss
+[coordinator] 2026-12-01 19:39:58,739 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_2 | Circuit cache miss
+[coordinator] 2026-12-01 19:39:59,593 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_3 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:00,445 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_4 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:01,348 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_5 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:02,152 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_6 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:02,955 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_7 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:03,758 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_8 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:04,611 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_9 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:05,665 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_10 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:06,618 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_11 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:07,371 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_12 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:08,224 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_13 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:09,028 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_14 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:09,832 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_15 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:10,734 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_16 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:11,488 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_17 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:12,241 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_18 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:12,995 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_19 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:13,849 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_20 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:14,602 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_21 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:15,357 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_22 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:16,260 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_23 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:17,062 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_24 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:17,865 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_25 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:18,717 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_26 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:19,520 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_27 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:20,323 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_28 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:21,177 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_29 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:22,030 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_30 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:22,783 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_31 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:23,637 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_32 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:24,490 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_33 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:25,294 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_34 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:26,347 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_35 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:27,100 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_36 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:27,952 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_37 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:28,856 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_38 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:29,708 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_39 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:30,462 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_40 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:31,415 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_41 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:32,218 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_42 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:33,022 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_43 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:33,824 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_44 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:34,627 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_45 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:35,380 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_46 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:36,283 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_47 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:37,038 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_48 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:37,791 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_49 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:38,644 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_50 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:39,397 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_51 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:40,200 [INFO] coordinator: Request req_1a7d11ff8ea5 | Partition sub_model_52 | Circuit cache miss
+[coordinator] 2026-12-01 19:40:40,351 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 1/52 | sub_model_1_69b2c50e
+[coordinator] 2026-12-01 19:40:40,352 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 2/52 | sub_model_2_0eeb072f
+[coordinator] 2026-12-01 19:40:40,353 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 3/52 | sub_model_3_02457f99
+[coordinator] 2026-12-01 19:40:40,354 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 4/52 | sub_model_4_a955afc7
+[coordinator] 2026-12-01 19:40:40,354 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 5/52 | sub_model_5_cf8c9fd2
+[coordinator] 2026-12-01 19:40:40,355 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 6/52 | sub_model_6_53a00476
+[coordinator] 2026-12-01 19:40:40,355 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 7/52 | sub_model_7_3eed35f0
+[coordinator] 2026-12-01 19:40:40,356 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 8/52 | sub_model_8_aab65240
+[coordinator] 2026-12-01 19:40:40,357 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 9/52 | sub_model_9_eed9d113
+[coordinator] 2026-12-01 19:40:40,357 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 10/52 | sub_model_10_ba2795f7
+[coordinator] 2026-12-01 19:40:40,358 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 11/52 | sub_model_11_28578126
+[coordinator] 2026-12-01 19:40:40,359 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 12/52 | sub_model_12_93039023
+[coordinator] 2026-12-01 19:40:40,360 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 13/52 | sub_model_13_1e37bbd5
+[coordinator] 2026-12-01 19:40:40,361 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 14/52 | sub_model_14_6dda189c
+[coordinator] 2026-12-01 19:40:40,361 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 15/52 | sub_model_15_e5e5cbae
+[coordinator] 2026-12-01 19:40:40,362 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 16/52 | sub_model_16_019ecc91
+[coordinator] 2026-12-01 19:40:40,363 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 17/52 | sub_model_17_dfbbc93c
+[coordinator] 2026-12-01 19:40:40,363 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 18/52 | sub_model_18_0fabd93d
+[coordinator] 2026-12-01 19:40:40,364 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 19/52 | sub_model_19_0c382331
+[coordinator] 2026-12-01 19:40:40,365 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 20/52 | sub_model_20_bee7e270
+[coordinator] 2026-12-01 19:40:40,365 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 21/52 | sub_model_21_63e93224
+[coordinator] 2026-12-01 19:40:40,366 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 22/52 | sub_model_22_72cf3265
+[coordinator] 2026-12-01 19:40:40,367 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 23/52 | sub_model_23_6c588564
+[coordinator] 2026-12-01 19:40:40,368 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 24/52 | sub_model_24_acee02c2
+[coordinator] 2026-12-01 19:40:40,368 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 25/52 | sub_model_25_187c049a
+[coordinator] 2026-12-01 19:40:40,369 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 26/52 | sub_model_26_2c026812
+[coordinator] 2026-12-01 19:40:40,370 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 27/52 | sub_model_27_9196c8a8
+[coordinator] 2026-12-01 19:40:40,371 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 28/52 | sub_model_28_2400b82a
+[coordinator] 2026-12-01 19:40:40,372 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 29/52 | sub_model_29_f1a4acf2
+[coordinator] 2026-12-01 19:40:40,372 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 30/52 | sub_model_30_195a72ec
+[coordinator] 2026-12-01 19:40:40,373 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 31/52 | sub_model_31_17167030
+[coordinator] 2026-12-01 19:40:40,373 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 32/52 | sub_model_32_3fbdb99b
+[coordinator] 2026-12-01 19:40:40,374 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 33/52 | sub_model_33_4ec340f0
+[coordinator] 2026-12-01 19:40:40,375 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 34/52 | sub_model_34_cb0841cc
+[coordinator] 2026-12-01 19:40:40,375 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 35/52 | sub_model_35_1255ac2d
+[coordinator] 2026-12-01 19:40:40,376 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 36/52 | sub_model_36_f0e29194
+[coordinator] 2026-12-01 19:40:40,377 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 37/52 | sub_model_37_8a457108
+[coordinator] 2026-12-01 19:40:40,378 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 38/52 | sub_model_38_46573d1f
+[coordinator] 2026-12-01 19:40:40,379 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 39/52 | sub_model_39_57c56bf4
+[coordinator] 2026-12-01 19:40:40,379 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 40/52 | sub_model_40_8a5acf87
+[coordinator] 2026-12-01 19:40:40,380 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 41/52 | sub_model_41_54a50efc
+[coordinator] 2026-12-01 19:40:40,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 42/52 | sub_model_42_5201ee48
+[coordinator] 2026-12-01 19:40:40,381 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 43/52 | sub_model_43_26d4487f
+[coordinator] 2026-12-01 19:40:40,382 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 44/52 | sub_model_44_893fc1a5
+[coordinator] 2026-12-01 19:40:40,382 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 45/52 | sub_model_45_a59e4e82
+[coordinator] 2026-12-01 19:40:40,383 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 46/52 | sub_model_46_738237a0
+[coordinator] 2026-12-01 19:40:40,384 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 47/52 | sub_model_47_c260214f
+[coordinator] 2026-12-01 19:40:40,384 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 48/52 | sub_model_48_29a4b5c5
+[coordinator] 2026-12-01 19:40:40,385 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 49/52 | sub_model_49_937d9a1c
+[coordinator] 2026-12-01 19:40:40,386 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 50/52 | sub_model_50_f587e95b
+[coordinator] 2026-12-01 19:40:40,387 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 51/52 | sub_model_51_27339890
+[coordinator] 2026-12-01 19:40:40,387 [INFO] coordinator: Request req_1a7d11ff8ea5 | job ready 52/52 | sub_model_52_f882d44e
+[coordinator] 2026-12-01 19:40:40,689 [INFO] coordinator: Request req_1a7d11ff8ea5 | preparation complete | 52 jobs | 964.78s
+[coordinator] 2026-12-01 19:40:41,224 [INFO] coordinator: Assigned job sub_model_1_69b2c50e to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:40:41,225 [INFO] node-supervisor: Accepted job sub_model_1_69b2c50e | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,243 [INFO] coordinator: Assigned job sub_model_2_0eeb072f to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:40:41,244 [INFO] node-supervisor: Accepted job sub_model_2_0eeb072f | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,261 [INFO] coordinator: Assigned job sub_model_3_02457f99 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:40:41,262 [INFO] node-supervisor: Accepted job sub_model_3_02457f99 | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,280 [INFO] coordinator: Assigned job sub_model_4_a955afc7 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:40:41,281 [INFO] node-supervisor: Accepted job sub_model_4_a955afc7 | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,298 [INFO] coordinator: Assigned job sub_model_5_cf8c9fd2 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:40:41,304 [INFO] node-supervisor: Accepted job sub_model_5_cf8c9fd2 | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,325 [INFO] coordinator: Assigned job sub_model_6_53a00476 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:40:41,328 [INFO] node-supervisor: Accepted job sub_model_6_53a00476 | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,345 [INFO] coordinator: Assigned job sub_model_7_3eed35f0 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:40:41,346 [INFO] node-supervisor: Accepted job sub_model_7_3eed35f0 | predicted peak memory=unknown
+[coordinator] 2026-12-01 19:40:41,364 [INFO] coordinator: Assigned job sub_model_8_aab65240 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:40:41,365 [INFO] node-supervisor: Accepted job sub_model_8_aab65240 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:40:41,952 [INFO] node-supervisor: Job sub_model_4_a955afc7 | Key cache miss | full
+[prover-3] 2026-12-01 19:40:41,953 [INFO] node-supervisor: Job sub_model_2_0eeb072f | Key cache miss | full
+[prover-2] 2026-12-01 19:40:41,974 [INFO] node-supervisor: Job sub_model_7_3eed35f0 | Key cache miss | full
+[prover-1] 2026-12-01 19:40:42,008 [INFO] node-supervisor: Job sub_model_1_69b2c50e | Key cache miss | full
+[prover-3] 2026-12-01 19:40:42,046 [INFO] node-supervisor: Job sub_model_6_53a00476 | Key cache miss | full
+[prover-4] 2026-12-01 19:40:42,158 [INFO] node-supervisor: Job sub_model_8_aab65240 | Key cache miss | full
+[prover-2] 2026-12-01 19:40:42,177 [INFO] node-supervisor: Job sub_model_3_02457f99 | Key cache miss | full
+[prover-1] 2026-12-01 19:40:42,217 [INFO] node-supervisor: Job sub_model_5_cf8c9fd2 | Key cache miss | full
+[prover-4] 2026-12-01 19:40:42,426 [INFO] node-supervisor: Job sub_model_4_a955afc7 | Generating PK/VK
+[prover-3] 2026-12-01 19:40:42,440 [INFO] node-supervisor: Job sub_model_2_0eeb072f | Generating PK/VK
+[prover-2] 2026-12-01 19:40:42,457 [INFO] node-supervisor: Job sub_model_7_3eed35f0 | Generating PK/VK
+[prover-1] 2026-12-01 19:40:42,483 [INFO] node-supervisor: Job sub_model_1_69b2c50e | Generating PK/VK
+[prover-3] 2026-12-01 19:40:42,530 [INFO] node-supervisor: Job sub_model_6_53a00476 | Generating PK/VK
+[prover-4] 2026-12-01 19:40:42,776 [INFO] node-supervisor: Job sub_model_8_aab65240 | Generating PK/VK
+[prover-2] 2026-12-01 19:40:42,791 [INFO] node-supervisor: Job sub_model_3_02457f99 | Generating PK/VK
+[prover-1] 2026-12-01 19:40:42,838 [INFO] node-supervisor: Job sub_model_5_cf8c9fd2 | Generating PK/VK
+[prover-2] 2026-12-01 19:41:20,838 [INFO] node-supervisor: Job sub_model_7_3eed35f0 | Generating proof
+[prover-4] 2026-12-01 19:41:21,208 [INFO] node-supervisor: Job sub_model_4_a955afc7 | Generating proof
+[prover-3] 2026-12-01 19:41:23,197 [INFO] node-supervisor: Job sub_model_2_0eeb072f | Generating proof
+[prover-3] 2026-12-01 19:41:25,062 [INFO] node-supervisor: Job sub_model_6_53a00476 | Generating proof
+[prover-1] 2026-12-01 19:42:01,451 [INFO] node-supervisor: Job sub_model_1_69b2c50e | Generating proof
+[prover-2] 2026-12-01 19:42:22,622 [INFO] node-supervisor: Job sub_model_7_3eed35f0 | proof ready | key stage 38.38s | proving 60.93s | total 100.65s
+[prover-4] 2026-12-01 19:42:23,661 [INFO] node-supervisor: Job sub_model_4_a955afc7 | proof ready | key stage 38.78s | proving 61.53s | total 101.71s
+[prover-2] 2026-12-01 19:42:28,670 [INFO] node-supervisor: Key cache | job=sub_model_7_3eed35f0 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:42:28,688 [INFO] coordinator: Completed job sub_model_7_3eed35f0 | request=req_1a7d11ff8ea5 | progress=1/52 (1.9%) | running=7 queued=44 failed=0
+[prover-2] 2026-12-01 19:42:28,690 [INFO] node-supervisor: Reported job sub_model_7_3eed35f0: COMPLETED
+[coordinator] 2026-12-01 19:42:28,728 [INFO] coordinator: Assigned job sub_model_9_eed9d113 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:42:28,729 [INFO] node-supervisor: Accepted job sub_model_9_eed9d113 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:42:29,411 [INFO] node-supervisor: Job sub_model_9_eed9d113 | Key cache miss | full
+[prover-4] 2026-12-01 19:42:29,513 [INFO] node-supervisor: Key cache | job=sub_model_4_a955afc7 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:42:29,533 [INFO] coordinator: Completed job sub_model_4_a955afc7 | request=req_1a7d11ff8ea5 | progress=2/52 (3.8%) | running=7 queued=43 failed=0
+[prover-4] 2026-12-01 19:42:29,535 [INFO] node-supervisor: Reported job sub_model_4_a955afc7: COMPLETED
+[coordinator] 2026-12-01 19:42:29,580 [INFO] coordinator: Assigned job sub_model_10_ba2795f7 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:42:29,581 [INFO] node-supervisor: Accepted job sub_model_10_ba2795f7 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:42:29,891 [INFO] node-supervisor: Job sub_model_9_eed9d113 | Generating PK/VK
+[prover-4] 2026-12-01 19:42:30,264 [INFO] node-supervisor: Job sub_model_10_ba2795f7 | Key cache miss | full
+[prover-4] 2026-12-01 19:42:31,021 [INFO] node-supervisor: Job sub_model_10_ba2795f7 | Generating PK/VK
+[prover-4] 2026-12-01 19:42:43,291 [INFO] node-supervisor: Job sub_model_8_aab65240 | Generating proof
+[prover-1] 2026-12-01 19:42:43,402 [INFO] node-supervisor: Job sub_model_5_cf8c9fd2 | Generating proof
+[prover-2] 2026-12-01 19:42:44,870 [INFO] node-supervisor: Job sub_model_3_02457f99 | Generating proof
+[prover-3] 2026-12-01 19:42:55,724 [INFO] node-supervisor: Job sub_model_2_0eeb072f | proof ready | key stage 40.76s | proving 91.59s | total 133.77s
+[prover-3] 2026-12-01 19:42:59,797 [INFO] node-supervisor: Job sub_model_6_53a00476 | proof ready | key stage 42.50s | proving 93.79s | total 137.75s
+[prover-3] 2026-12-01 19:43:01,932 [INFO] node-supervisor: Key cache | job=sub_model_2_0eeb072f | bytes saved=2216692754
+[coordinator] 2026-12-01 19:43:01,951 [INFO] coordinator: Completed job sub_model_2_0eeb072f | request=req_1a7d11ff8ea5 | progress=3/52 (5.8%) | running=7 queued=42 failed=0
+[prover-3] 2026-12-01 19:43:01,953 [INFO] node-supervisor: Reported job sub_model_2_0eeb072f: COMPLETED
+[coordinator] 2026-12-01 19:43:02,008 [INFO] coordinator: Assigned job sub_model_11_28578126 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:43:02,010 [INFO] node-supervisor: Accepted job sub_model_11_28578126 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:43:02,777 [INFO] node-supervisor: Job sub_model_11_28578126 | Key cache miss | full
+[prover-3] 2026-12-01 19:43:03,292 [INFO] node-supervisor: Job sub_model_11_28578126 | Generating PK/VK
+[prover-3] 2026-12-01 19:43:05,897 [INFO] node-supervisor: Key cache | job=sub_model_6_53a00476 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:43:05,917 [INFO] coordinator: Completed job sub_model_6_53a00476 | request=req_1a7d11ff8ea5 | progress=4/52 (7.7%) | running=7 queued=41 failed=0
+[prover-3] 2026-12-01 19:43:05,918 [INFO] node-supervisor: Reported job sub_model_6_53a00476: COMPLETED
+[coordinator] 2026-12-01 19:43:05,962 [INFO] coordinator: Assigned job sub_model_12_93039023 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:43:05,962 [INFO] node-supervisor: Accepted job sub_model_12_93039023 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:43:06,592 [INFO] node-supervisor: Job sub_model_12_93039023 | Key cache miss | full
+[prover-3] 2026-12-01 19:43:07,061 [INFO] node-supervisor: Job sub_model_12_93039023 | Generating PK/VK
+[prover-2] 2026-12-01 19:43:07,833 [INFO] node-supervisor: Job sub_model_9_eed9d113 | Generating proof
+[prover-1] 2026-12-01 19:43:19,192 [INFO] node-supervisor: Job sub_model_1_69b2c50e | proof ready | key stage 78.97s | proving 76.74s | total 157.18s
+[prover-1] 2026-12-01 19:43:25,186 [INFO] node-supervisor: Key cache | job=sub_model_1_69b2c50e | bytes saved=2216692754
+[coordinator] 2026-12-01 19:43:25,206 [INFO] coordinator: Completed job sub_model_1_69b2c50e | request=req_1a7d11ff8ea5 | progress=5/52 (9.6%) | running=7 queued=40 failed=0
+[prover-1] 2026-12-01 19:43:25,208 [INFO] node-supervisor: Reported job sub_model_1_69b2c50e: COMPLETED
+[coordinator] 2026-12-01 19:43:25,245 [INFO] coordinator: Assigned job sub_model_13_1e37bbd5 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:43:25,246 [INFO] node-supervisor: Accepted job sub_model_13_1e37bbd5 | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:43:26,092 [INFO] node-supervisor: Job sub_model_13_1e37bbd5 | Key cache miss | full
+[prover-1] 2026-12-01 19:43:27,028 [INFO] node-supervisor: Job sub_model_13_1e37bbd5 | Generating PK/VK
+[prover-3] 2026-12-01 19:43:43,520 [INFO] node-supervisor: Job sub_model_11_28578126 | Generating proof
+[prover-3] 2026-12-01 19:43:47,023 [INFO] node-supervisor: Job sub_model_12_93039023 | Generating proof
+[prover-4] 2026-12-01 19:44:27,894 [INFO] node-supervisor: Job sub_model_10_ba2795f7 | Generating proof
+[prover-2] 2026-12-01 19:44:31,221 [INFO] node-supervisor: Job sub_model_9_eed9d113 | proof ready | key stage 37.93s | proving 82.59s | total 121.81s
+[prover-2] 2026-12-01 19:44:37,405 [INFO] node-supervisor: Key cache | job=sub_model_9_eed9d113 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:44:37,425 [INFO] coordinator: Completed job sub_model_9_eed9d113 | request=req_1a7d11ff8ea5 | progress=6/52 (11.5%) | running=7 queued=39 failed=0
+[prover-2] 2026-12-01 19:44:37,426 [INFO] node-supervisor: Reported job sub_model_9_eed9d113: COMPLETED
+[coordinator] 2026-12-01 19:44:37,464 [INFO] coordinator: Assigned job sub_model_14_6dda189c to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:44:37,465 [INFO] node-supervisor: Accepted job sub_model_14_6dda189c | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:44:38,137 [INFO] node-supervisor: Job sub_model_14_6dda189c | Key cache miss | full
+[prover-2] 2026-12-01 19:44:38,597 [INFO] node-supervisor: Job sub_model_14_6dda189c | Generating PK/VK
+[prover-3] 2026-12-01 19:45:13,924 [INFO] node-supervisor: Job sub_model_11_28578126 | proof ready | key stage 40.23s | proving 89.48s | total 131.14s
+[prover-2] 2026-12-01 19:45:15,360 [INFO] node-supervisor: Job sub_model_14_6dda189c | Generating proof
+[prover-3] 2026-12-01 19:45:19,383 [INFO] node-supervisor: Job sub_model_12_93039023 | proof ready | key stage 39.92s | proving 91.53s | total 132.79s
+[prover-3] 2026-12-01 19:45:20,007 [INFO] node-supervisor: Key cache | job=sub_model_11_28578126 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:45:20,026 [INFO] coordinator: Completed job sub_model_11_28578126 | request=req_1a7d11ff8ea5 | progress=7/52 (13.5%) | running=7 queued=38 failed=0
+[prover-3] 2026-12-01 19:45:20,028 [INFO] node-supervisor: Reported job sub_model_11_28578126: COMPLETED
+[coordinator] 2026-12-01 19:45:20,071 [INFO] coordinator: Assigned job sub_model_15_e5e5cbae to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:45:20,072 [INFO] node-supervisor: Accepted job sub_model_15_e5e5cbae | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:45:21,006 [INFO] node-supervisor: Job sub_model_15_e5e5cbae | Key cache miss | full
+[prover-3] 2026-12-01 19:45:21,650 [INFO] node-supervisor: Job sub_model_15_e5e5cbae | Generating PK/VK
+[prover-3] 2026-12-01 19:45:25,515 [INFO] node-supervisor: Key cache | job=sub_model_12_93039023 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:45:25,534 [INFO] coordinator: Completed job sub_model_12_93039023 | request=req_1a7d11ff8ea5 | progress=8/52 (15.4%) | running=7 queued=37 failed=0
+[prover-3] 2026-12-01 19:45:25,535 [INFO] node-supervisor: Reported job sub_model_12_93039023: COMPLETED
+[coordinator] 2026-12-01 19:45:25,574 [INFO] coordinator: Assigned job sub_model_16_019ecc91 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:45:25,575 [INFO] node-supervisor: Accepted job sub_model_16_019ecc91 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:45:26,246 [INFO] node-supervisor: Job sub_model_16_019ecc91 | Key cache miss | full
+[prover-3] 2026-12-01 19:45:26,717 [INFO] node-supervisor: Job sub_model_16_019ecc91 | Generating PK/VK
+[prover-1] 2026-12-01 19:45:31,981 [INFO] node-supervisor: Job sub_model_13_1e37bbd5 | Generating proof
+[prover-3] 2026-12-01 19:46:07,563 [INFO] node-supervisor: Job sub_model_16_019ecc91 | Generating proof
+[prover-1] 2026-12-01 19:46:24,617 [INFO] node-supervisor: Job sub_model_5_cf8c9fd2 | proof ready | key stage 120.53s | proving 220.29s | total 342.40s
+[prover-2] 2026-12-01 19:46:32,946 [INFO] node-supervisor: Job sub_model_14_6dda189c | proof ready | key stage 36.77s | proving 76.60s | total 114.81s
+[prover-2] 2026-12-01 19:46:38,946 [INFO] node-supervisor: Key cache | job=sub_model_14_6dda189c | bytes saved=2216692754
+[coordinator] 2026-12-01 19:46:38,966 [INFO] coordinator: Completed job sub_model_14_6dda189c | request=req_1a7d11ff8ea5 | progress=9/52 (17.3%) | running=7 queued=36 failed=0
+[prover-2] 2026-12-01 19:46:38,968 [INFO] node-supervisor: Reported job sub_model_14_6dda189c: COMPLETED
+[coordinator] 2026-12-01 19:46:39,010 [INFO] coordinator: Assigned job sub_model_17_dfbbc93c to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:46:39,012 [INFO] node-supervisor: Accepted job sub_model_17_dfbbc93c | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:46:39,361 [INFO] node-supervisor: Job sub_model_8_aab65240 | proof ready | key stage 120.49s | proving 235.19s | total 357.20s
+[prover-2] 2026-12-01 19:46:39,782 [INFO] node-supervisor: Job sub_model_17_dfbbc93c | Key cache miss | full
+[prover-2] 2026-12-01 19:46:40,382 [INFO] node-supervisor: Job sub_model_17_dfbbc93c | Generating PK/VK
+[prover-1] 2026-12-01 19:46:46,198 [INFO] node-supervisor: Key cache | job=sub_model_5_cf8c9fd2 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:46:46,218 [INFO] coordinator: Completed job sub_model_5_cf8c9fd2 | request=req_1a7d11ff8ea5 | progress=10/52 (19.2%) | running=7 queued=35 failed=0
+[prover-1] 2026-12-01 19:46:46,220 [INFO] node-supervisor: Reported job sub_model_5_cf8c9fd2: COMPLETED
+[coordinator] 2026-12-01 19:46:46,306 [INFO] coordinator: Assigned job sub_model_18_0fabd93d to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:46:46,307 [INFO] node-supervisor: Accepted job sub_model_18_0fabd93d | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:46:47,044 [INFO] node-supervisor: Job sub_model_18_0fabd93d | Key cache miss | full
+[prover-1] 2026-12-01 19:46:47,563 [INFO] node-supervisor: Job sub_model_18_0fabd93d | Generating PK/VK
+[prover-4] 2026-12-01 19:47:01,181 [INFO] node-supervisor: Key cache | job=sub_model_8_aab65240 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:47:01,201 [INFO] coordinator: Completed job sub_model_8_aab65240 | request=req_1a7d11ff8ea5 | progress=11/52 (21.2%) | running=7 queued=34 failed=0
+[prover-4] 2026-12-01 19:47:01,202 [INFO] node-supervisor: Reported job sub_model_8_aab65240: COMPLETED
+[coordinator] 2026-12-01 19:47:01,287 [INFO] coordinator: Assigned job sub_model_19_0c382331 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:47:01,288 [INFO] node-supervisor: Accepted job sub_model_19_0c382331 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:47:01,964 [INFO] node-supervisor: Job sub_model_19_0c382331 | Key cache miss | full
+[prover-4] 2026-12-01 19:47:02,408 [INFO] node-supervisor: Job sub_model_19_0c382331 | Generating PK/VK
+[prover-2] 2026-12-01 19:47:11,105 [INFO] node-supervisor: Job sub_model_3_02457f99 | proof ready | key stage 122.05s | proving 265.37s | total 388.93s
+[prover-3] 2026-12-01 19:47:12,213 [INFO] node-supervisor: Job sub_model_16_019ecc91 | proof ready | key stage 40.85s | proving 63.56s | total 105.97s
+[prover-3] 2026-12-01 19:47:18,261 [INFO] node-supervisor: Key cache | job=sub_model_16_019ecc91 | bytes saved=2216692754
+[coordinator] 2026-12-01 19:47:18,280 [INFO] coordinator: Completed job sub_model_16_019ecc91 | request=req_1a7d11ff8ea5 | progress=12/52 (23.1%) | running=7 queued=33 failed=0
+[prover-3] 2026-12-01 19:47:18,283 [INFO] node-supervisor: Reported job sub_model_16_019ecc91: COMPLETED
+[coordinator] 2026-12-01 19:47:18,332 [INFO] coordinator: Assigned job sub_model_20_bee7e270 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:47:18,333 [INFO] node-supervisor: Accepted job sub_model_20_bee7e270 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:47:18,990 [INFO] node-supervisor: Job sub_model_20_bee7e270 | Key cache miss | full
+[prover-3] 2026-12-01 19:47:19,611 [INFO] node-supervisor: Job sub_model_20_bee7e270 | Generating PK/VK
+[prover-2] 2026-12-01 19:47:20,035 [INFO] node-supervisor: Job sub_model_17_dfbbc93c | Generating proof
+[prover-4] 2026-12-01 19:47:20,933 [INFO] node-supervisor: Job sub_model_19_0c382331 | Generating proof
+[prover-3] 2026-12-01 19:47:25,862 [INFO] node-supervisor: Job sub_model_15_e5e5cbae | Generating proof
+[prover-2] 2026-12-01 19:47:33,481 [INFO] node-supervisor: Key cache | job=sub_model_3_02457f99 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:47:33,501 [INFO] coordinator: Completed job sub_model_3_02457f99 | request=req_1a7d11ff8ea5 | progress=13/52 (25.0%) | running=7 queued=32 failed=0
+[prover-2] 2026-12-01 19:47:33,502 [INFO] node-supervisor: Reported job sub_model_3_02457f99: COMPLETED
+[coordinator] 2026-12-01 19:47:33,587 [INFO] coordinator: Assigned job sub_model_21_63e93224 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:47:33,588 [INFO] node-supervisor: Accepted job sub_model_21_63e93224 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:47:34,353 [INFO] node-supervisor: Job sub_model_21_63e93224 | Key cache miss | full
+[prover-2] 2026-12-01 19:47:35,094 [INFO] node-supervisor: Job sub_model_21_63e93224 | Generating PK/VK
+[prover-1] 2026-12-01 19:47:48,264 [INFO] node-supervisor: Job sub_model_18_0fabd93d | Generating proof
+[prover-4] 2026-12-01 19:47:51,935 [INFO] node-supervisor: Job sub_model_19_0c382331 | proof ready | key stage 18.53s | proving 30.18s | total 49.97s
+[prover-4] 2026-12-01 19:47:55,469 [INFO] node-supervisor: Key cache | job=sub_model_19_0c382331 | bytes saved=1108347922
+[coordinator] 2026-12-01 19:47:55,491 [INFO] coordinator: Completed job sub_model_19_0c382331 | request=req_1a7d11ff8ea5 | progress=14/52 (26.9%) | running=7 queued=31 failed=0
+[prover-4] 2026-12-01 19:47:55,492 [INFO] node-supervisor: Reported job sub_model_19_0c382331: COMPLETED
+[coordinator] 2026-12-01 19:47:55,523 [INFO] coordinator: Assigned job sub_model_22_72cf3265 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:47:55,524 [INFO] node-supervisor: Accepted job sub_model_22_72cf3265 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:47:56,273 [INFO] node-supervisor: Job sub_model_22_72cf3265 | Key cache miss | full
+[prover-4] 2026-12-01 19:47:56,729 [INFO] node-supervisor: Job sub_model_22_72cf3265 | Generating PK/VK
+[prover-2] 2026-12-01 19:48:00,035 [INFO] node-supervisor: Job sub_model_21_63e93224 | Generating proof
+[prover-4] 2026-12-01 19:48:18,866 [INFO] node-supervisor: Job sub_model_22_72cf3265 | Generating proof
+[prover-2] 2026-12-01 19:48:18,892 [INFO] node-supervisor: Job sub_model_17_dfbbc93c | proof ready | key stage 39.66s | proving 58.01s | total 99.11s
+[prover-2] 2026-12-01 19:48:24,945 [INFO] node-supervisor: Key cache | job=sub_model_17_dfbbc93c | bytes saved=2216692754
+[coordinator] 2026-12-01 19:48:24,965 [INFO] coordinator: Completed job sub_model_17_dfbbc93c | request=req_1a7d11ff8ea5 | progress=15/52 (28.8%) | running=7 queued=30 failed=0
+[prover-2] 2026-12-01 19:48:24,967 [INFO] node-supervisor: Reported job sub_model_17_dfbbc93c: COMPLETED
+[coordinator] 2026-12-01 19:48:25,005 [INFO] coordinator: Assigned job sub_model_23_6c588564 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:48:25,005 [INFO] node-supervisor: Accepted job sub_model_23_6c588564 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:48:25,756 [INFO] node-supervisor: Job sub_model_23_6c588564 | Key cache miss | full
+[prover-2] 2026-12-01 19:48:26,189 [INFO] node-supervisor: Job sub_model_23_6c588564 | Generating PK/VK
+[prover-4] 2026-12-01 19:48:44,895 [INFO] node-supervisor: Job sub_model_10_ba2795f7 | proof ready | key stage 116.86s | proving 256.03s | total 374.63s
+[prover-2] 2026-12-01 19:48:45,347 [INFO] node-supervisor: Job sub_model_23_6c588564 | Generating proof
+[prover-4] 2026-12-01 19:48:48,869 [INFO] node-supervisor: Job sub_model_22_72cf3265 | proof ready | key stage 22.14s | proving 29.26s | total 52.59s
+[prover-3] 2026-12-01 19:48:50,448 [INFO] node-supervisor: Job sub_model_20_bee7e270 | Generating proof
+[prover-4] 2026-12-01 19:48:52,167 [INFO] node-supervisor: Key cache | job=sub_model_22_72cf3265 | bytes saved=1108347922
+[coordinator] 2026-12-01 19:48:52,188 [INFO] coordinator: Completed job sub_model_22_72cf3265 | request=req_1a7d11ff8ea5 | progress=16/52 (30.8%) | running=7 queued=29 failed=0
+[prover-4] 2026-12-01 19:48:52,189 [INFO] node-supervisor: Reported job sub_model_22_72cf3265: COMPLETED
+[coordinator] 2026-12-01 19:48:52,220 [INFO] coordinator: Assigned job sub_model_24_acee02c2 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:48:52,221 [INFO] node-supervisor: Accepted job sub_model_24_acee02c2 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:48:52,942 [INFO] node-supervisor: Job sub_model_24_acee02c2 | Key cache miss | full
+[prover-4] 2026-12-01 19:48:53,595 [INFO] node-supervisor: Job sub_model_24_acee02c2 | Generating PK/VK
+[prover-2] 2026-12-01 19:48:58,327 [INFO] node-supervisor: Job sub_model_21_63e93224 | proof ready | key stage 25.01s | proving 57.52s | total 83.97s
+[prover-2] 2026-12-01 19:49:04,245 [INFO] node-supervisor: Key cache | job=sub_model_21_63e93224 | bytes saved=2217744674
+[coordinator] 2026-12-01 19:49:04,264 [INFO] coordinator: Completed job sub_model_21_63e93224 | request=req_1a7d11ff8ea5 | progress=17/52 (32.7%) | running=7 queued=28 failed=0
+[prover-2] 2026-12-01 19:49:04,265 [INFO] node-supervisor: Reported job sub_model_21_63e93224: COMPLETED
+[coordinator] 2026-12-01 19:49:04,303 [INFO] coordinator: Assigned job sub_model_25_187c049a to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:49:04,304 [INFO] node-supervisor: Accepted job sub_model_25_187c049a | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:49:04,971 [INFO] node-supervisor: Job sub_model_25_187c049a | Key cache miss | full
+[prover-2] 2026-12-01 19:49:05,420 [INFO] node-supervisor: Job sub_model_25_187c049a | Generating PK/VK
+[prover-1] 2026-12-01 19:49:05,878 [INFO] node-supervisor: Job sub_model_13_1e37bbd5 | proof ready | key stage 125.01s | proving 213.01s | total 339.78s
+[prover-4] 2026-12-01 19:49:06,970 [INFO] node-supervisor: Key cache | job=sub_model_10_ba2795f7 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:49:06,990 [INFO] coordinator: Completed job sub_model_10_ba2795f7 | request=req_1a7d11ff8ea5 | progress=18/52 (34.6%) | running=7 queued=27 failed=0
+[prover-4] 2026-12-01 19:49:06,993 [INFO] node-supervisor: Reported job sub_model_10_ba2795f7: COMPLETED
+[coordinator] 2026-12-01 19:49:07,085 [INFO] coordinator: Assigned job sub_model_26_2c026812 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:49:07,086 [INFO] node-supervisor: Accepted job sub_model_26_2c026812 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:49:07,746 [INFO] node-supervisor: Job sub_model_26_2c026812 | Key cache miss | full
+[prover-4] 2026-12-01 19:49:08,358 [INFO] node-supervisor: Job sub_model_26_2c026812 | Generating PK/VK
+[prover-2] 2026-12-01 19:49:15,746 [INFO] node-supervisor: Job sub_model_23_6c588564 | proof ready | key stage 19.16s | proving 29.64s | total 49.99s
+[prover-2] 2026-12-01 19:49:18,980 [INFO] node-supervisor: Key cache | job=sub_model_23_6c588564 | bytes saved=1108347922
+[coordinator] 2026-12-01 19:49:18,999 [INFO] coordinator: Completed job sub_model_23_6c588564 | request=req_1a7d11ff8ea5 | progress=19/52 (36.5%) | running=7 queued=26 failed=0
+[prover-2] 2026-12-01 19:49:19,000 [INFO] node-supervisor: Reported job sub_model_23_6c588564: COMPLETED
+[coordinator] 2026-12-01 19:49:19,032 [INFO] coordinator: Assigned job sub_model_27_9196c8a8 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:49:19,033 [INFO] node-supervisor: Accepted job sub_model_27_9196c8a8 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:49:19,700 [INFO] node-supervisor: Job sub_model_27_9196c8a8 | Key cache miss | full
+[prover-2] 2026-12-01 19:49:20,137 [INFO] node-supervisor: Job sub_model_27_9196c8a8 | Generating PK/VK
+[prover-2] 2026-12-01 19:49:25,691 [INFO] node-supervisor: Job sub_model_25_187c049a | Generating proof
+[prover-1] 2026-12-01 19:49:27,904 [INFO] node-supervisor: Key cache | job=sub_model_13_1e37bbd5 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:49:27,924 [INFO] coordinator: Completed job sub_model_13_1e37bbd5 | request=req_1a7d11ff8ea5 | progress=20/52 (38.5%) | running=7 queued=25 failed=0
+[prover-1] 2026-12-01 19:49:27,926 [INFO] node-supervisor: Reported job sub_model_13_1e37bbd5: COMPLETED
+[coordinator] 2026-12-01 19:49:28,036 [INFO] coordinator: Assigned job sub_model_28_2400b82a to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:49:28,037 [INFO] node-supervisor: Accepted job sub_model_28_2400b82a | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:49:28,732 [INFO] node-supervisor: Job sub_model_28_2400b82a | Key cache miss | full
+[prover-1] 2026-12-01 19:49:29,279 [INFO] node-supervisor: Job sub_model_28_2400b82a | Generating PK/VK
+[prover-2] 2026-12-01 19:49:39,106 [INFO] node-supervisor: Job sub_model_27_9196c8a8 | Generating proof
+[prover-1] 2026-12-01 19:49:43,987 [INFO] node-supervisor: Job sub_model_18_0fabd93d | proof ready | key stage 60.70s | proving 114.95s | total 176.94s
+[prover-1] 2026-12-01 19:49:49,757 [INFO] node-supervisor: Job sub_model_28_2400b82a | Generating proof
+[prover-1] 2026-12-01 19:49:55,022 [INFO] node-supervisor: Key cache | job=sub_model_18_0fabd93d | bytes saved=4433382418
+[coordinator] 2026-12-01 19:49:55,041 [INFO] coordinator: Completed job sub_model_18_0fabd93d | request=req_1a7d11ff8ea5 | progress=21/52 (40.4%) | running=7 queued=24 failed=0
+[prover-1] 2026-12-01 19:49:55,042 [INFO] node-supervisor: Reported job sub_model_18_0fabd93d: COMPLETED
+[coordinator] 2026-12-01 19:49:55,097 [INFO] coordinator: Assigned job sub_model_29_f1a4acf2 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:49:55,098 [INFO] node-supervisor: Accepted job sub_model_29_f1a4acf2 | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:49:55,806 [INFO] node-supervisor: Job sub_model_29_f1a4acf2 | Key cache miss | full
+[prover-2] 2026-12-01 19:49:56,487 [INFO] node-supervisor: Job sub_model_25_187c049a | proof ready | key stage 20.27s | proving 30.06s | total 51.51s
+[prover-1] 2026-12-01 19:49:56,691 [INFO] node-supervisor: Job sub_model_29_f1a4acf2 | Generating PK/VK
+[prover-2] 2026-12-01 19:49:59,816 [INFO] node-supervisor: Key cache | job=sub_model_25_187c049a | bytes saved=1108347922
+[coordinator] 2026-12-01 19:49:59,835 [INFO] coordinator: Completed job sub_model_25_187c049a | request=req_1a7d11ff8ea5 | progress=22/52 (42.3%) | running=7 queued=23 failed=0
+[prover-2] 2026-12-01 19:49:59,836 [INFO] node-supervisor: Reported job sub_model_25_187c049a: COMPLETED
+[coordinator] 2026-12-01 19:49:59,868 [INFO] coordinator: Assigned job sub_model_30_195a72ec to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:49:59,869 [INFO] node-supervisor: Accepted job sub_model_30_195a72ec | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:50:00,567 [INFO] node-supervisor: Job sub_model_30_195a72ec | Key cache miss | full
+[prover-2] 2026-12-01 19:50:01,016 [INFO] node-supervisor: Job sub_model_30_195a72ec | Generating PK/VK
+[prover-2] 2026-12-01 19:50:12,533 [INFO] node-supervisor: Job sub_model_27_9196c8a8 | proof ready | key stage 18.97s | proving 32.65s | total 52.83s
+[prover-2] 2026-12-01 19:50:15,915 [INFO] node-supervisor: Key cache | job=sub_model_27_9196c8a8 | bytes saved=1108347922
+[coordinator] 2026-12-01 19:50:15,935 [INFO] coordinator: Completed job sub_model_27_9196c8a8 | request=req_1a7d11ff8ea5 | progress=23/52 (44.2%) | running=7 queued=22 failed=0
+[prover-2] 2026-12-01 19:50:15,936 [INFO] node-supervisor: Reported job sub_model_27_9196c8a8: COMPLETED
+[coordinator] 2026-12-01 19:50:15,967 [INFO] coordinator: Assigned job sub_model_31_17167030 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:50:15,968 [INFO] node-supervisor: Accepted job sub_model_31_17167030 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:50:16,592 [INFO] node-supervisor: Job sub_model_31_17167030 | Key cache miss | full
+[prover-2] 2026-12-01 19:50:17,199 [INFO] node-supervisor: Job sub_model_31_17167030 | Generating PK/VK
+[prover-1] 2026-12-01 19:50:20,171 [INFO] node-supervisor: Job sub_model_28_2400b82a | proof ready | key stage 20.48s | proving 29.65s | total 51.44s
+[prover-2] 2026-12-01 19:50:20,638 [INFO] node-supervisor: Job sub_model_30_195a72ec | Generating proof
+[prover-1] 2026-12-01 19:50:23,446 [INFO] node-supervisor: Key cache | job=sub_model_28_2400b82a | bytes saved=1108347922
+[coordinator] 2026-12-01 19:50:23,466 [INFO] coordinator: Completed job sub_model_28_2400b82a | request=req_1a7d11ff8ea5 | progress=24/52 (46.2%) | running=7 queued=21 failed=0
+[prover-1] 2026-12-01 19:50:23,468 [INFO] node-supervisor: Reported job sub_model_28_2400b82a: COMPLETED
+[coordinator] 2026-12-01 19:50:23,502 [INFO] coordinator: Assigned job sub_model_32_3fbdb99b to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:50:23,504 [INFO] node-supervisor: Accepted job sub_model_32_3fbdb99b | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:50:24,236 [INFO] node-supervisor: Job sub_model_32_3fbdb99b | Key cache miss | full
+[prover-1] 2026-12-01 19:50:24,737 [INFO] node-supervisor: Job sub_model_32_3fbdb99b | Generating PK/VK
+[prover-4] 2026-12-01 19:50:36,525 [INFO] node-supervisor: Job sub_model_24_acee02c2 | Generating proof
+[prover-1] 2026-12-01 19:50:44,005 [INFO] node-supervisor: Job sub_model_32_3fbdb99b | Generating proof
+[prover-2] 2026-12-01 19:50:51,507 [INFO] node-supervisor: Job sub_model_30_195a72ec | proof ready | key stage 19.62s | proving 30.02s | total 50.94s
+[prover-2] 2026-12-01 19:50:54,888 [INFO] node-supervisor: Key cache | job=sub_model_30_195a72ec | bytes saved=1108347922
+[coordinator] 2026-12-01 19:50:54,907 [INFO] coordinator: Completed job sub_model_30_195a72ec | request=req_1a7d11ff8ea5 | progress=25/52 (48.1%) | running=7 queued=20 failed=0
+[prover-2] 2026-12-01 19:50:54,908 [INFO] node-supervisor: Reported job sub_model_30_195a72ec: COMPLETED
+[coordinator] 2026-12-01 19:50:54,938 [INFO] coordinator: Assigned job sub_model_33_4ec340f0 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:50:54,939 [INFO] node-supervisor: Accepted job sub_model_33_4ec340f0 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:50:55,702 [INFO] node-supervisor: Job sub_model_33_4ec340f0 | Key cache miss | full
+[prover-2] 2026-12-01 19:50:56,135 [INFO] node-supervisor: Job sub_model_33_4ec340f0 | Generating PK/VK
+[prover-1] 2026-12-01 19:51:15,918 [INFO] node-supervisor: Job sub_model_32_3fbdb99b | proof ready | key stage 19.27s | proving 30.81s | total 51.68s
+[prover-2] 2026-12-01 19:51:16,069 [INFO] node-supervisor: Job sub_model_33_4ec340f0 | Generating proof
+[prover-1] 2026-12-01 19:51:19,403 [INFO] node-supervisor: Key cache | job=sub_model_32_3fbdb99b | bytes saved=1108347922
+[coordinator] 2026-12-01 19:51:19,424 [INFO] coordinator: Completed job sub_model_32_3fbdb99b | request=req_1a7d11ff8ea5 | progress=26/52 (50.0%) | running=7 queued=19 failed=0
+[prover-1] 2026-12-01 19:51:19,426 [INFO] node-supervisor: Reported job sub_model_32_3fbdb99b: COMPLETED
+[coordinator] 2026-12-01 19:51:19,460 [INFO] coordinator: Assigned job sub_model_34_cb0841cc to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:51:19,461 [INFO] node-supervisor: Accepted job sub_model_34_cb0841cc | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:51:20,238 [INFO] node-supervisor: Job sub_model_34_cb0841cc | Key cache miss | full
+[prover-1] 2026-12-01 19:51:20,793 [INFO] node-supervisor: Job sub_model_34_cb0841cc | Generating PK/VK
+[prover-4] 2026-12-01 19:51:29,109 [INFO] node-supervisor: Job sub_model_26_2c026812 | Generating proof
+[prover-1] 2026-12-01 19:51:30,395 [INFO] node-supervisor: Job sub_model_29_f1a4acf2 | Generating proof
+[prover-3] 2026-12-01 19:51:31,205 [INFO] node-supervisor: Job sub_model_15_e5e5cbae | proof ready | key stage 124.21s | proving 244.42s | total 370.20s
+[prover-2] 2026-12-01 19:51:47,103 [INFO] node-supervisor: Job sub_model_33_4ec340f0 | proof ready | key stage 19.93s | proving 30.13s | total 51.40s
+[prover-2] 2026-12-01 19:51:47,540 [INFO] node-supervisor: Job sub_model_31_17167030 | Generating proof
+[prover-2] 2026-12-01 19:51:50,352 [INFO] node-supervisor: Key cache | job=sub_model_33_4ec340f0 | bytes saved=1108347922
+[coordinator] 2026-12-01 19:51:50,371 [INFO] coordinator: Completed job sub_model_33_4ec340f0 | request=req_1a7d11ff8ea5 | progress=27/52 (51.9%) | running=7 queued=18 failed=0
+[prover-2] 2026-12-01 19:51:50,372 [INFO] node-supervisor: Reported job sub_model_33_4ec340f0: COMPLETED
+[coordinator] 2026-12-01 19:51:50,402 [INFO] coordinator: Assigned job sub_model_35_1255ac2d to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:51:50,403 [INFO] node-supervisor: Accepted job sub_model_35_1255ac2d | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:51:50,999 [INFO] node-supervisor: Job sub_model_35_1255ac2d | Key cache miss | full
+[prover-2] 2026-12-01 19:51:51,620 [INFO] node-supervisor: Job sub_model_35_1255ac2d | Generating PK/VK
+[prover-3] 2026-12-01 19:51:52,841 [INFO] node-supervisor: Key cache | job=sub_model_15_e5e5cbae | bytes saved=8866761746
+[coordinator] 2026-12-01 19:51:52,860 [INFO] coordinator: Completed job sub_model_15_e5e5cbae | request=req_1a7d11ff8ea5 | progress=28/52 (53.8%) | running=7 queued=17 failed=0
+[prover-3] 2026-12-01 19:51:52,861 [INFO] node-supervisor: Reported job sub_model_15_e5e5cbae: COMPLETED
+[coordinator] 2026-12-01 19:51:52,947 [INFO] coordinator: Assigned job sub_model_36_f0e29194 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:51:52,948 [INFO] node-supervisor: Accepted job sub_model_36_f0e29194 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:51:53,680 [INFO] node-supervisor: Job sub_model_36_f0e29194 | Key cache miss | full
+[prover-3] 2026-12-01 19:51:54,347 [INFO] node-supervisor: Job sub_model_36_f0e29194 | Generating PK/VK
+[prover-2] 2026-12-01 19:52:00,983 [INFO] node-supervisor: Job sub_model_35_1255ac2d | Generating proof
+[prover-1] 2026-12-01 19:52:05,161 [INFO] node-supervisor: Job sub_model_34_cb0841cc | Generating proof
+[prover-2] 2026-12-01 19:52:26,248 [INFO] node-supervisor: Job sub_model_35_1255ac2d | proof ready | key stage 9.41s | proving 24.50s | total 35.25s
+[prover-2] 2026-12-01 19:52:28,240 [INFO] node-supervisor: Key cache | job=sub_model_35_1255ac2d | bytes saved=554175506
+[coordinator] 2026-12-01 19:52:28,260 [INFO] coordinator: Completed job sub_model_35_1255ac2d | request=req_1a7d11ff8ea5 | progress=29/52 (55.8%) | running=7 queued=16 failed=0
+[prover-2] 2026-12-01 19:52:28,265 [INFO] node-supervisor: Reported job sub_model_35_1255ac2d: COMPLETED
+[coordinator] 2026-12-01 19:52:28,289 [INFO] coordinator: Assigned job sub_model_37_8a457108 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:52:28,290 [INFO] node-supervisor: Accepted job sub_model_37_8a457108 | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:52:28,974 [INFO] node-supervisor: Job sub_model_37_8a457108 | Key cache miss | full
+[prover-2] 2026-12-01 19:52:29,584 [INFO] node-supervisor: Job sub_model_37_8a457108 | Generating PK/VK
+[prover-2] 2026-12-01 19:52:41,799 [INFO] node-supervisor: Job sub_model_37_8a457108 | Generating proof
+[prover-3] 2026-12-01 19:53:18,984 [INFO] node-supervisor: Job sub_model_20_bee7e270 | proof ready | key stage 90.82s | proving 267.69s | total 359.99s
+[prover-3] 2026-12-01 19:53:21,943 [INFO] node-supervisor: Job sub_model_36_f0e29194 | Generating proof
+[prover-2] 2026-12-01 19:53:31,653 [INFO] node-supervisor: Job sub_model_37_8a457108 | proof ready | key stage 12.27s | proving 49.17s | total 62.68s
+[prover-2] 2026-12-01 19:53:35,023 [INFO] node-supervisor: Key cache | job=sub_model_37_8a457108 | bytes saved=1108875554
+[coordinator] 2026-12-01 19:53:35,042 [INFO] coordinator: Completed job sub_model_37_8a457108 | request=req_1a7d11ff8ea5 | progress=30/52 (57.7%) | running=7 queued=15 failed=0
+[prover-2] 2026-12-01 19:53:35,043 [INFO] node-supervisor: Reported job sub_model_37_8a457108: COMPLETED
+[coordinator] 2026-12-01 19:53:35,073 [INFO] coordinator: Assigned job sub_model_38_46573d1f to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:53:35,073 [INFO] node-supervisor: Accepted job sub_model_38_46573d1f | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:53:35,707 [INFO] node-supervisor: Job sub_model_38_46573d1f | Key cache miss | full
+[prover-2] 2026-12-01 19:53:36,125 [INFO] node-supervisor: Job sub_model_38_46573d1f | Generating PK/VK
+[prover-3] 2026-12-01 19:53:40,938 [INFO] node-supervisor: Key cache | job=sub_model_20_bee7e270 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:53:40,957 [INFO] coordinator: Completed job sub_model_20_bee7e270 | request=req_1a7d11ff8ea5 | progress=31/52 (59.6%) | running=7 queued=14 failed=0
+[prover-3] 2026-12-01 19:53:40,958 [INFO] node-supervisor: Reported job sub_model_20_bee7e270: COMPLETED
+[coordinator] 2026-12-01 19:53:41,044 [INFO] coordinator: Assigned job sub_model_39_57c56bf4 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:53:41,045 [INFO] node-supervisor: Accepted job sub_model_39_57c56bf4 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:53:41,679 [INFO] node-supervisor: Job sub_model_39_57c56bf4 | Key cache miss | full
+[prover-3] 2026-12-01 19:53:42,425 [INFO] node-supervisor: Job sub_model_39_57c56bf4 | Generating PK/VK
+[prover-2] 2026-12-01 19:53:45,111 [INFO] node-supervisor: Job sub_model_38_46573d1f | Generating proof
+[prover-3] 2026-12-01 19:53:51,499 [INFO] node-supervisor: Job sub_model_39_57c56bf4 | Generating proof
+[prover-2] 2026-12-01 19:54:12,840 [INFO] node-supervisor: Job sub_model_38_46573d1f | proof ready | key stage 8.99s | proving 27.00s | total 37.13s
+[prover-3] 2026-12-01 19:54:13,299 [INFO] node-supervisor: Job sub_model_39_57c56bf4 | proof ready | key stage 9.10s | proving 20.89s | total 31.62s
+[prover-2] 2026-12-01 19:54:14,874 [INFO] node-supervisor: Key cache | job=sub_model_38_46573d1f | bytes saved=554175506
+[coordinator] 2026-12-01 19:54:14,893 [INFO] coordinator: Completed job sub_model_38_46573d1f | request=req_1a7d11ff8ea5 | progress=32/52 (61.5%) | running=7 queued=13 failed=0
+[prover-2] 2026-12-01 19:54:14,894 [INFO] node-supervisor: Reported job sub_model_38_46573d1f: COMPLETED
+[coordinator] 2026-12-01 19:54:14,921 [INFO] coordinator: Assigned job sub_model_40_8a5acf87 to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:54:14,922 [INFO] node-supervisor: Accepted job sub_model_40_8a5acf87 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:54:15,369 [INFO] node-supervisor: Key cache | job=sub_model_39_57c56bf4 | bytes saved=554175506
+[coordinator] 2026-12-01 19:54:15,389 [INFO] coordinator: Completed job sub_model_39_57c56bf4 | request=req_1a7d11ff8ea5 | progress=33/52 (63.5%) | running=7 queued=12 failed=0
+[prover-3] 2026-12-01 19:54:15,390 [INFO] node-supervisor: Reported job sub_model_39_57c56bf4: COMPLETED
+[coordinator] 2026-12-01 19:54:15,415 [INFO] coordinator: Assigned job sub_model_41_54a50efc to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:54:15,416 [INFO] node-supervisor: Accepted job sub_model_41_54a50efc | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:54:15,598 [INFO] node-supervisor: Job sub_model_40_8a5acf87 | Key cache miss | full
+[prover-3] 2026-12-01 19:54:16,037 [INFO] node-supervisor: Job sub_model_41_54a50efc | Key cache miss | full
+[prover-2] 2026-12-01 19:54:16,210 [INFO] node-supervisor: Job sub_model_40_8a5acf87 | Generating PK/VK
+[prover-3] 2026-12-01 19:54:16,626 [INFO] node-supervisor: Job sub_model_41_54a50efc | Generating PK/VK
+[prover-3] 2026-12-01 19:54:25,961 [INFO] node-supervisor: Job sub_model_41_54a50efc | Generating proof
+[prover-3] 2026-12-01 19:54:52,195 [INFO] node-supervisor: Job sub_model_41_54a50efc | proof ready | key stage 9.38s | proving 25.51s | total 36.16s
+[prover-3] 2026-12-01 19:54:54,142 [INFO] node-supervisor: Key cache | job=sub_model_41_54a50efc | bytes saved=554175506
+[coordinator] 2026-12-01 19:54:54,162 [INFO] coordinator: Completed job sub_model_41_54a50efc | request=req_1a7d11ff8ea5 | progress=34/52 (65.4%) | running=7 queued=11 failed=0
+[prover-3] 2026-12-01 19:54:54,163 [INFO] node-supervisor: Reported job sub_model_41_54a50efc: COMPLETED
+[coordinator] 2026-12-01 19:54:54,189 [INFO] coordinator: Assigned job sub_model_42_5201ee48 to prover-3 | request=req_1a7d11ff8ea5
+[prover-3] 2026-12-01 19:54:54,189 [INFO] node-supervisor: Accepted job sub_model_42_5201ee48 | predicted peak memory=unknown
+[prover-3] 2026-12-01 19:54:54,874 [INFO] node-supervisor: Job sub_model_42_5201ee48 | Key cache miss | full
+[prover-3] 2026-12-01 19:54:55,494 [INFO] node-supervisor: Job sub_model_42_5201ee48 | Generating PK/VK
+[prover-4] 2026-12-01 19:54:57,803 [INFO] node-supervisor: Job sub_model_24_acee02c2 | proof ready | key stage 102.92s | proving 260.36s | total 364.86s
+[prover-4] 2026-12-01 19:55:20,354 [INFO] node-supervisor: Key cache | job=sub_model_24_acee02c2 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:55:20,373 [INFO] coordinator: Completed job sub_model_24_acee02c2 | request=req_1a7d11ff8ea5 | progress=35/52 (67.3%) | running=7 queued=10 failed=0
+[prover-4] 2026-12-01 19:55:20,374 [INFO] node-supervisor: Reported job sub_model_24_acee02c2: COMPLETED
+[coordinator] 2026-12-01 19:55:20,458 [INFO] coordinator: Assigned job sub_model_43_26d4487f to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:55:20,459 [INFO] node-supervisor: Accepted job sub_model_43_26d4487f | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:55:21,123 [INFO] node-supervisor: Job sub_model_43_26d4487f | Key cache miss | full
+[prover-4] 2026-12-01 19:55:21,657 [INFO] node-supervisor: Job sub_model_43_26d4487f | Generating PK/VK
+[prover-1] 2026-12-01 19:55:25,969 [INFO] node-supervisor: Job sub_model_34_cb0841cc | proof ready | key stage 44.35s | proving 200.00s | total 245.73s
+[prover-4] 2026-12-01 19:55:32,210 [INFO] node-supervisor: Job sub_model_43_26d4487f | Generating proof
+[prover-1] 2026-12-01 19:55:37,040 [INFO] node-supervisor: Key cache | job=sub_model_34_cb0841cc | bytes saved=4433382418
+[coordinator] 2026-12-01 19:55:37,060 [INFO] coordinator: Completed job sub_model_34_cb0841cc | request=req_1a7d11ff8ea5 | progress=36/52 (69.2%) | running=7 queued=9 failed=0
+[prover-1] 2026-12-01 19:55:37,061 [INFO] node-supervisor: Reported job sub_model_34_cb0841cc: COMPLETED
+[coordinator] 2026-12-01 19:55:37,128 [INFO] coordinator: Assigned job sub_model_44_893fc1a5 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:55:37,129 [INFO] node-supervisor: Accepted job sub_model_44_893fc1a5 | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:55:37,905 [INFO] node-supervisor: Job sub_model_44_893fc1a5 | Key cache miss | full
+[prover-1] 2026-12-01 19:55:38,476 [INFO] node-supervisor: Job sub_model_44_893fc1a5 | Generating PK/VK
+[prover-4] 2026-12-01 19:55:48,450 [INFO] node-supervisor: Job sub_model_43_26d4487f | proof ready | key stage 10.55s | proving 15.37s | total 27.33s
+[prover-1] 2026-12-01 19:55:49,670 [INFO] node-supervisor: Job sub_model_44_893fc1a5 | Generating proof
+[prover-2] 2026-12-01 19:55:50,242 [INFO] node-supervisor: Job sub_model_40_8a5acf87 | Generating proof
+[prover-4] 2026-12-01 19:55:50,486 [INFO] node-supervisor: Key cache | job=sub_model_43_26d4487f | bytes saved=554175506
+[coordinator] 2026-12-01 19:55:50,506 [INFO] coordinator: Completed job sub_model_43_26d4487f | request=req_1a7d11ff8ea5 | progress=37/52 (71.2%) | running=7 queued=8 failed=0
+[prover-4] 2026-12-01 19:55:50,507 [INFO] node-supervisor: Reported job sub_model_43_26d4487f: COMPLETED
+[coordinator] 2026-12-01 19:55:50,533 [INFO] coordinator: Assigned job sub_model_45_a59e4e82 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:55:50,533 [INFO] node-supervisor: Accepted job sub_model_45_a59e4e82 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:55:51,320 [INFO] node-supervisor: Job sub_model_45_a59e4e82 | Key cache miss | full
+[prover-4] 2026-12-01 19:55:52,000 [INFO] node-supervisor: Job sub_model_45_a59e4e82 | Generating PK/VK
+[prover-2] 2026-12-01 19:55:53,908 [INFO] node-supervisor: Job sub_model_31_17167030 | proof ready | key stage 90.30s | proving 245.47s | total 337.32s
+[prover-1] 2026-12-01 19:56:05,370 [INFO] node-supervisor: Job sub_model_44_893fc1a5 | proof ready | key stage 11.20s | proving 14.84s | total 27.46s
+[prover-1] 2026-12-01 19:56:07,346 [INFO] node-supervisor: Key cache | job=sub_model_44_893fc1a5 | bytes saved=554175506
+[coordinator] 2026-12-01 19:56:07,367 [INFO] coordinator: Completed job sub_model_44_893fc1a5 | request=req_1a7d11ff8ea5 | progress=38/52 (73.1%) | running=7 queued=7 failed=0
+[prover-1] 2026-12-01 19:56:07,368 [INFO] node-supervisor: Reported job sub_model_44_893fc1a5: COMPLETED
+[coordinator] 2026-12-01 19:56:07,397 [INFO] coordinator: Assigned job sub_model_46_738237a0 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:56:07,398 [INFO] node-supervisor: Accepted job sub_model_46_738237a0 | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:56:08,038 [INFO] node-supervisor: Job sub_model_46_738237a0 | Key cache miss | full
+[prover-1] 2026-12-01 19:56:08,497 [INFO] node-supervisor: Job sub_model_46_738237a0 | Generating PK/VK
+[prover-1] 2026-12-01 19:56:11,390 [INFO] node-supervisor: Job sub_model_29_f1a4acf2 | proof ready | key stage 93.77s | proving 280.09s | total 375.58s
+[prover-4] 2026-12-01 19:56:13,121 [INFO] node-supervisor: Job sub_model_26_2c026812 | proof ready | key stage 140.73s | proving 283.12s | total 425.37s
+[prover-2] 2026-12-01 19:56:15,074 [INFO] node-supervisor: Key cache | job=sub_model_31_17167030 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:56:15,094 [INFO] coordinator: Completed job sub_model_31_17167030 | request=req_1a7d11ff8ea5 | progress=39/52 (75.0%) | running=7 queued=6 failed=0
+[prover-2] 2026-12-01 19:56:15,095 [INFO] node-supervisor: Reported job sub_model_31_17167030: COMPLETED
+[coordinator] 2026-12-01 19:56:15,180 [INFO] coordinator: Assigned job sub_model_47_c260214f to prover-2 | request=req_1a7d11ff8ea5
+[prover-2] 2026-12-01 19:56:15,181 [INFO] node-supervisor: Accepted job sub_model_47_c260214f | predicted peak memory=unknown
+[prover-2] 2026-12-01 19:56:15,896 [INFO] node-supervisor: Job sub_model_47_c260214f | Key cache miss | full
+[prover-2] 2026-12-01 19:56:16,747 [INFO] node-supervisor: Job sub_model_47_c260214f | Generating PK/VK
+[prover-1] 2026-12-01 19:56:17,714 [INFO] node-supervisor: Job sub_model_46_738237a0 | Generating proof
+[prover-3] 2026-12-01 19:56:17,761 [INFO] node-supervisor: Job sub_model_42_5201ee48 | Generating proof
+[prover-1] 2026-12-01 19:56:32,671 [INFO] node-supervisor: Job sub_model_46_738237a0 | proof ready | key stage 9.22s | proving 14.24s | total 24.63s
+[prover-1] 2026-12-01 19:56:33,332 [INFO] node-supervisor: Key cache | job=sub_model_29_f1a4acf2 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:56:33,352 [INFO] coordinator: Completed job sub_model_29_f1a4acf2 | request=req_1a7d11ff8ea5 | progress=40/52 (76.9%) | running=7 queued=5 failed=0
+[prover-1] 2026-12-01 19:56:33,354 [INFO] node-supervisor: Reported job sub_model_29_f1a4acf2: COMPLETED
+[coordinator] 2026-12-01 19:56:33,476 [INFO] coordinator: Assigned job sub_model_48_29a4b5c5 to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:56:33,477 [INFO] node-supervisor: Accepted job sub_model_48_29a4b5c5 | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:56:34,109 [INFO] node-supervisor: Job sub_model_48_29a4b5c5 | Key cache miss | full
+[prover-1] 2026-12-01 19:56:34,531 [INFO] node-supervisor: Job sub_model_48_29a4b5c5 | Generating PK/VK
+[prover-1] 2026-12-01 19:56:34,707 [INFO] node-supervisor: Key cache | job=sub_model_46_738237a0 | bytes saved=554175506
+[coordinator] 2026-12-01 19:56:34,726 [INFO] coordinator: Completed job sub_model_46_738237a0 | request=req_1a7d11ff8ea5 | progress=41/52 (78.8%) | running=7 queued=4 failed=0
+[prover-1] 2026-12-01 19:56:34,727 [INFO] node-supervisor: Reported job sub_model_46_738237a0: COMPLETED
+[coordinator] 2026-12-01 19:56:34,753 [INFO] coordinator: Assigned job sub_model_49_937d9a1c to prover-1 | request=req_1a7d11ff8ea5
+[prover-1] 2026-12-01 19:56:34,754 [INFO] node-supervisor: Accepted job sub_model_49_937d9a1c | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:56:35,172 [INFO] node-supervisor: Key cache | job=sub_model_26_2c026812 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:56:35,191 [INFO] coordinator: Completed job sub_model_26_2c026812 | request=req_1a7d11ff8ea5 | progress=42/52 (80.8%) | running=7 queued=3 failed=0
+[prover-4] 2026-12-01 19:56:35,192 [INFO] node-supervisor: Reported job sub_model_26_2c026812: COMPLETED
+[coordinator] 2026-12-01 19:56:35,281 [INFO] coordinator: Assigned job sub_model_50_f587e95b to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:56:35,282 [INFO] node-supervisor: Accepted job sub_model_50_f587e95b | predicted peak memory=unknown
+[prover-1] 2026-12-01 19:56:35,326 [INFO] node-supervisor: Job sub_model_49_937d9a1c | Key cache miss | full
+[prover-1] 2026-12-01 19:56:35,758 [INFO] node-supervisor: Job sub_model_49_937d9a1c | Generating PK/VK
+[prover-4] 2026-12-01 19:56:35,952 [INFO] node-supervisor: Job sub_model_50_f587e95b | Key cache miss | full
+[prover-4] 2026-12-01 19:56:36,363 [INFO] node-supervisor: Job sub_model_50_f587e95b | Generating PK/VK
+[prover-4] 2026-12-01 19:56:39,270 [INFO] node-supervisor: Job sub_model_50_f587e95b | Generating proof
+[prover-4] 2026-12-01 19:56:43,131 [INFO] node-supervisor: Job sub_model_50_f587e95b | proof ready | key stage 2.91s | proving 3.25s | total 7.18s
+[prover-1] 2026-12-01 19:56:43,901 [INFO] node-supervisor: Job sub_model_48_29a4b5c5 | Generating proof
+[prover-4] 2026-12-01 19:56:44,052 [INFO] node-supervisor: Key cache | job=sub_model_50_f587e95b | bytes saved=138546194
+[coordinator] 2026-12-01 19:56:44,071 [INFO] coordinator: Completed job sub_model_50_f587e95b | request=req_1a7d11ff8ea5 | progress=43/52 (82.7%) | running=7 queued=2 failed=0
+[prover-4] 2026-12-01 19:56:44,072 [INFO] node-supervisor: Reported job sub_model_50_f587e95b: COMPLETED
+[coordinator] 2026-12-01 19:56:44,094 [INFO] coordinator: Assigned job sub_model_51_27339890 to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:56:44,094 [INFO] node-supervisor: Accepted job sub_model_51_27339890 | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:56:44,630 [INFO] node-supervisor: Job sub_model_51_27339890 | Key cache miss | full
+[prover-4] 2026-12-01 19:56:45,072 [INFO] node-supervisor: Job sub_model_51_27339890 | Generating PK/VK
+[prover-4] 2026-12-01 19:56:46,242 [INFO] node-supervisor: Job sub_model_51_27339890 | Generating proof
+[prover-1] 2026-12-01 19:56:46,327 [INFO] node-supervisor: Job sub_model_49_937d9a1c | Generating proof
+[prover-4] 2026-12-01 19:56:49,321 [INFO] node-supervisor: Job sub_model_51_27339890 | proof ready | key stage 1.17s | proving 2.41s | total 4.69s
+[prover-4] 2026-12-01 19:56:50,336 [INFO] node-supervisor: Key cache | job=sub_model_51_27339890 | bytes saved=138546194
+[coordinator] 2026-12-01 19:56:50,356 [INFO] coordinator: Completed job sub_model_51_27339890 | request=req_1a7d11ff8ea5 | progress=44/52 (84.6%) | running=7 queued=1 failed=0
+[prover-4] 2026-12-01 19:56:50,357 [INFO] node-supervisor: Reported job sub_model_51_27339890: COMPLETED
+[coordinator] 2026-12-01 19:56:50,379 [INFO] coordinator: Assigned job sub_model_52_f882d44e to prover-4 | request=req_1a7d11ff8ea5
+[prover-4] 2026-12-01 19:56:50,380 [INFO] node-supervisor: Accepted job sub_model_52_f882d44e | predicted peak memory=unknown
+[prover-4] 2026-12-01 19:56:50,961 [INFO] node-supervisor: Job sub_model_52_f882d44e | Key cache miss | full
+[prover-4] 2026-12-01 19:56:51,389 [INFO] node-supervisor: Job sub_model_52_f882d44e | Generating PK/VK
+[prover-4] 2026-12-01 19:56:52,937 [INFO] node-supervisor: Job sub_model_52_f882d44e | Generating proof
+[prover-4] 2026-12-01 19:56:56,166 [INFO] node-supervisor: Job sub_model_52_f882d44e | proof ready | key stage 1.55s | proving 2.64s | total 5.20s
+[prover-4] 2026-12-01 19:56:57,191 [INFO] node-supervisor: Key cache | job=sub_model_52_f882d44e | bytes saved=138546194
+[coordinator] 2026-12-01 19:56:57,209 [INFO] coordinator: Completed job sub_model_52_f882d44e | request=req_1a7d11ff8ea5 | progress=45/52 (86.5%) | running=7 queued=0 failed=0
+[prover-4] 2026-12-01 19:56:57,211 [INFO] node-supervisor: Reported job sub_model_52_f882d44e: COMPLETED
+[prover-3] 2026-12-01 19:57:00,518 [INFO] node-supervisor: Job sub_model_36_f0e29194 | proof ready | key stage 87.59s | proving 217.58s | total 306.84s
+[prover-1] 2026-12-01 19:57:02,031 [INFO] node-supervisor: Job sub_model_48_29a4b5c5 | proof ready | key stage 9.37s | proving 17.38s | total 27.92s
+[prover-1] 2026-12-01 19:57:04,002 [INFO] node-supervisor: Key cache | job=sub_model_48_29a4b5c5 | bytes saved=554175506
+[coordinator] 2026-12-01 19:57:04,021 [INFO] coordinator: Completed job sub_model_48_29a4b5c5 | request=req_1a7d11ff8ea5 | progress=46/52 (88.5%) | running=6 queued=0 failed=0
+[prover-1] 2026-12-01 19:57:04,023 [INFO] node-supervisor: Reported job sub_model_48_29a4b5c5: COMPLETED
+[prover-1] 2026-12-01 19:57:07,068 [INFO] node-supervisor: Job sub_model_49_937d9a1c | proof ready | key stage 10.55s | proving 20.04s | total 31.74s
+[prover-1] 2026-12-01 19:57:08,979 [INFO] node-supervisor: Key cache | job=sub_model_49_937d9a1c | bytes saved=554175506
+[coordinator] 2026-12-01 19:57:08,999 [INFO] coordinator: Completed job sub_model_49_937d9a1c | request=req_1a7d11ff8ea5 | progress=47/52 (90.4%) | running=5 queued=0 failed=0
+[prover-1] 2026-12-01 19:57:09,001 [INFO] node-supervisor: Reported job sub_model_49_937d9a1c: COMPLETED
+[prover-4] 2026-12-01 19:57:10,468 [INFO] node-supervisor: Job sub_model_45_a59e4e82 | Generating proof
+[prover-3] 2026-12-01 19:57:22,229 [INFO] node-supervisor: Key cache | job=sub_model_36_f0e29194 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:57:22,249 [INFO] coordinator: Completed job sub_model_36_f0e29194 | request=req_1a7d11ff8ea5 | progress=48/52 (92.3%) | running=4 queued=0 failed=0
+[prover-3] 2026-12-01 19:57:22,250 [INFO] node-supervisor: Reported job sub_model_36_f0e29194: COMPLETED
+[prover-2] 2026-12-01 19:57:52,256 [INFO] node-supervisor: Job sub_model_47_c260214f | Generating proof
+[prover-2] 2026-12-01 19:59:05,791 [INFO] node-supervisor: Job sub_model_40_8a5acf87 | proof ready | key stage 94.02s | proving 194.70s | total 290.19s
+[prover-2] 2026-12-01 19:59:27,103 [INFO] node-supervisor: Key cache | job=sub_model_40_8a5acf87 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:59:27,123 [INFO] coordinator: Completed job sub_model_40_8a5acf87 | request=req_1a7d11ff8ea5 | progress=49/52 (94.2%) | running=3 queued=0 failed=0
+[prover-2] 2026-12-01 19:59:27,125 [INFO] node-supervisor: Reported job sub_model_40_8a5acf87: COMPLETED
+[prover-3] 2026-12-01 19:59:30,721 [INFO] node-supervisor: Job sub_model_42_5201ee48 | proof ready | key stage 82.25s | proving 192.15s | total 275.85s
+[prover-3] 2026-12-01 19:59:52,382 [INFO] node-supervisor: Key cache | job=sub_model_42_5201ee48 | bytes saved=8866761746
+[coordinator] 2026-12-01 19:59:52,403 [INFO] coordinator: Completed job sub_model_42_5201ee48 | request=req_1a7d11ff8ea5 | progress=50/52 (96.2%) | running=2 queued=0 failed=0
+[prover-3] 2026-12-01 19:59:52,405 [INFO] node-supervisor: Reported job sub_model_42_5201ee48: COMPLETED
+[prover-4] 2026-12-01 20:00:29,609 [INFO] node-supervisor: Job sub_model_45_a59e4e82 | proof ready | key stage 78.45s | proving 198.29s | total 278.29s
+[prover-4] 2026-12-01 20:00:51,564 [INFO] node-supervisor: Key cache | job=sub_model_45_a59e4e82 | bytes saved=8866761746
+[coordinator] 2026-12-01 20:00:51,584 [INFO] coordinator: Completed job sub_model_45_a59e4e82 | request=req_1a7d11ff8ea5 | progress=51/52 (98.1%) | running=1 queued=0 failed=0
+[prover-4] 2026-12-01 20:00:51,586 [INFO] node-supervisor: Reported job sub_model_45_a59e4e82: COMPLETED
+[prover-2] 2026-12-01 20:01:16,330 [INFO] node-supervisor: Job sub_model_47_c260214f | proof ready | key stage 95.57s | proving 203.21s | total 300.43s
+[prover-2] 2026-12-01 20:01:39,081 [INFO] node-supervisor: Key cache | job=sub_model_47_c260214f | bytes saved=8866761746
+[coordinator] 2026-12-01 20:01:39,102 [INFO] coordinator: Completed job sub_model_47_c260214f | request=req_1a7d11ff8ea5 | progress=52/52 (100.0%) | running=0 queued=0 failed=0
+[coordinator] 2026-12-01 20:01:39,104 [WARNING] coordinator: Request req_1a7d11ff8ea5 | verification skipped (benchmark only)
+[prover-2] 2026-12-01 20:01:39,104 [INFO] node-supervisor: Reported job sub_model_47_c260214f: COMPLETED
+[coordinator] 2026-12-01 20:01:39,104 [INFO] coordinator: Request req_1a7d11ff8ea5 completed (unverified).
+[prover-4] 2026-12-01 20:01:42,164 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-4] 2026-12-01 20:01:42,164 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-3] 2026-12-01 20:01:42,428 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-3] 2026-12-01 20:01:42,428 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-2] 2026-12-01 20:01:42,692 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-2] 2026-12-01 20:01:42,692 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-1] 2026-12-01 20:01:42,955 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-1] 2026-12-01 20:01:42,956 [INFO] node-supervisor: Node supervisor stopped successfully
+2026-12-01 20:01:43,169 [INFO] Stopping coordinator
+[coordinator] 2026-12-01 20:01:43,169 [INFO] coordinator: Shutdown requested; stopping coordinator
+[coordinator] 2026-12-01 20:01:43,171 [INFO] coordinator: Coordinator stopped successfully
+2026-12-01 20:01:43,333 [INFO] coordinator exited successfully
+2026-12-01 20:01:46,540 [INFO] Distributed experiment completed: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_19-23-57_resnet20_cifar100_p1_c2_fifo_initial_7eb374e1

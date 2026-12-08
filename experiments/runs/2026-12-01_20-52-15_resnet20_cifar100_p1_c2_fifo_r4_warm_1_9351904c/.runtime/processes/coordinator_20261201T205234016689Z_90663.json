@@ -1,0 +1,202 @@
+{
+  "role": "coordinator",
+  "started_at": "2026-12-01T20:52:34.016689+00:00",
+  "pid": 90663,
+  "code": {
+    "commit": "9261bf86e0fe7671ff35333c41d32d306cc5e02a",
+    "dirty": true,
+    "tracked_changes": [
+      "M experiments/models/resnet20_cifar100/resnet20_cifar100_simplified.onnx"
+    ]
+  },
+  "packages": {
+    "ezkl": "0.0.0",
+    "grpcio": "1.86.0",
+    "protobuf": "6.33.6",
+    "hydra-core": "1.3.2"
+  },
+  "resolved_config": {
+    "coordinator": {
+      "host": "0.0.0.0",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "runs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/requests",
+      "logs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/logs",
+      "state_db_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/.runtime/coordinator_state.sqlite3",
+      "grpc_max_message_mb": 128,
+      "state_store_enabled": true,
+      "scheduling_policy": "fifo",
+      "witness_preparation": "upfront",
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true,
+      "preparation_dispatch": "batch",
+      "preparation_workers": 1,
+      "preparation_max_pending": 8,
+      "preparation_cache_enabled": true
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/requests",
+      "logs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/logs",
+      "runtime_state_dir": "storage/node/runtime",
+      "job_poll_interval_sec": 0.5,
+      "max_concurrent_jobs": 2,
+      "resource_sampling_interval_sec": 5,
+      "stage_admission": {
+        "enabled": false,
+        "mode": "stage",
+        "memory_safety_reserve_gb": 8,
+        "history_percentile": 0.9
+      }
+    },
+    "partitioning": {
+      "enabled": true,
+      "size": 1,
+      "simplify": true,
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true
+    },
+    "preparation": {
+      "dispatch": "batch",
+      "workers": 1,
+      "max_pending": 8
+    },
+    "scheduling": {
+      "policy": "fifo",
+      "max_concurrent_jobs": 2,
+      "memory_admission": "disabled",
+      "memory_reserve_gib": 8,
+      "history_percentile": 0.9
+    },
+    "resources": {
+      "coordinator_threads": 32,
+      "prover_threads": 16
+    },
+    "proving": {
+      "key_representation": "full",
+      "evict_pk_page_cache": true
+    },
+    "cache": {
+      "path": "storage/cache",
+      "circuits": true,
+      "keys": true,
+      "persist_downloads": false
+    },
+    "resource_model": {
+      "use_history": false,
+      "update_history": false,
+      "path": null
+    },
+    "profiling": {
+      "mode": "research",
+      "sampling_interval_sec": 5
+    },
+    "verification": {
+      "enabled": false,
+      "srs_dir": "srs",
+      "trusted_vk_manifest": null,
+      "require_split_chain": false,
+      "write_request_manifest": true
+    },
+    "storage": {
+      "backend": "s3",
+      "s3_bucket": "zkinfer",
+      "s3_prefix": "",
+      "request_path": "storage/requests/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c",
+      "request_data": {
+        "path": "storage/requests/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c"
+      },
+      "reusable_setup": {
+        "enabled": true,
+        "path": "storage/cache",
+        "persist_downloads": false
+      },
+      "resource_profiles": {
+        "enabled": false,
+        "update_history": false,
+        "path": null
+      }
+    },
+    "jobs": {
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    }
+  },
+  "runtime_config": {
+    "coordinator": {
+      "host": "0.0.0.0",
+      "port": 50051,
+      "grpc_thread_pool_size": 8,
+      "grpc_max_message_mb": 128,
+      "runs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/requests",
+      "logs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/logs",
+      "witness_preparation": "upfront",
+      "max_propagated_scale": 0,
+      "allow_boundary_rescale": true,
+      "preparation_workers": 1,
+      "preparation_max_pending": 8,
+      "preparation_dispatch": "batch",
+      "preparation_cache_enabled": true,
+      "rayon_threads": 32
+    },
+    "node": {
+      "node_id": "local-node",
+      "runs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/requests",
+      "logs_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/logs",
+      "job_poll_interval_sec": 0,
+      "resource_sampling_interval_sec": 5.0,
+      "max_concurrent_jobs": 2,
+      "stage_admission": {
+        "enabled": false,
+        "memory_safety_reserve_gb": 8.0,
+        "history_percentile": 0.9,
+        "mode": "stage"
+      },
+      "runtime_state_dir": "/home/ubuntu/zkinfer/storage/node/runtime",
+      "rayon_threads": 16,
+      "key_representation": "full",
+      "evict_pk_page_cache": true
+    },
+    "request_store": {
+      "backend": "s3",
+      "root_dir": "storage/requests/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c",
+      "s3_bucket": "zkinfer",
+      "s3_prefix": "storage/requests/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c"
+    },
+    "setup_store": {
+      "enabled": true,
+      "backend": "s3",
+      "root_dir": "storage/cache",
+      "s3_bucket": "zkinfer",
+      "s3_prefix": "storage/cache",
+      "resource_profiles_enabled": false,
+      "resource_profiles_root_dir": "storage/cache",
+      "resource_profiles_update_history": false,
+      "local_cache_path": "/home/ubuntu/zkinfer/storage/cache",
+      "persist_downloads": false
+    },
+    "jobs": {
+      "scheduling_policy": "fifo",
+      "max_retries": 1
+    },
+    "heartbeat": {
+      "interval_sec": 15,
+      "timeout_sec": 60
+    },
+    "state_store": {
+      "enabled": true,
+      "db_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-01_20-52-15_resnet20_cifar100_p1_c2_fifo_r4_warm_1_9351904c/.runtime/coordinator_state.sqlite3"
+    },
+    "verification": {
+      "enabled": false,
+      "srs_dir": "/home/ubuntu/zkinfer/srs",
+      "require_split_chain": false,
+      "write_request_manifest": true,
+      "trusted_vk_manifest": null
+    }
+  },
+  "rayon_num_threads_env": "32"
+}

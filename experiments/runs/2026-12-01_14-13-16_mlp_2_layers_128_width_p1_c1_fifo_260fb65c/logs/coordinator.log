@@ -1,0 +1,64 @@
+2026-12-01 14:14:16,570 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+2026-12-01 14:14:16,626 [INFO] coordinator: Coordinator gRPC server running at 0.0.0.0:50051
+2026-12-01 14:14:18,368 [INFO] coordinator: Node prover-1 | ready to accept jobs
+2026-12-01 14:14:20,692 [INFO] coordinator: Node prover-4 | ready to accept jobs
+2026-12-01 14:14:31,152 [INFO] coordinator: Node prover-3 | ready to accept jobs
+2026-12-01 14:14:31,163 [INFO] coordinator: Node prover-2 | ready to accept jobs
+2026-12-01 14:14:31,391 [INFO] coordinator: Request req_487fbce554f3 | preparing model
+2026-12-01 14:14:32,299 [INFO] coordinator: Request req_487fbce554f3 | planned 5 proof jobs
+2026-12-01 14:14:32,359 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | sub_model_1
+2026-12-01 14:14:32,861 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+2026-12-01 14:14:36,927 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 4.11s; compiling circuit
+2026-12-01 14:14:36,978 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | circuit cache miss | calibration 4.11s | compilation 0.01s
+2026-12-01 14:14:36,978 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | generating witness
+2026-12-01 14:14:37,079 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | witness ready | 0.11s | logrows=16
+2026-12-01 14:14:37,881 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_1 | Circuit cache miss
+2026-12-01 14:14:37,996 [INFO] coordinator: Request req_487fbce554f3 | job ready 1/5 | sub_model_1_a5842dcd
+2026-12-01 14:14:37,997 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | sub_model_2
+2026-12-01 14:14:38,009 [INFO] coordinator: Assigned job sub_model_1_a5842dcd to prover-4 | request=req_487fbce554f3
+2026-12-01 14:14:38,348 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+2026-12-01 14:14:39,903 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.51s; compiling circuit
+2026-12-01 14:14:39,903 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | circuit cache miss | calibration 1.51s | compilation 0.00s
+2026-12-01 14:14:39,904 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | generating witness
+2026-12-01 14:14:39,904 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | witness ready | 0.04s | logrows=15
+2026-12-01 14:14:40,556 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_2 | Circuit cache miss
+2026-12-01 14:14:40,671 [INFO] coordinator: Request req_487fbce554f3 | job ready 2/5 | sub_model_2_a134e8dc
+2026-12-01 14:14:40,671 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | sub_model_3
+2026-12-01 14:14:40,685 [INFO] coordinator: Assigned job sub_model_2_a134e8dc to prover-1 | request=req_487fbce554f3
+2026-12-01 14:14:40,973 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+2026-12-01 14:14:43,230 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 2.28s; compiling circuit
+2026-12-01 14:14:43,230 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | circuit cache miss | calibration 2.28s | compilation 0.00s
+2026-12-01 14:14:43,231 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | generating witness
+2026-12-01 14:14:43,281 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | witness ready | 0.05s | logrows=15
+2026-12-01 14:14:43,983 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_3 | Circuit cache miss
+2026-12-01 14:14:44,111 [INFO] coordinator: Request req_487fbce554f3 | job ready 3/5 | sub_model_3_798fbea4
+2026-12-01 14:14:44,112 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | sub_model_4
+2026-12-01 14:14:44,130 [INFO] coordinator: Assigned job sub_model_3_798fbea4 to prover-3 | request=req_487fbce554f3
+2026-12-01 14:14:44,413 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.39s; compiling circuit
+2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | circuit cache miss | calibration 1.39s | compilation 0.00s
+2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | generating witness
+2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | witness ready | 0.04s | logrows=15
+2026-12-01 14:14:46,309 [INFO] coordinator: Completed job sub_model_2_a134e8dc | request=req_487fbce554f3 | progress=1/5 (20.0%) | running=2 queued=0 failed=0
+2026-12-01 14:14:46,619 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_4 | Circuit cache miss
+2026-12-01 14:14:46,749 [INFO] coordinator: Request req_487fbce554f3 | job ready 4/5 | sub_model_4_c8dc2950
+2026-12-01 14:14:46,749 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | sub_model_5
+2026-12-01 14:14:46,768 [INFO] coordinator: Assigned job sub_model_4_c8dc2950 to prover-2 | request=req_487fbce554f3
+2026-12-01 14:14:47,000 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.52s; compiling circuit
+2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | circuit cache miss | calibration 1.52s | compilation 0.00s
+2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | generating witness
+2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | witness ready | 0.03s | logrows=15
+2026-12-01 14:14:49,156 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_5 | Circuit cache miss
+2026-12-01 14:14:49,336 [INFO] coordinator: Request req_487fbce554f3 | job ready 5/5 | sub_model_5_ada15de0
+2026-12-01 14:14:49,356 [INFO] coordinator: Assigned job sub_model_5_ada15de0 to prover-1 | request=req_487fbce554f3
+2026-12-01 14:14:49,537 [INFO] coordinator: Request req_487fbce554f3 | preparation complete | 5 jobs | 18.15s
+2026-12-01 14:14:52,902 [INFO] coordinator: Completed job sub_model_1_a5842dcd | request=req_487fbce554f3 | progress=2/5 (40.0%) | running=3 queued=0 failed=0
+2026-12-01 14:14:53,823 [INFO] coordinator: Completed job sub_model_5_ada15de0 | request=req_487fbce554f3 | progress=3/5 (60.0%) | running=2 queued=0 failed=0
+2026-12-01 14:14:54,029 [INFO] coordinator: Completed job sub_model_3_798fbea4 | request=req_487fbce554f3 | progress=4/5 (80.0%) | running=1 queued=0 failed=0
+2026-12-01 14:14:54,790 [INFO] coordinator: Completed job sub_model_4_c8dc2950 | request=req_487fbce554f3 | progress=5/5 (100.0%) | running=0 queued=0 failed=0
+2026-12-01 14:14:54,812 [INFO] coordinator: Request req_487fbce554f3 | verifying 5 proofs
+2026-12-01 14:14:55,619 [INFO] coordinator: Request req_487fbce554f3 | verification failed | 0.81s
+2026-12-01 14:14:55,620 [ERROR] coordinator: Request req_487fbce554f3 failed verification.
+2026-12-01 14:14:57,263 [INFO] coordinator: Shutdown requested; stopping coordinator
+2026-12-01 14:14:57,265 [INFO] coordinator: Coordinator stopped successfully

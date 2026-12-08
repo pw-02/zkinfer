@@ -1,0 +1,141 @@
+2026-12-01 14:13:16,404 [INFO] Synchronizing prover-1 to commit 109672581553
+2026-12-01 14:13:18,127 [INFO] Synchronizing prover-2 to commit 109672581553
+2026-12-01 14:13:51,451 [INFO] Synchronizing prover-3 to commit 109672581553
+2026-12-01 14:14:05,392 [INFO] Synchronizing prover-4 to commit 109672581553
+2026-12-01 14:14:15,829 [INFO] Starting coordinator: /home/ubuntu/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=0.0.0.0 coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c/requests coordinator.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c/logs coordinator.state_db_path=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c/requests node.logs_dir=/home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=streaming preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=8 scheduling.history_percentile=0.9 resources.coordinator_threads=null resources.prover_threads=null proving.key_representation=compact proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=5 verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=s3 storage.s3_bucket=zkinfer storage.s3_prefix="" storage.request_path=storage/requests/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-01 14:14:16,570 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-01 14:14:16,626 [INFO] coordinator: Coordinator gRPC server running at 0.0.0.0:50051
+2026-12-01 14:14:16,836 [INFO] Waiting for 4 prover nodes to become ready
+2026-12-01 14:14:16,837 [INFO] Provers ready: 0/4
+[prover-4] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c
+[prover-1] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c
+[prover-2] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c
+[prover-3] Run directory: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c
+[prover-1] 2026-12-01 14:14:18,330 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-1] 2026-12-01 14:14:18,353 [INFO] node-supervisor: Node prover-1 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 14:14:18,368 [INFO] coordinator: Node prover-1 | ready to accept jobs
+2026-12-01 14:14:18,590 [INFO] Prover prover-1 | ready
+2026-12-01 14:14:18,590 [INFO] Provers ready: 1/4
+[prover-4] 2026-12-01 14:14:20,246 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-4] 2026-12-01 14:14:20,303 [INFO] node-supervisor: Node prover-4 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 14:14:20,692 [INFO] coordinator: Node prover-4 | ready to accept jobs
+2026-12-01 14:14:20,843 [INFO] Prover prover-4 | ready
+2026-12-01 14:14:20,843 [INFO] Provers ready: 2/4
+[prover-2] 2026-12-01 14:14:30,793 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-3] 2026-12-01 14:14:30,799 [INFO] node-supervisor: Starting NodeSupervisor...
+[prover-3] 2026-12-01 14:14:30,951 [INFO] node-supervisor: Node prover-3 connected to coordinator at 172.31.70.176:50051
+[prover-2] 2026-12-01 14:14:30,957 [INFO] node-supervisor: Node prover-2 connected to coordinator at 172.31.70.176:50051
+[coordinator] 2026-12-01 14:14:31,152 [INFO] coordinator: Node prover-3 | ready to accept jobs
+[coordinator] 2026-12-01 14:14:31,163 [INFO] coordinator: Node prover-2 | ready to accept jobs
+2026-12-01 14:14:31,357 [INFO] Prover prover-2 | ready
+2026-12-01 14:14:31,357 [INFO] Prover prover-3 | ready
+2026-12-01 14:14:31,357 [INFO] Provers ready: 4/4
+2026-12-01 14:14:31,357 [INFO] All 4 prover nodes ready | submitting workload
+[coordinator] 2026-12-01 14:14:31,391 [INFO] coordinator: Request req_487fbce554f3 | preparing model
+[coordinator] 2026-12-01 14:14:32,299 [INFO] coordinator: Request req_487fbce554f3 | planned 5 proof jobs
+[coordinator] 2026-12-01 14:14:32,359 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | sub_model_1
+[coordinator] 2026-12-01 14:14:32,861 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+[coordinator] 2026-12-01 14:14:36,927 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 4.11s; compiling circuit
+[coordinator] 2026-12-01 14:14:36,978 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | circuit cache miss | calibration 4.11s | compilation 0.01s
+[coordinator] 2026-12-01 14:14:36,978 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | generating witness
+[coordinator] 2026-12-01 14:14:37,079 [INFO] coordinator: Request req_487fbce554f3 | Partition 1/5 | witness ready | 0.11s | logrows=16
+[coordinator] 2026-12-01 14:14:37,881 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_1 | Circuit cache miss
+[coordinator] 2026-12-01 14:14:37,996 [INFO] coordinator: Request req_487fbce554f3 | job ready 1/5 | sub_model_1_a5842dcd
+[coordinator] 2026-12-01 14:14:37,997 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | sub_model_2
+[coordinator] 2026-12-01 14:14:38,009 [INFO] coordinator: Assigned job sub_model_1_a5842dcd to prover-4 | request=req_487fbce554f3
+[prover-4] 2026-12-01 14:14:38,010 [INFO] node-supervisor: Accepted job sub_model_1_a5842dcd | predicted peak memory=unknown
+[coordinator] 2026-12-01 14:14:38,348 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+[prover-4] 2026-12-01 14:14:39,070 [INFO] node-supervisor: Job sub_model_1_a5842dcd | Key cache miss | compact
+[prover-4] 2026-12-01 14:14:39,553 [INFO] node-supervisor: Job sub_model_1_a5842dcd | Preparing SRS | logrows=16
+[coordinator] 2026-12-01 14:14:39,903 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.51s; compiling circuit
+[coordinator] 2026-12-01 14:14:39,903 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | circuit cache miss | calibration 1.51s | compilation 0.00s
+[coordinator] 2026-12-01 14:14:39,904 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | generating witness
+[coordinator] 2026-12-01 14:14:39,904 [INFO] coordinator: Request req_487fbce554f3 | Partition 2/5 | witness ready | 0.04s | logrows=15
+[coordinator] 2026-12-01 14:14:40,556 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_2 | Circuit cache miss
+[coordinator] 2026-12-01 14:14:40,671 [INFO] coordinator: Request req_487fbce554f3 | job ready 2/5 | sub_model_2_a134e8dc
+[coordinator] 2026-12-01 14:14:40,671 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | sub_model_3
+[coordinator] 2026-12-01 14:14:40,685 [INFO] coordinator: Assigned job sub_model_2_a134e8dc to prover-1 | request=req_487fbce554f3
+[prover-1] 2026-12-01 14:14:40,685 [INFO] node-supervisor: Accepted job sub_model_2_a134e8dc | predicted peak memory=unknown
+[coordinator] 2026-12-01 14:14:40,973 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+[prover-1] 2026-12-01 14:14:41,195 [INFO] node-supervisor: Job sub_model_2_a134e8dc | Key cache miss | compact
+[prover-1] 2026-12-01 14:14:41,568 [INFO] node-supervisor: Job sub_model_2_a134e8dc | Preparing SRS | logrows=15
+[prover-4] 2026-12-01 14:14:41,915 [INFO] node-supervisor: Job sub_model_1_a5842dcd | Generating PK/VK
+[prover-1] 2026-12-01 14:14:42,496 [INFO] node-supervisor: Job sub_model_2_a134e8dc | Generating PK/VK
+[coordinator] 2026-12-01 14:14:43,230 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 2.28s; compiling circuit
+[coordinator] 2026-12-01 14:14:43,230 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | circuit cache miss | calibration 2.28s | compilation 0.00s
+[coordinator] 2026-12-01 14:14:43,231 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | generating witness
+[coordinator] 2026-12-01 14:14:43,281 [INFO] coordinator: Request req_487fbce554f3 | Partition 3/5 | witness ready | 0.05s | logrows=15
+[prover-1] 2026-12-01 14:14:43,489 [INFO] node-supervisor: Job sub_model_2_a134e8dc | Generating proof
+[coordinator] 2026-12-01 14:14:43,983 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_3 | Circuit cache miss
+[coordinator] 2026-12-01 14:14:44,111 [INFO] coordinator: Request req_487fbce554f3 | job ready 3/5 | sub_model_3_798fbea4
+[coordinator] 2026-12-01 14:14:44,112 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | sub_model_4
+[coordinator] 2026-12-01 14:14:44,130 [INFO] coordinator: Assigned job sub_model_3_798fbea4 to prover-3 | request=req_487fbce554f3
+[prover-3] 2026-12-01 14:14:44,131 [INFO] node-supervisor: Accepted job sub_model_3_798fbea4 | predicted peak memory=unknown
+[coordinator] 2026-12-01 14:14:44,413 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+[prover-1] 2026-12-01 14:14:45,669 [INFO] node-supervisor: Job sub_model_2_a134e8dc | proof ready | key stage 0.99s | proving 1.53s | total 4.47s
+[prover-4] 2026-12-01 14:14:45,764 [INFO] node-supervisor: Job sub_model_1_a5842dcd | Generating proof
+[coordinator] 2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.39s; compiling circuit
+[coordinator] 2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | circuit cache miss | calibration 1.39s | compilation 0.00s
+[coordinator] 2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | generating witness
+[coordinator] 2026-12-01 14:14:45,817 [INFO] coordinator: Request req_487fbce554f3 | Partition 4/5 | witness ready | 0.04s | logrows=15
+[prover-1] 2026-12-01 14:14:46,289 [INFO] node-supervisor: Key cache | job=sub_model_2_a134e8dc | bytes saved=21105340
+[coordinator] 2026-12-01 14:14:46,309 [INFO] coordinator: Completed job sub_model_2_a134e8dc | request=req_487fbce554f3 | progress=1/5 (20.0%) | running=2 queued=0 failed=0
+[prover-1] 2026-12-01 14:14:46,311 [INFO] node-supervisor: Reported job sub_model_2_a134e8dc: COMPLETED
+[coordinator] 2026-12-01 14:14:46,619 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_4 | Circuit cache miss
+[coordinator] 2026-12-01 14:14:46,749 [INFO] coordinator: Request req_487fbce554f3 | job ready 4/5 | sub_model_4_c8dc2950
+[coordinator] 2026-12-01 14:14:46,749 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | sub_model_5
+[prover-3] 2026-12-01 14:14:46,764 [INFO] node-supervisor: Job sub_model_3_798fbea4 | Key cache miss | compact
+[coordinator] 2026-12-01 14:14:46,768 [INFO] coordinator: Assigned job sub_model_4_c8dc2950 to prover-2 | request=req_487fbce554f3
+[prover-2] 2026-12-01 14:14:46,769 [INFO] node-supervisor: Accepted job sub_model_4_c8dc2950 | predicted peak memory=unknown
+[coordinator] 2026-12-01 14:14:47,000 [INFO] coordinator: Request req_487fbce554f3 | Calibrating circuit
+[prover-3] 2026-12-01 14:14:47,171 [INFO] node-supervisor: Job sub_model_3_798fbea4 | Preparing SRS | logrows=15
+[prover-2] 2026-12-01 14:14:48,015 [INFO] node-supervisor: Job sub_model_4_c8dc2950 | Key cache miss | compact
+[prover-3] 2026-12-01 14:14:48,248 [INFO] node-supervisor: Job sub_model_3_798fbea4 | Generating PK/VK
+[prover-2] 2026-12-01 14:14:48,411 [INFO] node-supervisor: Job sub_model_4_c8dc2950 | Preparing SRS | logrows=15
+[coordinator] 2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Calibration complete | 1.52s; compiling circuit
+[coordinator] 2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | circuit cache miss | calibration 1.52s | compilation 0.00s
+[coordinator] 2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | generating witness
+[coordinator] 2026-12-01 14:14:48,554 [INFO] coordinator: Request req_487fbce554f3 | Partition 5/5 | witness ready | 0.03s | logrows=15
+[coordinator] 2026-12-01 14:14:49,156 [INFO] coordinator: Request req_487fbce554f3 | Partition sub_model_5 | Circuit cache miss
+[coordinator] 2026-12-01 14:14:49,336 [INFO] coordinator: Request req_487fbce554f3 | job ready 5/5 | sub_model_5_ada15de0
+[coordinator] 2026-12-01 14:14:49,356 [INFO] coordinator: Assigned job sub_model_5_ada15de0 to prover-1 | request=req_487fbce554f3
+[prover-1] 2026-12-01 14:14:49,357 [INFO] node-supervisor: Accepted job sub_model_5_ada15de0 | predicted peak memory=unknown
+[prover-2] 2026-12-01 14:14:49,516 [INFO] node-supervisor: Job sub_model_4_c8dc2950 | Generating PK/VK
+[coordinator] 2026-12-01 14:14:49,537 [INFO] coordinator: Request req_487fbce554f3 | preparation complete | 5 jobs | 18.15s
+[prover-1] 2026-12-01 14:14:49,882 [INFO] node-supervisor: Job sub_model_5_ada15de0 | Key cache miss | compact
+[prover-3] 2026-12-01 14:14:49,972 [INFO] node-supervisor: Job sub_model_3_798fbea4 | Generating proof
+[prover-1] 2026-12-01 14:14:50,268 [INFO] node-supervisor: Job sub_model_5_ada15de0 | Generating PK/VK
+[prover-2] 2026-12-01 14:14:50,896 [INFO] node-supervisor: Job sub_model_4_c8dc2950 | Generating proof
+[prover-1] 2026-12-01 14:14:51,135 [INFO] node-supervisor: Job sub_model_5_ada15de0 | Generating proof
+[prover-4] 2026-12-01 14:14:52,137 [INFO] node-supervisor: Job sub_model_1_a5842dcd | proof ready | key stage 3.85s | proving 5.68s | total 13.07s
+[prover-4] 2026-12-01 14:14:52,882 [INFO] node-supervisor: Key cache | job=sub_model_1_a5842dcd | bytes saved=42207932
+[coordinator] 2026-12-01 14:14:52,902 [INFO] coordinator: Completed job sub_model_1_a5842dcd | request=req_487fbce554f3 | progress=2/5 (40.0%) | running=3 queued=0 failed=0
+[prover-4] 2026-12-01 14:14:52,903 [INFO] node-supervisor: Reported job sub_model_1_a5842dcd: COMPLETED
+[prover-1] 2026-12-01 14:14:53,138 [INFO] node-supervisor: Job sub_model_5_ada15de0 | proof ready | key stage 0.87s | proving 1.43s | total 3.26s
+[prover-3] 2026-12-01 14:14:53,359 [INFO] node-supervisor: Job sub_model_3_798fbea4 | proof ready | key stage 1.72s | proving 2.77s | total 6.59s
+[prover-1] 2026-12-01 14:14:53,803 [INFO] node-supervisor: Key cache | job=sub_model_5_ada15de0 | bytes saved=21105340
+[coordinator] 2026-12-01 14:14:53,823 [INFO] coordinator: Completed job sub_model_5_ada15de0 | request=req_487fbce554f3 | progress=3/5 (60.0%) | running=2 queued=0 failed=0
+[prover-1] 2026-12-01 14:14:53,824 [INFO] node-supervisor: Reported job sub_model_5_ada15de0: COMPLETED
+[prover-3] 2026-12-01 14:14:54,009 [INFO] node-supervisor: Key cache | job=sub_model_3_798fbea4 | bytes saved=21105340
+[coordinator] 2026-12-01 14:14:54,029 [INFO] coordinator: Completed job sub_model_3_798fbea4 | request=req_487fbce554f3 | progress=4/5 (80.0%) | running=1 queued=0 failed=0
+[prover-3] 2026-12-01 14:14:54,031 [INFO] node-supervisor: Reported job sub_model_3_798fbea4: COMPLETED
+[prover-2] 2026-12-01 14:14:54,103 [INFO] node-supervisor: Job sub_model_4_c8dc2950 | proof ready | key stage 1.38s | proving 2.60s | total 6.09s
+[prover-2] 2026-12-01 14:14:54,770 [INFO] node-supervisor: Key cache | job=sub_model_4_c8dc2950 | bytes saved=21105340
+[coordinator] 2026-12-01 14:14:54,790 [INFO] coordinator: Completed job sub_model_4_c8dc2950 | request=req_487fbce554f3 | progress=5/5 (100.0%) | running=0 queued=0 failed=0
+[coordinator] 2026-12-01 14:14:54,812 [INFO] coordinator: Request req_487fbce554f3 | verifying 5 proofs
+[prover-2] 2026-12-01 14:14:54,813 [INFO] node-supervisor: Reported job sub_model_4_c8dc2950: COMPLETED
+[coordinator] 2026-12-01 14:14:55,619 [INFO] coordinator: Request req_487fbce554f3 | verification failed | 0.81s
+[coordinator] 2026-12-01 14:14:55,620 [ERROR] coordinator: Request req_487fbce554f3 failed verification.
+[prover-4] 2026-12-01 14:14:56,408 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-4] 2026-12-01 14:14:56,410 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-3] 2026-12-01 14:14:56,622 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-3] 2026-12-01 14:14:56,624 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-2] 2026-12-01 14:14:56,836 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-2] 2026-12-01 14:14:56,837 [INFO] node-supervisor: Node supervisor stopped successfully
+[prover-1] 2026-12-01 14:14:57,050 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[prover-1] 2026-12-01 14:14:57,050 [INFO] node-supervisor: Node supervisor stopped successfully
+2026-12-01 14:14:57,263 [INFO] Stopping coordinator
+[coordinator] 2026-12-01 14:14:57,263 [INFO] coordinator: Shutdown requested; stopping coordinator
+[coordinator] 2026-12-01 14:14:57,265 [INFO] coordinator: Coordinator stopped successfully
+2026-12-01 14:14:57,427 [INFO] coordinator exited successfully
+2026-12-01 14:14:58,728 [WARNING] Retaining diagnostic S3 and local storage: /home/ubuntu/zkinfer/experiments/runs/2026-12-01_14-13-16_mlp_2_layers_128_width_p1_c1_fifo_260fb65c
