@@ -1,0 +1,35 @@
+2026-12-07 14:38:13,574 [INFO] prover-process-sub_model_61_64936c9f: Prover runtime | pid=1161700 | python=/home/pwatters/project/miniconda3/envs/zk/bin/python | ezkl=/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/site-packages/ezkl/__init__.py | ENABLE_ICICLE_GPU=unset | CUDA_VISIBLE_DEVICES=unset
+2026-12-07 14:38:13,577 [INFO] prover-process-sub_model_61_64936c9f: Using existing SRS: /data/shared/pwatters/project/zkinfer/srs/kzg19.srs size=64.00 MB
+2026-12-07 14:38:13,578 [INFO] prover-process-sub_model_61_64936c9f: PROGRESS: Key cache hit; reusing PK/VK
+2026-12-07 14:38:13,578 [INFO] prover-process-sub_model_61_64936c9f: PROGRESS: Generating proof
+2026-12-07 14:38:13,908 [INFO] prover-process-sub_model_61_64936c9f: PK page-cache eviction advised: before=None after=None file=2215642891 bytes
+2026-12-07 14:38:13,939 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-12-07 14:38:13,942 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-12-07 14:38:16,244 [INFO] ezkl.pfsys: loaded proving key in 2.277390643s
+2026-12-07 14:38:16,317 [INFO] ezkl.pfsys: proof started...
+2026-12-07 14:38:16,551 [INFO] ezkl.graph.model: model layout...
+2026-12-07 14:38:16,551 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-12-07 14:38:16,551 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 309, in <module>
+    main()
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 296, in main
+    run(
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 253, in run
+    row = process_row(
+          ^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 180, in process_row
+    for proc in _process_tree(process, include_children, excluded_pids):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 155, in _process_tree
+    processes.extend(process.children(recursive=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/site-packages/psutil/__init__.py", line 978, in children
+    ppid_map = _ppid_map()
+               ^^^^^^^^^^^
+  File "/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/site-packages/psutil/_pslinux.py", line 1578, in ppid_map
+    dset = data[rpar + 2 :].split()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

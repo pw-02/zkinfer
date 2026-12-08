@@ -1,0 +1,52 @@
+2026-12-07 14:38:19,276 [INFO] prover-process-sub_model_9_99e2571c: Prover runtime | pid=1162184 | python=/home/pwatters/project/miniconda3/envs/zk/bin/python | ezkl=/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/site-packages/ezkl/__init__.py | ENABLE_ICICLE_GPU=unset | CUDA_VISIBLE_DEVICES=unset
+2026-12-07 14:38:19,279 [INFO] prover-process-sub_model_9_99e2571c: Using existing SRS: /data/shared/pwatters/project/zkinfer/srs/kzg17.srs size=16.00 MB
+2026-12-07 14:38:19,280 [INFO] prover-process-sub_model_9_99e2571c: PROGRESS: Key cache hit; reusing PK/VK
+2026-12-07 14:38:19,281 [INFO] prover-process-sub_model_9_99e2571c: PROGRESS: Generating proof
+2026-12-07 14:38:19,422 [INFO] prover-process-sub_model_9_99e2571c: PK page-cache eviction advised: before=None after=None file=1082854979 bytes
+2026-12-07 14:38:19,431 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-12-07 14:38:19,432 [WARNING] ezkl: Artifact version is 0.0.0, skipping version check
+2026-12-07 14:38:20,517 [INFO] ezkl.pfsys: loaded proving key in 1.079175478s
+2026-12-07 14:38:20,533 [INFO] ezkl.pfsys: proof started...
+2026-12-07 14:38:20,598 [INFO] ezkl.graph.model: model layout...
+2026-12-07 14:38:20,598 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-12-07 14:38:20,598 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 309, in <module>
+    main()
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 296, in main
+    run(
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/profiling/resource_logger.py", line 268, in run
+    time.sleep(interval)
+KeyboardInterrupt
+2026-12-07 14:38:21,852 [INFO] ezkl.circuit.table: Generating range check rangecheck_-1_1 without cache
+2026-12-07 14:38:21,852 [INFO] ezkl.circuit.table: Generating range check rangecheck_0_16383 without cache
+2026-12-07 14:38:29,550 [INFO] ezkl.pfsys: proof took 9.17
+2026-12-07 14:38:29,607 [ERROR] prover-process-sub_model_9_99e2571c: Prover process failed
+Traceback (most recent call last):
+  File "/home/pwatters/project/miniconda3/envs/zk/lib/python3.11/logging/__init__.py", line 1734, in isEnabledFor
+    def isEnabledFor(self, level):
+    
+KeyboardInterrupt
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/runtime/node/prover_process.py", line 105, in run_task
+    result = ProverTaskRunner(logger=logger).run(task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/runtime/node/prover_task.py", line 269, in run
+    result = self._run_admitted(task, resource_usage_file, proof_stages, job_info)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/runtime/node/prover_task.py", line 306, in _run_admitted
+    ezkl_metrics, settings = proof_stages.run_all(setup_only=False)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/backends/ezkl/ezkl_prover.py", line 533, in run_all
+    self.compute_proof()
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/runtime/node/prover_task.py", line 223, in compute_proof
+    return super().compute_proof()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/shared/pwatters/project/zkinfer/zkinfer/backends/ezkl/ezkl_prover.py", line 472, in compute_proof
+    self.ezkl.prove(
+SystemError: <built-in function prove> returned a result with an exception set

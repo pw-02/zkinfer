@@ -1,0 +1,862 @@
+Run directory: experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910
+2026-12-07 16:04:14,768 [INFO] Starting coordinator: /home/pwatters/project/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/requests coordinator.logs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/logs coordinator.state_db_path=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/requests node.logs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=8 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=8 resources.prover_cpu_budget=64 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-07 16:04:15,337 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-07 16:04:15,439 [INFO] coordinator: Coordinator gRPC server running at localhost:50051
+2026-12-07 16:04:15,772 [INFO] Starting local-node: /home/pwatters/project/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.node.supervisor coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/requests coordinator.logs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/logs coordinator.state_db_path=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/requests node.logs_dir=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=8 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=8 resources.prover_cpu_budget=64 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[local-node] 2026-12-07 16:04:16,292 [INFO] node-supervisor: Starting NodeSupervisor...
+[local-node] 2026-12-07 16:04:16,332 [INFO] node-supervisor: Node local-node connected to coordinator at localhost:50051
+[coordinator] 2026-12-07 16:04:16,340 [INFO] coordinator: Node local-node | ready to accept jobs
+[coordinator] 2026-12-07 16:04:16,791 [INFO] coordinator: Request req_f759c0c12294 | preparing model
+Submitted request: req_f759c0c12294
+Request req_f759c0c12294 | preparing | completed=0/0 | running=0 | failed=0
+[coordinator] 2026-12-07 16:04:17,347 [INFO] coordinator: Request req_f759c0c12294 | planned 52 proof jobs
+[coordinator] 2026-12-07 16:04:17,397 [INFO] coordinator: Request req_f759c0c12294 | Partition 1/52 | sub_model_1
+[coordinator] 2026-12-07 16:04:17,398 [INFO] coordinator: Request req_f759c0c12294 | Partition 1/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:17,398 [INFO] coordinator: Request req_f759c0c12294 | Partition 1/52 | generating witness
+[coordinator] 2026-12-07 16:04:17,951 [INFO] coordinator: Request req_f759c0c12294 | Partition 1/52 | witness ready | 0.49s | logrows=19
+[coordinator] 2026-12-07 16:04:17,951 [INFO] coordinator: Request req_f759c0c12294 | Partition 2/52 | sub_model_2
+[coordinator] 2026-12-07 16:04:17,951 [INFO] coordinator: Request req_f759c0c12294 | Partition 2/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:17,952 [INFO] coordinator: Request req_f759c0c12294 | Partition 2/52 | generating witness
+[coordinator] 2026-12-07 16:04:18,605 [INFO] coordinator: Request req_f759c0c12294 | Partition 2/52 | witness ready | 0.58s | logrows=19
+[coordinator] 2026-12-07 16:04:18,606 [INFO] coordinator: Request req_f759c0c12294 | Partition 3/52 | sub_model_3
+[coordinator] 2026-12-07 16:04:18,606 [INFO] coordinator: Request req_f759c0c12294 | Partition 3/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:18,606 [INFO] coordinator: Request req_f759c0c12294 | Partition 3/52 | generating witness
+[coordinator] 2026-12-07 16:04:19,611 [INFO] coordinator: Request req_f759c0c12294 | Partition 3/52 | witness ready | 0.97s | logrows=21
+[coordinator] 2026-12-07 16:04:19,612 [INFO] coordinator: Request req_f759c0c12294 | Partition 4/52 | sub_model_4
+[coordinator] 2026-12-07 16:04:19,612 [INFO] coordinator: Request req_f759c0c12294 | Partition 4/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:19,662 [INFO] coordinator: Request req_f759c0c12294 | Partition 4/52 | generating witness
+[coordinator] 2026-12-07 16:04:20,215 [INFO] coordinator: Request req_f759c0c12294 | Partition 4/52 | witness ready | 0.51s | logrows=19
+[coordinator] 2026-12-07 16:04:20,215 [INFO] coordinator: Request req_f759c0c12294 | Partition 5/52 | sub_model_5
+[coordinator] 2026-12-07 16:04:20,215 [INFO] coordinator: Request req_f759c0c12294 | Partition 5/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:20,215 [INFO] coordinator: Request req_f759c0c12294 | Partition 5/52 | generating witness
+[coordinator] 2026-12-07 16:04:21,320 [INFO] coordinator: Request req_f759c0c12294 | Partition 5/52 | witness ready | 1.08s | logrows=21
+[coordinator] 2026-12-07 16:04:21,320 [INFO] coordinator: Request req_f759c0c12294 | Partition 6/52 | sub_model_6
+[coordinator] 2026-12-07 16:04:21,370 [INFO] coordinator: Request req_f759c0c12294 | Partition 6/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:21,421 [INFO] coordinator: Request req_f759c0c12294 | Partition 6/52 | generating witness
+[coordinator] 2026-12-07 16:04:22,023 [INFO] coordinator: Request req_f759c0c12294 | Partition 6/52 | witness ready | 0.57s | logrows=19
+[coordinator] 2026-12-07 16:04:22,023 [INFO] coordinator: Request req_f759c0c12294 | Partition 7/52 | sub_model_7
+[coordinator] 2026-12-07 16:04:22,024 [INFO] coordinator: Request req_f759c0c12294 | Partition 7/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:22,024 [INFO] coordinator: Request req_f759c0c12294 | Partition 7/52 | generating witness
+[coordinator] 2026-12-07 16:04:22,526 [INFO] coordinator: Request req_f759c0c12294 | Partition 7/52 | witness ready | 0.46s | logrows=19
+[coordinator] 2026-12-07 16:04:22,526 [INFO] coordinator: Request req_f759c0c12294 | Partition 8/52 | sub_model_8
+[coordinator] 2026-12-07 16:04:22,526 [INFO] coordinator: Request req_f759c0c12294 | Partition 8/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:22,577 [INFO] coordinator: Request req_f759c0c12294 | Partition 8/52 | generating witness
+[coordinator] 2026-12-07 16:04:23,732 [INFO] coordinator: Request req_f759c0c12294 | Partition 8/52 | witness ready | 1.14s | logrows=21
+[coordinator] 2026-12-07 16:04:23,732 [INFO] coordinator: Request req_f759c0c12294 | Partition 9/52 | sub_model_9
+[coordinator] 2026-12-07 16:04:23,732 [INFO] coordinator: Request req_f759c0c12294 | Partition 9/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:23,782 [INFO] coordinator: Request req_f759c0c12294 | Partition 9/52 | generating witness
+[coordinator] 2026-12-07 16:04:24,285 [INFO] coordinator: Request req_f759c0c12294 | Partition 9/52 | witness ready | 0.47s | logrows=19
+[coordinator] 2026-12-07 16:04:24,285 [INFO] coordinator: Request req_f759c0c12294 | Partition 10/52 | sub_model_10
+[coordinator] 2026-12-07 16:04:24,286 [INFO] coordinator: Request req_f759c0c12294 | Partition 10/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:24,286 [INFO] coordinator: Request req_f759c0c12294 | Partition 10/52 | generating witness
+[coordinator] 2026-12-07 16:04:25,492 [INFO] coordinator: Request req_f759c0c12294 | Partition 10/52 | witness ready | 1.17s | logrows=21
+[coordinator] 2026-12-07 16:04:25,492 [INFO] coordinator: Request req_f759c0c12294 | Partition 11/52 | sub_model_11
+[coordinator] 2026-12-07 16:04:25,543 [INFO] coordinator: Request req_f759c0c12294 | Partition 11/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:25,543 [INFO] coordinator: Request req_f759c0c12294 | Partition 11/52 | generating witness
+[coordinator] 2026-12-07 16:04:26,146 [INFO] coordinator: Request req_f759c0c12294 | Partition 11/52 | witness ready | 0.56s | logrows=19
+[coordinator] 2026-12-07 16:04:26,147 [INFO] coordinator: Request req_f759c0c12294 | Partition 12/52 | sub_model_12
+[coordinator] 2026-12-07 16:04:26,198 [INFO] coordinator: Request req_f759c0c12294 | Partition 12/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:26,198 [INFO] coordinator: Request req_f759c0c12294 | Partition 12/52 | generating witness
+[coordinator] 2026-12-07 16:04:26,701 [INFO] coordinator: Request req_f759c0c12294 | Partition 12/52 | witness ready | 0.47s | logrows=19
+[coordinator] 2026-12-07 16:04:26,701 [INFO] coordinator: Request req_f759c0c12294 | Partition 13/52 | sub_model_13
+[coordinator] 2026-12-07 16:04:26,702 [INFO] coordinator: Request req_f759c0c12294 | Partition 13/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:26,752 [INFO] coordinator: Request req_f759c0c12294 | Partition 13/52 | generating witness
+[coordinator] 2026-12-07 16:04:27,907 [INFO] coordinator: Request req_f759c0c12294 | Partition 13/52 | witness ready | 1.16s | logrows=21
+[coordinator] 2026-12-07 16:04:27,908 [INFO] coordinator: Request req_f759c0c12294 | Partition 14/52 | sub_model_14
+[coordinator] 2026-12-07 16:04:27,958 [INFO] coordinator: Request req_f759c0c12294 | Partition 14/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:27,959 [INFO] coordinator: Request req_f759c0c12294 | Partition 14/52 | generating witness
+[coordinator] 2026-12-07 16:04:28,462 [INFO] coordinator: Request req_f759c0c12294 | Partition 14/52 | witness ready | 0.49s | logrows=19
+[coordinator] 2026-12-07 16:04:28,462 [INFO] coordinator: Request req_f759c0c12294 | Partition 15/52 | sub_model_15
+[coordinator] 2026-12-07 16:04:28,513 [INFO] coordinator: Request req_f759c0c12294 | Partition 15/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:28,563 [INFO] coordinator: Request req_f759c0c12294 | Partition 15/52 | generating witness
+[coordinator] 2026-12-07 16:04:29,770 [INFO] coordinator: Request req_f759c0c12294 | Partition 15/52 | witness ready | 1.18s | logrows=21
+[coordinator] 2026-12-07 16:04:29,771 [INFO] coordinator: Request req_f759c0c12294 | Partition 16/52 | sub_model_16
+[coordinator] 2026-12-07 16:04:29,771 [INFO] coordinator: Request req_f759c0c12294 | Partition 16/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:29,822 [INFO] coordinator: Request req_f759c0c12294 | Partition 16/52 | generating witness
+[coordinator] 2026-12-07 16:04:30,425 [INFO] coordinator: Request req_f759c0c12294 | Partition 16/52 | witness ready | 0.57s | logrows=19
+[coordinator] 2026-12-07 16:04:30,426 [INFO] coordinator: Request req_f759c0c12294 | Partition 17/52 | sub_model_17
+[coordinator] 2026-12-07 16:04:30,426 [INFO] coordinator: Request req_f759c0c12294 | Partition 17/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:30,477 [INFO] coordinator: Request req_f759c0c12294 | Partition 17/52 | generating witness
+[coordinator] 2026-12-07 16:04:30,980 [INFO] coordinator: Request req_f759c0c12294 | Partition 17/52 | witness ready | 0.49s | logrows=19
+[coordinator] 2026-12-07 16:04:30,980 [INFO] coordinator: Request req_f759c0c12294 | Partition 18/52 | sub_model_18
+[coordinator] 2026-12-07 16:04:30,981 [INFO] coordinator: Request req_f759c0c12294 | Partition 18/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:31,031 [INFO] coordinator: Request req_f759c0c12294 | Partition 18/52 | generating witness
+[coordinator] 2026-12-07 16:04:31,735 [INFO] coordinator: Request req_f759c0c12294 | Partition 18/52 | witness ready | 0.69s | logrows=20
+[coordinator] 2026-12-07 16:04:31,736 [INFO] coordinator: Request req_f759c0c12294 | Partition 19/52 | sub_model_21
+[coordinator] 2026-12-07 16:04:31,736 [INFO] coordinator: Request req_f759c0c12294 | Partition 19/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:31,736 [INFO] coordinator: Request req_f759c0c12294 | Partition 19/52 | generating witness
+[coordinator] 2026-12-07 16:04:32,089 [INFO] coordinator: Request req_f759c0c12294 | Partition 19/52 | witness ready | 0.32s | logrows=18
+[coordinator] 2026-12-07 16:04:32,089 [INFO] coordinator: Request req_f759c0c12294 | Partition 20/52 | sub_model_19
+[coordinator] 2026-12-07 16:04:32,089 [INFO] coordinator: Request req_f759c0c12294 | Partition 20/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:32,090 [INFO] coordinator: Request req_f759c0c12294 | Partition 20/52 | generating witness
+[coordinator] 2026-12-07 16:04:32,391 [INFO] coordinator: Request req_f759c0c12294 | Partition 20/52 | witness ready | 0.27s | logrows=18
+[coordinator] 2026-12-07 16:04:32,392 [INFO] coordinator: Request req_f759c0c12294 | Partition 21/52 | sub_model_20
+[coordinator] 2026-12-07 16:04:32,392 [INFO] coordinator: Request req_f759c0c12294 | Partition 21/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:32,392 [INFO] coordinator: Request req_f759c0c12294 | Partition 21/52 | generating witness
+[coordinator] 2026-12-07 16:04:33,348 [INFO] coordinator: Request req_f759c0c12294 | Partition 21/52 | witness ready | 0.91s | logrows=21
+[coordinator] 2026-12-07 16:04:33,348 [INFO] coordinator: Request req_f759c0c12294 | Partition 22/52 | sub_model_22
+[coordinator] 2026-12-07 16:04:33,349 [INFO] coordinator: Request req_f759c0c12294 | Partition 22/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:33,349 [INFO] coordinator: Request req_f759c0c12294 | Partition 22/52 | generating witness
+[coordinator] 2026-12-07 16:04:33,651 [INFO] coordinator: Request req_f759c0c12294 | Partition 22/52 | witness ready | 0.27s | logrows=18
+[coordinator] 2026-12-07 16:04:33,652 [INFO] coordinator: Request req_f759c0c12294 | Partition 23/52 | sub_model_23
+[coordinator] 2026-12-07 16:04:33,652 [INFO] coordinator: Request req_f759c0c12294 | Partition 23/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:33,703 [INFO] coordinator: Request req_f759c0c12294 | Partition 23/52 | generating witness
+[coordinator] 2026-12-07 16:04:33,954 [INFO] coordinator: Request req_f759c0c12294 | Partition 23/52 | witness ready | 0.27s | logrows=18
+[coordinator] 2026-12-07 16:04:33,955 [INFO] coordinator: Request req_f759c0c12294 | Partition 24/52 | sub_model_24
+[coordinator] 2026-12-07 16:04:33,955 [INFO] coordinator: Request req_f759c0c12294 | Partition 24/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:33,955 [INFO] coordinator: Request req_f759c0c12294 | Partition 24/52 | generating witness
+[coordinator] 2026-12-07 16:04:34,911 [INFO] coordinator: Request req_f759c0c12294 | Partition 24/52 | witness ready | 0.93s | logrows=21
+[coordinator] 2026-12-07 16:04:34,912 [INFO] coordinator: Request req_f759c0c12294 | Partition 25/52 | sub_model_25
+[coordinator] 2026-12-07 16:04:34,912 [INFO] coordinator: Request req_f759c0c12294 | Partition 25/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:34,963 [INFO] coordinator: Request req_f759c0c12294 | Partition 25/52 | generating witness
+[coordinator] 2026-12-07 16:04:35,265 [INFO] coordinator: Request req_f759c0c12294 | Partition 25/52 | witness ready | 0.29s | logrows=18
+[coordinator] 2026-12-07 16:04:35,265 [INFO] coordinator: Request req_f759c0c12294 | Partition 26/52 | sub_model_26
+[coordinator] 2026-12-07 16:04:35,265 [INFO] coordinator: Request req_f759c0c12294 | Partition 26/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:35,266 [INFO] coordinator: Request req_f759c0c12294 | Partition 26/52 | generating witness
+[coordinator] 2026-12-07 16:04:36,221 [INFO] coordinator: Request req_f759c0c12294 | Partition 26/52 | witness ready | 0.94s | logrows=21
+[coordinator] 2026-12-07 16:04:36,221 [INFO] coordinator: Request req_f759c0c12294 | Partition 27/52 | sub_model_27
+[coordinator] 2026-12-07 16:04:36,221 [INFO] coordinator: Request req_f759c0c12294 | Partition 27/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:36,272 [INFO] coordinator: Request req_f759c0c12294 | Partition 27/52 | generating witness
+[coordinator] 2026-12-07 16:04:36,575 [INFO] coordinator: Request req_f759c0c12294 | Partition 27/52 | witness ready | 0.30s | logrows=18
+[coordinator] 2026-12-07 16:04:36,575 [INFO] coordinator: Request req_f759c0c12294 | Partition 28/52 | sub_model_28
+[coordinator] 2026-12-07 16:04:36,575 [INFO] coordinator: Request req_f759c0c12294 | Partition 28/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:36,576 [INFO] coordinator: Request req_f759c0c12294 | Partition 28/52 | generating witness
+[coordinator] 2026-12-07 16:04:36,877 [INFO] coordinator: Request req_f759c0c12294 | Partition 28/52 | witness ready | 0.30s | logrows=18
+[coordinator] 2026-12-07 16:04:36,878 [INFO] coordinator: Request req_f759c0c12294 | Partition 29/52 | sub_model_29
+[coordinator] 2026-12-07 16:04:36,928 [INFO] coordinator: Request req_f759c0c12294 | Partition 29/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:36,929 [INFO] coordinator: Request req_f759c0c12294 | Partition 29/52 | generating witness
+[coordinator] 2026-12-07 16:04:37,834 [INFO] coordinator: Request req_f759c0c12294 | Partition 29/52 | witness ready | 0.90s | logrows=21
+[coordinator] 2026-12-07 16:04:37,834 [INFO] coordinator: Request req_f759c0c12294 | Partition 30/52 | sub_model_30
+[coordinator] 2026-12-07 16:04:37,835 [INFO] coordinator: Request req_f759c0c12294 | Partition 30/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:37,835 [INFO] coordinator: Request req_f759c0c12294 | Partition 30/52 | generating witness
+[coordinator] 2026-12-07 16:04:38,137 [INFO] coordinator: Request req_f759c0c12294 | Partition 30/52 | witness ready | 0.30s | logrows=18
+[coordinator] 2026-12-07 16:04:38,137 [INFO] coordinator: Request req_f759c0c12294 | Partition 31/52 | sub_model_31
+[coordinator] 2026-12-07 16:04:38,188 [INFO] coordinator: Request req_f759c0c12294 | Partition 31/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:38,188 [INFO] coordinator: Request req_f759c0c12294 | Partition 31/52 | generating witness
+[coordinator] 2026-12-07 16:04:39,194 [INFO] coordinator: Request req_f759c0c12294 | Partition 31/52 | witness ready | 1.01s | logrows=21
+[coordinator] 2026-12-07 16:04:39,194 [INFO] coordinator: Request req_f759c0c12294 | Partition 32/52 | sub_model_32
+[coordinator] 2026-12-07 16:04:39,195 [INFO] coordinator: Request req_f759c0c12294 | Partition 32/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:39,245 [INFO] coordinator: Request req_f759c0c12294 | Partition 32/52 | generating witness
+[coordinator] 2026-12-07 16:04:39,547 [INFO] coordinator: Request req_f759c0c12294 | Partition 32/52 | witness ready | 0.31s | logrows=18
+[coordinator] 2026-12-07 16:04:39,548 [INFO] coordinator: Request req_f759c0c12294 | Partition 33/52 | sub_model_33
+[coordinator] 2026-12-07 16:04:39,598 [INFO] coordinator: Request req_f759c0c12294 | Partition 33/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:39,599 [INFO] coordinator: Request req_f759c0c12294 | Partition 33/52 | generating witness
+[coordinator] 2026-12-07 16:04:39,901 [INFO] coordinator: Request req_f759c0c12294 | Partition 33/52 | witness ready | 0.32s | logrows=18
+[coordinator] 2026-12-07 16:04:39,901 [INFO] coordinator: Request req_f759c0c12294 | Partition 34/52 | sub_model_34
+[coordinator] 2026-12-07 16:04:39,901 [INFO] coordinator: Request req_f759c0c12294 | Partition 34/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:39,952 [INFO] coordinator: Request req_f759c0c12294 | Partition 34/52 | generating witness
+[coordinator] 2026-12-07 16:04:40,556 [INFO] coordinator: Request req_f759c0c12294 | Partition 34/52 | witness ready | 0.59s | logrows=20
+[coordinator] 2026-12-07 16:04:40,556 [INFO] coordinator: Request req_f759c0c12294 | Partition 35/52 | sub_model_37
+[coordinator] 2026-12-07 16:04:40,556 [INFO] coordinator: Request req_f759c0c12294 | Partition 35/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:40,556 [INFO] coordinator: Request req_f759c0c12294 | Partition 35/52 | generating witness
+[coordinator] 2026-12-07 16:04:40,808 [INFO] coordinator: Request req_f759c0c12294 | Partition 35/52 | witness ready | 0.23s | logrows=17
+[coordinator] 2026-12-07 16:04:40,808 [INFO] coordinator: Request req_f759c0c12294 | Partition 36/52 | sub_model_35
+[coordinator] 2026-12-07 16:04:40,809 [INFO] coordinator: Request req_f759c0c12294 | Partition 36/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:40,809 [INFO] coordinator: Request req_f759c0c12294 | Partition 36/52 | generating witness
+[coordinator] 2026-12-07 16:04:41,010 [INFO] coordinator: Request req_f759c0c12294 | Partition 36/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-07 16:04:41,011 [INFO] coordinator: Request req_f759c0c12294 | Partition 37/52 | sub_model_36
+[coordinator] 2026-12-07 16:04:41,011 [INFO] coordinator: Request req_f759c0c12294 | Partition 37/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:41,011 [INFO] coordinator: Request req_f759c0c12294 | Partition 37/52 | generating witness
+[coordinator] 2026-12-07 16:04:41,866 [INFO] coordinator: Request req_f759c0c12294 | Partition 37/52 | witness ready | 0.88s | logrows=21
+[coordinator] 2026-12-07 16:04:41,866 [INFO] coordinator: Request req_f759c0c12294 | Partition 38/52 | sub_model_38
+[coordinator] 2026-12-07 16:04:41,917 [INFO] coordinator: Request req_f759c0c12294 | Partition 38/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:41,917 [INFO] coordinator: Request req_f759c0c12294 | Partition 38/52 | generating witness
+[coordinator] 2026-12-07 16:04:42,068 [INFO] coordinator: Request req_f759c0c12294 | Partition 38/52 | witness ready | 0.17s | logrows=17
+[coordinator] 2026-12-07 16:04:42,069 [INFO] coordinator: Request req_f759c0c12294 | Partition 39/52 | sub_model_39
+[coordinator] 2026-12-07 16:04:42,069 [INFO] coordinator: Request req_f759c0c12294 | Partition 39/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:42,120 [INFO] coordinator: Request req_f759c0c12294 | Partition 39/52 | generating witness
+[coordinator] 2026-12-07 16:04:42,271 [INFO] coordinator: Request req_f759c0c12294 | Partition 39/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-07 16:04:42,271 [INFO] coordinator: Request req_f759c0c12294 | Partition 40/52 | sub_model_40
+[coordinator] 2026-12-07 16:04:42,272 [INFO] coordinator: Request req_f759c0c12294 | Partition 40/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:42,272 [INFO] coordinator: Request req_f759c0c12294 | Partition 40/52 | generating witness
+[coordinator] 2026-12-07 16:04:43,025 [INFO] coordinator: Request req_f759c0c12294 | Partition 40/52 | witness ready | 0.75s | logrows=21
+[coordinator] 2026-12-07 16:04:43,026 [INFO] coordinator: Request req_f759c0c12294 | Partition 41/52 | sub_model_41
+[coordinator] 2026-12-07 16:04:43,026 [INFO] coordinator: Request req_f759c0c12294 | Partition 41/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:43,026 [INFO] coordinator: Request req_f759c0c12294 | Partition 41/52 | generating witness
+[coordinator] 2026-12-07 16:04:43,228 [INFO] coordinator: Request req_f759c0c12294 | Partition 41/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-07 16:04:43,228 [INFO] coordinator: Request req_f759c0c12294 | Partition 42/52 | sub_model_42
+[coordinator] 2026-12-07 16:04:43,228 [INFO] coordinator: Request req_f759c0c12294 | Partition 42/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:43,228 [INFO] coordinator: Request req_f759c0c12294 | Partition 42/52 | generating witness
+[coordinator] 2026-12-07 16:04:44,133 [INFO] coordinator: Request req_f759c0c12294 | Partition 42/52 | witness ready | 0.87s | logrows=21
+[coordinator] 2026-12-07 16:04:44,133 [INFO] coordinator: Request req_f759c0c12294 | Partition 43/52 | sub_model_43
+[coordinator] 2026-12-07 16:04:44,134 [INFO] coordinator: Request req_f759c0c12294 | Partition 43/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:44,134 [INFO] coordinator: Request req_f759c0c12294 | Partition 43/52 | generating witness
+[coordinator] 2026-12-07 16:04:44,335 [INFO] coordinator: Request req_f759c0c12294 | Partition 43/52 | witness ready | 0.17s | logrows=17
+[coordinator] 2026-12-07 16:04:44,336 [INFO] coordinator: Request req_f759c0c12294 | Partition 44/52 | sub_model_44
+[coordinator] 2026-12-07 16:04:44,336 [INFO] coordinator: Request req_f759c0c12294 | Partition 44/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:44,336 [INFO] coordinator: Request req_f759c0c12294 | Partition 44/52 | generating witness
+[coordinator] 2026-12-07 16:04:44,538 [INFO] coordinator: Request req_f759c0c12294 | Partition 44/52 | witness ready | 0.18s | logrows=17
+[coordinator] 2026-12-07 16:04:44,538 [INFO] coordinator: Request req_f759c0c12294 | Partition 45/52 | sub_model_45
+[coordinator] 2026-12-07 16:04:44,539 [INFO] coordinator: Request req_f759c0c12294 | Partition 45/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:44,539 [INFO] coordinator: Request req_f759c0c12294 | Partition 45/52 | generating witness
+[coordinator] 2026-12-07 16:04:45,242 [INFO] coordinator: Request req_f759c0c12294 | Partition 45/52 | witness ready | 0.71s | logrows=21
+[coordinator] 2026-12-07 16:04:45,242 [INFO] coordinator: Request req_f759c0c12294 | Partition 46/52 | sub_model_46
+[coordinator] 2026-12-07 16:04:45,243 [INFO] coordinator: Request req_f759c0c12294 | Partition 46/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:45,243 [INFO] coordinator: Request req_f759c0c12294 | Partition 46/52 | generating witness
+[coordinator] 2026-12-07 16:04:45,444 [INFO] coordinator: Request req_f759c0c12294 | Partition 46/52 | witness ready | 0.17s | logrows=17
+[coordinator] 2026-12-07 16:04:45,445 [INFO] coordinator: Request req_f759c0c12294 | Partition 47/52 | sub_model_47
+[coordinator] 2026-12-07 16:04:45,445 [INFO] coordinator: Request req_f759c0c12294 | Partition 47/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:45,445 [INFO] coordinator: Request req_f759c0c12294 | Partition 47/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,451 [INFO] coordinator: Request req_f759c0c12294 | Partition 47/52 | witness ready | 0.99s | logrows=21
+[coordinator] 2026-12-07 16:04:46,451 [INFO] coordinator: Request req_f759c0c12294 | Partition 48/52 | sub_model_48
+[coordinator] 2026-12-07 16:04:46,452 [INFO] coordinator: Request req_f759c0c12294 | Partition 48/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:46,452 [INFO] coordinator: Request req_f759c0c12294 | Partition 48/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,653 [INFO] coordinator: Request req_f759c0c12294 | Partition 48/52 | witness ready | 0.17s | logrows=17
+[coordinator] 2026-12-07 16:04:46,654 [INFO] coordinator: Request req_f759c0c12294 | Partition 49/52 | sub_model_49
+[coordinator] 2026-12-07 16:04:46,654 [INFO] coordinator: Request req_f759c0c12294 | Partition 49/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:46,655 [INFO] coordinator: Request req_f759c0c12294 | Partition 49/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,806 [INFO] coordinator: Request req_f759c0c12294 | Partition 49/52 | witness ready | 0.17s | logrows=17
+[coordinator] 2026-12-07 16:04:46,807 [INFO] coordinator: Request req_f759c0c12294 | Partition 50/52 | sub_model_50
+[coordinator] 2026-12-07 16:04:46,807 [INFO] coordinator: Request req_f759c0c12294 | Partition 50/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:46,807 [INFO] coordinator: Request req_f759c0c12294 | Partition 50/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,908 [INFO] coordinator: Request req_f759c0c12294 | Partition 50/52 | witness ready | 0.08s | logrows=15
+[coordinator] 2026-12-07 16:04:46,908 [INFO] coordinator: Request req_f759c0c12294 | Partition 51/52 | sub_model_51
+[coordinator] 2026-12-07 16:04:46,909 [INFO] coordinator: Request req_f759c0c12294 | Partition 51/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:46,909 [INFO] coordinator: Request req_f759c0c12294 | Partition 51/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,909 [INFO] coordinator: Request req_f759c0c12294 | Partition 51/52 | witness ready | 0.01s | logrows=15
+[coordinator] 2026-12-07 16:04:46,910 [INFO] coordinator: Request req_f759c0c12294 | Partition 52/52 | sub_model_52
+[coordinator] 2026-12-07 16:04:46,910 [INFO] coordinator: Request req_f759c0c12294 | Partition 52/52 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 16:04:46,910 [INFO] coordinator: Request req_f759c0c12294 | Partition 52/52 | generating witness
+[coordinator] 2026-12-07 16:04:46,961 [INFO] coordinator: Request req_f759c0c12294 | Partition 52/52 | witness ready | 0.03s | logrows=15
+[coordinator] 2026-12-07 16:04:46,961 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_1 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:46,961 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_2 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:46,962 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_3 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:46,962 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_4 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:46,963 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_5 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,013 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_6 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,014 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_7 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,014 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_8 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,014 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_9 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,015 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_10 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,015 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_11 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,015 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_12 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,015 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_13 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,016 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_14 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,016 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_15 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,016 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_16 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,016 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_17 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,067 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_18 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,067 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_19 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,068 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_20 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,068 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_21 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,068 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_22 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,069 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_23 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,069 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_24 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,069 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_25 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,069 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_26 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,069 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_27 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_28 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_29 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_30 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_31 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_32 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,070 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_33 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,071 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_34 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,071 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_35 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,071 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_36 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,071 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_37 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,071 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_38 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,072 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_39 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,072 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_40 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,073 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_41 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,073 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_42 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,073 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_43 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,124 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_44 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,124 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_45 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,124 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_46 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,125 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_47 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,125 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_48 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,125 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_49 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,126 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_50 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,126 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_51 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,126 [INFO] coordinator: Request req_f759c0c12294 | Partition sub_model_52 | Circuit cache hit (local)
+[coordinator] 2026-12-07 16:04:47,177 [INFO] coordinator: Request req_f759c0c12294 | job ready 1/52 | sub_model_1_a6541218
+[coordinator] 2026-12-07 16:04:47,178 [INFO] coordinator: Request req_f759c0c12294 | job ready 2/52 | sub_model_2_b5d02290
+[coordinator] 2026-12-07 16:04:47,178 [INFO] coordinator: Request req_f759c0c12294 | job ready 3/52 | sub_model_3_07e51f64
+[coordinator] 2026-12-07 16:04:47,179 [INFO] coordinator: Request req_f759c0c12294 | job ready 4/52 | sub_model_4_8e37126b
+[coordinator] 2026-12-07 16:04:47,179 [INFO] coordinator: Request req_f759c0c12294 | job ready 5/52 | sub_model_5_96dcf417
+[coordinator] 2026-12-07 16:04:47,179 [INFO] coordinator: Request req_f759c0c12294 | job ready 6/52 | sub_model_6_4dd8d877
+[coordinator] 2026-12-07 16:04:47,180 [INFO] coordinator: Request req_f759c0c12294 | job ready 7/52 | sub_model_7_74dcb758
+[coordinator] 2026-12-07 16:04:47,180 [INFO] coordinator: Request req_f759c0c12294 | job ready 8/52 | sub_model_8_5f5e2a67
+[coordinator] 2026-12-07 16:04:47,180 [INFO] coordinator: Request req_f759c0c12294 | job ready 9/52 | sub_model_9_5bfd7acd
+[coordinator] 2026-12-07 16:04:47,181 [INFO] coordinator: Request req_f759c0c12294 | job ready 10/52 | sub_model_10_f8a41775
+[coordinator] 2026-12-07 16:04:47,181 [INFO] coordinator: Request req_f759c0c12294 | job ready 11/52 | sub_model_11_a7b650bf
+[coordinator] 2026-12-07 16:04:47,181 [INFO] coordinator: Request req_f759c0c12294 | job ready 12/52 | sub_model_12_4c51e66a
+[coordinator] 2026-12-07 16:04:47,181 [INFO] coordinator: Request req_f759c0c12294 | job ready 13/52 | sub_model_13_0482763b
+[coordinator] 2026-12-07 16:04:47,182 [INFO] coordinator: Request req_f759c0c12294 | job ready 14/52 | sub_model_14_53345861
+[coordinator] 2026-12-07 16:04:47,183 [INFO] coordinator: Request req_f759c0c12294 | job ready 15/52 | sub_model_15_72ee29c7
+[coordinator] 2026-12-07 16:04:47,184 [INFO] coordinator: Request req_f759c0c12294 | job ready 16/52 | sub_model_16_49930a63
+[coordinator] 2026-12-07 16:04:47,184 [INFO] coordinator: Request req_f759c0c12294 | job ready 17/52 | sub_model_17_65353f39
+[coordinator] 2026-12-07 16:04:47,184 [INFO] coordinator: Request req_f759c0c12294 | job ready 18/52 | sub_model_18_cde24280
+[coordinator] 2026-12-07 16:04:47,185 [INFO] coordinator: Request req_f759c0c12294 | job ready 19/52 | sub_model_19_c1776797
+[coordinator] 2026-12-07 16:04:47,185 [INFO] coordinator: Request req_f759c0c12294 | job ready 20/52 | sub_model_20_8e8190e8
+[coordinator] 2026-12-07 16:04:47,185 [INFO] coordinator: Request req_f759c0c12294 | job ready 21/52 | sub_model_21_49bca21d
+[coordinator] 2026-12-07 16:04:47,186 [INFO] coordinator: Request req_f759c0c12294 | job ready 22/52 | sub_model_22_7d805947
+[coordinator] 2026-12-07 16:04:47,186 [INFO] coordinator: Request req_f759c0c12294 | job ready 23/52 | sub_model_23_ebc76c03
+[coordinator] 2026-12-07 16:04:47,186 [INFO] coordinator: Request req_f759c0c12294 | job ready 24/52 | sub_model_24_2510de33
+[coordinator] 2026-12-07 16:04:47,186 [INFO] coordinator: Request req_f759c0c12294 | job ready 25/52 | sub_model_25_675e4958
+[coordinator] 2026-12-07 16:04:47,187 [INFO] coordinator: Request req_f759c0c12294 | job ready 26/52 | sub_model_26_37c22ce6
+[coordinator] 2026-12-07 16:04:47,187 [INFO] coordinator: Request req_f759c0c12294 | job ready 27/52 | sub_model_27_1433ec83
+[coordinator] 2026-12-07 16:04:47,187 [INFO] coordinator: Request req_f759c0c12294 | job ready 28/52 | sub_model_28_cd911014
+[coordinator] 2026-12-07 16:04:47,188 [INFO] coordinator: Request req_f759c0c12294 | job ready 29/52 | sub_model_29_8699b84f
+[coordinator] 2026-12-07 16:04:47,189 [INFO] coordinator: Request req_f759c0c12294 | job ready 30/52 | sub_model_30_a5419749
+[coordinator] 2026-12-07 16:04:47,189 [INFO] coordinator: Request req_f759c0c12294 | job ready 31/52 | sub_model_31_9de485af
+[coordinator] 2026-12-07 16:04:47,189 [INFO] coordinator: Request req_f759c0c12294 | job ready 32/52 | sub_model_32_d1c8e9a4
+[coordinator] 2026-12-07 16:04:47,189 [INFO] coordinator: Request req_f759c0c12294 | job ready 33/52 | sub_model_33_93aa70ba
+[coordinator] 2026-12-07 16:04:47,190 [INFO] coordinator: Request req_f759c0c12294 | job ready 34/52 | sub_model_34_dad0214a
+[coordinator] 2026-12-07 16:04:47,190 [INFO] coordinator: Request req_f759c0c12294 | job ready 35/52 | sub_model_35_814e5855
+[coordinator] 2026-12-07 16:04:47,190 [INFO] coordinator: Request req_f759c0c12294 | job ready 36/52 | sub_model_36_a70b3cc4
+[coordinator] 2026-12-07 16:04:47,191 [INFO] coordinator: Request req_f759c0c12294 | job ready 37/52 | sub_model_37_c7eee5f8
+[coordinator] 2026-12-07 16:04:47,191 [INFO] coordinator: Request req_f759c0c12294 | job ready 38/52 | sub_model_38_9f737fec
+[coordinator] 2026-12-07 16:04:47,191 [INFO] coordinator: Request req_f759c0c12294 | job ready 39/52 | sub_model_39_6eb8fab5
+[coordinator] 2026-12-07 16:04:47,191 [INFO] coordinator: Request req_f759c0c12294 | job ready 40/52 | sub_model_40_ab7e7fb6
+[coordinator] 2026-12-07 16:04:47,192 [INFO] coordinator: Request req_f759c0c12294 | job ready 41/52 | sub_model_41_6894474e
+[coordinator] 2026-12-07 16:04:47,192 [INFO] coordinator: Request req_f759c0c12294 | job ready 42/52 | sub_model_42_1676fb57
+[coordinator] 2026-12-07 16:04:47,193 [INFO] coordinator: Request req_f759c0c12294 | job ready 43/52 | sub_model_43_cc45aaf0
+[coordinator] 2026-12-07 16:04:47,193 [INFO] coordinator: Request req_f759c0c12294 | job ready 44/52 | sub_model_44_b4a09607
+[coordinator] 2026-12-07 16:04:47,193 [INFO] coordinator: Request req_f759c0c12294 | job ready 45/52 | sub_model_45_01bedc37
+[coordinator] 2026-12-07 16:04:47,194 [INFO] coordinator: Request req_f759c0c12294 | job ready 46/52 | sub_model_46_98bae3c9
+[coordinator] 2026-12-07 16:04:47,194 [INFO] coordinator: Request req_f759c0c12294 | job ready 47/52 | sub_model_47_c15d5820
+[coordinator] 2026-12-07 16:04:47,194 [INFO] coordinator: Request req_f759c0c12294 | job ready 48/52 | sub_model_48_643fb476
+[coordinator] 2026-12-07 16:04:47,195 [INFO] coordinator: Request req_f759c0c12294 | job ready 49/52 | sub_model_49_4e06e4dc
+[coordinator] 2026-12-07 16:04:47,195 [INFO] coordinator: Request req_f759c0c12294 | job ready 50/52 | sub_model_50_83455a07
+[coordinator] 2026-12-07 16:04:47,195 [INFO] coordinator: Request req_f759c0c12294 | job ready 51/52 | sub_model_51_871b470d
+[coordinator] 2026-12-07 16:04:47,195 [INFO] coordinator: Request req_f759c0c12294 | job ready 52/52 | sub_model_52_dac09ccb
+[coordinator] 2026-12-07 16:04:47,296 [INFO] coordinator: Request req_f759c0c12294 | preparation complete | 52 jobs | 30.51s
+[coordinator] 2026-12-07 16:04:47,344 [INFO] coordinator: Assigned job sub_model_1_a6541218 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:04:47,347 [INFO] node-supervisor: Accepted job sub_model_1_a6541218 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:04:47,417 [INFO] node-supervisor: Job sub_model_1_a6541218 | Key cache miss | full
+[local-node] 2026-12-07 16:04:47,824 [INFO] node-supervisor: Job sub_model_1_a6541218 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=0/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:05:13,073 [INFO] node-supervisor: Job sub_model_1_a6541218 | Generating proof
+[local-node] 2026-12-07 16:05:39,043 [INFO] node-supervisor: Job sub_model_1_a6541218 | proof ready | key stage 25.24s | proving 25.73s | total 51.63s
+[local-node] 2026-12-07 16:05:40,583 [INFO] node-supervisor: Key cache | job=sub_model_1_a6541218 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:05:40,589 [INFO] coordinator: Completed job sub_model_1_a6541218 | request=req_f759c0c12294 | progress=1/52 (1.9%) | running=0 queued=51 failed=0
+[local-node] 2026-12-07 16:05:40,591 [INFO] node-supervisor: Reported job sub_model_1_a6541218: COMPLETED
+[coordinator] 2026-12-07 16:05:40,606 [INFO] coordinator: Assigned job sub_model_2_b5d02290 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:05:40,607 [INFO] node-supervisor: Accepted job sub_model_2_b5d02290 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:05:40,616 [INFO] node-supervisor: Job sub_model_2_b5d02290 | Key cache miss | full
+[local-node] 2026-12-07 16:05:41,026 [INFO] node-supervisor: Job sub_model_2_b5d02290 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=1/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:06:06,343 [INFO] node-supervisor: Job sub_model_2_b5d02290 | Generating proof
+[local-node] 2026-12-07 16:06:30,929 [INFO] node-supervisor: Job sub_model_2_b5d02290 | proof ready | key stage 25.31s | proving 24.32s | total 50.31s
+[local-node] 2026-12-07 16:06:32,454 [INFO] node-supervisor: Key cache | job=sub_model_2_b5d02290 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:06:32,460 [INFO] coordinator: Completed job sub_model_2_b5d02290 | request=req_f759c0c12294 | progress=2/52 (3.8%) | running=0 queued=50 failed=0
+[local-node] 2026-12-07 16:06:32,463 [INFO] node-supervisor: Reported job sub_model_2_b5d02290: COMPLETED
+[coordinator] 2026-12-07 16:06:32,479 [INFO] coordinator: Assigned job sub_model_3_07e51f64 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:06:32,480 [INFO] node-supervisor: Accepted job sub_model_3_07e51f64 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:06:32,694 [INFO] node-supervisor: Job sub_model_3_07e51f64 | Key cache miss | full
+[local-node] 2026-12-07 16:06:33,100 [INFO] node-supervisor: Job sub_model_3_07e51f64 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=2/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:07:57,733 [INFO] node-supervisor: Job sub_model_3_07e51f64 | Generating proof
+[local-node] 2026-12-07 16:09:32,833 [INFO] node-supervisor: Job sub_model_3_07e51f64 | proof ready | key stage 84.63s | proving 94.62s | total 180.14s
+[local-node] 2026-12-07 16:09:38,331 [INFO] node-supervisor: Key cache | job=sub_model_3_07e51f64 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:09:38,336 [INFO] coordinator: Completed job sub_model_3_07e51f64 | request=req_f759c0c12294 | progress=3/52 (5.8%) | running=0 queued=49 failed=0
+[local-node] 2026-12-07 16:09:38,338 [INFO] node-supervisor: Reported job sub_model_3_07e51f64: COMPLETED
+[coordinator] 2026-12-07 16:09:38,352 [INFO] coordinator: Assigned job sub_model_4_8e37126b to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:09:38,353 [INFO] node-supervisor: Accepted job sub_model_4_8e37126b | predicted peak memory=unknown
+[local-node] 2026-12-07 16:09:38,360 [INFO] node-supervisor: Job sub_model_4_8e37126b | Key cache miss | full
+[local-node] 2026-12-07 16:09:38,767 [INFO] node-supervisor: Job sub_model_4_8e37126b | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=3/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:10:04,334 [INFO] node-supervisor: Job sub_model_4_8e37126b | Generating proof
+[local-node] 2026-12-07 16:10:28,819 [INFO] node-supervisor: Job sub_model_4_8e37126b | proof ready | key stage 25.56s | proving 24.25s | total 50.46s
+[local-node] 2026-12-07 16:10:30,299 [INFO] node-supervisor: Key cache | job=sub_model_4_8e37126b | bytes saved=2216692754
+[coordinator] 2026-12-07 16:10:30,305 [INFO] coordinator: Completed job sub_model_4_8e37126b | request=req_f759c0c12294 | progress=4/52 (7.7%) | running=0 queued=48 failed=0
+[local-node] 2026-12-07 16:10:30,308 [INFO] node-supervisor: Reported job sub_model_4_8e37126b: COMPLETED
+[coordinator] 2026-12-07 16:10:30,317 [INFO] coordinator: Assigned job sub_model_5_96dcf417 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:10:30,318 [INFO] node-supervisor: Accepted job sub_model_5_96dcf417 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:10:30,325 [INFO] node-supervisor: Job sub_model_5_96dcf417 | Key cache miss | full
+[local-node] 2026-12-07 16:10:30,735 [INFO] node-supervisor: Job sub_model_5_96dcf417 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=4/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:11:55,922 [INFO] node-supervisor: Job sub_model_5_96dcf417 | Generating proof
+[local-node] 2026-12-07 16:13:26,460 [INFO] node-supervisor: Job sub_model_5_96dcf417 | proof ready | key stage 85.18s | proving 90.11s | total 176.13s
+[local-node] 2026-12-07 16:13:31,819 [INFO] node-supervisor: Key cache | job=sub_model_5_96dcf417 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:13:31,824 [INFO] coordinator: Completed job sub_model_5_96dcf417 | request=req_f759c0c12294 | progress=5/52 (9.6%) | running=0 queued=47 failed=0
+[local-node] 2026-12-07 16:13:31,830 [INFO] node-supervisor: Reported job sub_model_5_96dcf417: COMPLETED
+[coordinator] 2026-12-07 16:13:31,844 [INFO] coordinator: Assigned job sub_model_6_4dd8d877 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:13:31,845 [INFO] node-supervisor: Accepted job sub_model_6_4dd8d877 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:13:31,857 [INFO] node-supervisor: Job sub_model_6_4dd8d877 | Key cache miss | full
+[local-node] 2026-12-07 16:13:32,260 [INFO] node-supervisor: Job sub_model_6_4dd8d877 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=5/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:13:56,767 [INFO] node-supervisor: Job sub_model_6_4dd8d877 | Generating proof
+[local-node] 2026-12-07 16:14:21,068 [INFO] node-supervisor: Job sub_model_6_4dd8d877 | proof ready | key stage 24.50s | proving 24.04s | total 49.21s
+[local-node] 2026-12-07 16:14:22,505 [INFO] node-supervisor: Key cache | job=sub_model_6_4dd8d877 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:14:22,510 [INFO] coordinator: Completed job sub_model_6_4dd8d877 | request=req_f759c0c12294 | progress=6/52 (11.5%) | running=0 queued=46 failed=0
+[local-node] 2026-12-07 16:14:22,512 [INFO] node-supervisor: Reported job sub_model_6_4dd8d877: COMPLETED
+[coordinator] 2026-12-07 16:14:22,521 [INFO] coordinator: Assigned job sub_model_7_74dcb758 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:14:22,523 [INFO] node-supervisor: Accepted job sub_model_7_74dcb758 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:14:22,531 [INFO] node-supervisor: Job sub_model_7_74dcb758 | Key cache miss | full
+[local-node] 2026-12-07 16:14:22,938 [INFO] node-supervisor: Job sub_model_7_74dcb758 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=6/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:14:47,716 [INFO] node-supervisor: Job sub_model_7_74dcb758 | Generating proof
+[local-node] 2026-12-07 16:15:12,468 [INFO] node-supervisor: Job sub_model_7_74dcb758 | proof ready | key stage 24.77s | proving 24.51s | total 49.94s
+[local-node] 2026-12-07 16:15:13,837 [INFO] node-supervisor: Key cache | job=sub_model_7_74dcb758 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:15:13,842 [INFO] coordinator: Completed job sub_model_7_74dcb758 | request=req_f759c0c12294 | progress=7/52 (13.5%) | running=0 queued=45 failed=0
+[local-node] 2026-12-07 16:15:13,844 [INFO] node-supervisor: Reported job sub_model_7_74dcb758: COMPLETED
+[coordinator] 2026-12-07 16:15:13,859 [INFO] coordinator: Assigned job sub_model_8_5f5e2a67 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:15:13,860 [INFO] node-supervisor: Accepted job sub_model_8_5f5e2a67 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:15:13,869 [INFO] node-supervisor: Job sub_model_8_5f5e2a67 | Key cache miss | full
+[local-node] 2026-12-07 16:15:14,279 [INFO] node-supervisor: Job sub_model_8_5f5e2a67 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=7/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:16:38,962 [INFO] node-supervisor: Job sub_model_8_5f5e2a67 | Generating proof
+[local-node] 2026-12-07 16:18:09,468 [INFO] node-supervisor: Job sub_model_8_5f5e2a67 | proof ready | key stage 84.68s | proving 90.06s | total 175.60s
+[local-node] 2026-12-07 16:18:14,767 [INFO] node-supervisor: Key cache | job=sub_model_8_5f5e2a67 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:18:14,772 [INFO] coordinator: Completed job sub_model_8_5f5e2a67 | request=req_f759c0c12294 | progress=8/52 (15.4%) | running=0 queued=44 failed=0
+[local-node] 2026-12-07 16:18:14,774 [INFO] node-supervisor: Reported job sub_model_8_5f5e2a67: COMPLETED
+[coordinator] 2026-12-07 16:18:14,789 [INFO] coordinator: Assigned job sub_model_9_5bfd7acd to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:18:14,790 [INFO] node-supervisor: Accepted job sub_model_9_5bfd7acd | predicted peak memory=unknown
+[local-node] 2026-12-07 16:18:14,798 [INFO] node-supervisor: Job sub_model_9_5bfd7acd | Key cache miss | full
+[local-node] 2026-12-07 16:18:15,208 [INFO] node-supervisor: Job sub_model_9_5bfd7acd | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=8/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:18:39,845 [INFO] node-supervisor: Job sub_model_9_5bfd7acd | Generating proof
+[local-node] 2026-12-07 16:19:03,507 [INFO] node-supervisor: Job sub_model_9_5bfd7acd | proof ready | key stage 24.63s | proving 23.44s | total 48.71s
+[local-node] 2026-12-07 16:19:04,853 [INFO] node-supervisor: Key cache | job=sub_model_9_5bfd7acd | bytes saved=2216692754
+[coordinator] 2026-12-07 16:19:04,859 [INFO] coordinator: Completed job sub_model_9_5bfd7acd | request=req_f759c0c12294 | progress=9/52 (17.3%) | running=0 queued=43 failed=0
+[local-node] 2026-12-07 16:19:04,862 [INFO] node-supervisor: Reported job sub_model_9_5bfd7acd: COMPLETED
+[coordinator] 2026-12-07 16:19:04,876 [INFO] coordinator: Assigned job sub_model_10_f8a41775 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:19:04,877 [INFO] node-supervisor: Accepted job sub_model_10_f8a41775 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:19:04,884 [INFO] node-supervisor: Job sub_model_10_f8a41775 | Key cache miss | full
+[local-node] 2026-12-07 16:19:05,293 [INFO] node-supervisor: Job sub_model_10_f8a41775 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=9/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:20:28,635 [INFO] node-supervisor: Job sub_model_10_f8a41775 | Generating proof
+[local-node] 2026-12-07 16:22:02,566 [INFO] node-supervisor: Job sub_model_10_f8a41775 | proof ready | key stage 83.34s | proving 93.47s | total 177.68s
+[local-node] 2026-12-07 16:22:07,834 [INFO] node-supervisor: Key cache | job=sub_model_10_f8a41775 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:22:07,840 [INFO] coordinator: Completed job sub_model_10_f8a41775 | request=req_f759c0c12294 | progress=10/52 (19.2%) | running=0 queued=42 failed=0
+[local-node] 2026-12-07 16:22:07,843 [INFO] node-supervisor: Reported job sub_model_10_f8a41775: COMPLETED
+[coordinator] 2026-12-07 16:22:07,853 [INFO] coordinator: Assigned job sub_model_11_a7b650bf to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:22:07,854 [INFO] node-supervisor: Accepted job sub_model_11_a7b650bf | predicted peak memory=unknown
+[local-node] 2026-12-07 16:22:07,865 [INFO] node-supervisor: Job sub_model_11_a7b650bf | Key cache miss | full
+Request req_f759c0c12294 | in_progress | completed=10/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:22:08,268 [INFO] node-supervisor: Job sub_model_11_a7b650bf | Generating PK/VK
+[local-node] 2026-12-07 16:22:33,426 [INFO] node-supervisor: Job sub_model_11_a7b650bf | Generating proof
+[local-node] 2026-12-07 16:22:58,483 [INFO] node-supervisor: Job sub_model_11_a7b650bf | proof ready | key stage 25.15s | proving 24.80s | total 50.62s
+[local-node] 2026-12-07 16:22:59,877 [INFO] node-supervisor: Key cache | job=sub_model_11_a7b650bf | bytes saved=2216692754
+[coordinator] 2026-12-07 16:22:59,882 [INFO] coordinator: Completed job sub_model_11_a7b650bf | request=req_f759c0c12294 | progress=11/52 (21.2%) | running=0 queued=41 failed=0
+[local-node] 2026-12-07 16:22:59,883 [INFO] node-supervisor: Reported job sub_model_11_a7b650bf: COMPLETED
+[coordinator] 2026-12-07 16:22:59,892 [INFO] coordinator: Assigned job sub_model_12_4c51e66a to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:22:59,893 [INFO] node-supervisor: Accepted job sub_model_12_4c51e66a | predicted peak memory=unknown
+[local-node] 2026-12-07 16:22:59,900 [INFO] node-supervisor: Job sub_model_12_4c51e66a | Key cache miss | full
+[local-node] 2026-12-07 16:23:00,311 [INFO] node-supervisor: Job sub_model_12_4c51e66a | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=11/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:23:24,758 [INFO] node-supervisor: Job sub_model_12_4c51e66a | Generating proof
+[local-node] 2026-12-07 16:23:48,180 [INFO] node-supervisor: Job sub_model_12_4c51e66a | proof ready | key stage 24.44s | proving 23.21s | total 48.28s
+[local-node] 2026-12-07 16:23:49,539 [INFO] node-supervisor: Key cache | job=sub_model_12_4c51e66a | bytes saved=2216692754
+[coordinator] 2026-12-07 16:23:49,545 [INFO] coordinator: Completed job sub_model_12_4c51e66a | request=req_f759c0c12294 | progress=12/52 (23.1%) | running=0 queued=40 failed=0
+[local-node] 2026-12-07 16:23:49,548 [INFO] node-supervisor: Reported job sub_model_12_4c51e66a: COMPLETED
+[coordinator] 2026-12-07 16:23:49,556 [INFO] coordinator: Assigned job sub_model_13_0482763b to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:23:49,558 [INFO] node-supervisor: Accepted job sub_model_13_0482763b | predicted peak memory=unknown
+[local-node] 2026-12-07 16:23:49,565 [INFO] node-supervisor: Job sub_model_13_0482763b | Key cache miss | full
+[local-node] 2026-12-07 16:23:49,972 [INFO] node-supervisor: Job sub_model_13_0482763b | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=12/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:25:15,588 [INFO] node-supervisor: Job sub_model_13_0482763b | Generating proof
+[local-node] 2026-12-07 16:26:50,030 [INFO] node-supervisor: Job sub_model_13_0482763b | proof ready | key stage 85.61s | proving 93.97s | total 180.46s
+[local-node] 2026-12-07 16:26:55,429 [INFO] node-supervisor: Key cache | job=sub_model_13_0482763b | bytes saved=8866761746
+[coordinator] 2026-12-07 16:26:55,435 [INFO] coordinator: Completed job sub_model_13_0482763b | request=req_f759c0c12294 | progress=13/52 (25.0%) | running=0 queued=39 failed=0
+[local-node] 2026-12-07 16:26:55,438 [INFO] node-supervisor: Reported job sub_model_13_0482763b: COMPLETED
+[coordinator] 2026-12-07 16:26:55,448 [INFO] coordinator: Assigned job sub_model_14_53345861 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:26:55,449 [INFO] node-supervisor: Accepted job sub_model_14_53345861 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:26:55,458 [INFO] node-supervisor: Job sub_model_14_53345861 | Key cache miss | full
+[local-node] 2026-12-07 16:26:55,864 [INFO] node-supervisor: Job sub_model_14_53345861 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=13/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:27:21,113 [INFO] node-supervisor: Job sub_model_14_53345861 | Generating proof
+[local-node] 2026-12-07 16:27:45,524 [INFO] node-supervisor: Job sub_model_14_53345861 | proof ready | key stage 25.24s | proving 24.16s | total 50.07s
+[local-node] 2026-12-07 16:27:46,938 [INFO] node-supervisor: Key cache | job=sub_model_14_53345861 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:27:46,944 [INFO] coordinator: Completed job sub_model_14_53345861 | request=req_f759c0c12294 | progress=14/52 (26.9%) | running=0 queued=38 failed=0
+[local-node] 2026-12-07 16:27:46,945 [INFO] node-supervisor: Reported job sub_model_14_53345861: COMPLETED
+[coordinator] 2026-12-07 16:27:46,952 [INFO] coordinator: Assigned job sub_model_15_72ee29c7 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:27:46,953 [INFO] node-supervisor: Accepted job sub_model_15_72ee29c7 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:27:46,961 [INFO] node-supervisor: Job sub_model_15_72ee29c7 | Key cache miss | full
+[local-node] 2026-12-07 16:27:47,369 [INFO] node-supervisor: Job sub_model_15_72ee29c7 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=14/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:29:12,233 [INFO] node-supervisor: Job sub_model_15_72ee29c7 | Generating proof
+[local-node] 2026-12-07 16:30:47,788 [INFO] node-supervisor: Job sub_model_15_72ee29c7 | proof ready | key stage 84.86s | proving 95.07s | total 180.83s
+[local-node] 2026-12-07 16:30:53,249 [INFO] node-supervisor: Key cache | job=sub_model_15_72ee29c7 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:30:53,255 [INFO] coordinator: Completed job sub_model_15_72ee29c7 | request=req_f759c0c12294 | progress=15/52 (28.8%) | running=0 queued=37 failed=0
+[local-node] 2026-12-07 16:30:53,258 [INFO] node-supervisor: Reported job sub_model_15_72ee29c7: COMPLETED
+[coordinator] 2026-12-07 16:30:53,272 [INFO] coordinator: Assigned job sub_model_16_49930a63 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:30:53,274 [INFO] node-supervisor: Accepted job sub_model_16_49930a63 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:30:53,285 [INFO] node-supervisor: Job sub_model_16_49930a63 | Key cache miss | full
+Request req_f759c0c12294 | in_progress | completed=15/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:30:53,691 [INFO] node-supervisor: Job sub_model_16_49930a63 | Generating PK/VK
+[local-node] 2026-12-07 16:31:18,998 [INFO] node-supervisor: Job sub_model_16_49930a63 | Generating proof
+[local-node] 2026-12-07 16:31:43,347 [INFO] node-supervisor: Job sub_model_16_49930a63 | proof ready | key stage 25.30s | proving 24.06s | total 50.06s
+[local-node] 2026-12-07 16:31:44,815 [INFO] node-supervisor: Key cache | job=sub_model_16_49930a63 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:31:44,821 [INFO] coordinator: Completed job sub_model_16_49930a63 | request=req_f759c0c12294 | progress=16/52 (30.8%) | running=0 queued=36 failed=0
+[local-node] 2026-12-07 16:31:44,823 [INFO] node-supervisor: Reported job sub_model_16_49930a63: COMPLETED
+[coordinator] 2026-12-07 16:31:44,838 [INFO] coordinator: Assigned job sub_model_17_65353f39 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:31:44,839 [INFO] node-supervisor: Accepted job sub_model_17_65353f39 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:31:44,846 [INFO] node-supervisor: Job sub_model_17_65353f39 | Key cache miss | full
+[local-node] 2026-12-07 16:31:45,256 [INFO] node-supervisor: Job sub_model_17_65353f39 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=16/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:32:10,540 [INFO] node-supervisor: Job sub_model_17_65353f39 | Generating proof
+[local-node] 2026-12-07 16:32:34,282 [INFO] node-supervisor: Job sub_model_17_65353f39 | proof ready | key stage 25.28s | proving 23.50s | total 49.43s
+[local-node] 2026-12-07 16:32:35,679 [INFO] node-supervisor: Key cache | job=sub_model_17_65353f39 | bytes saved=2216692754
+[coordinator] 2026-12-07 16:32:35,689 [INFO] coordinator: Completed job sub_model_17_65353f39 | request=req_f759c0c12294 | progress=17/52 (32.7%) | running=0 queued=35 failed=0
+[local-node] 2026-12-07 16:32:35,691 [INFO] node-supervisor: Reported job sub_model_17_65353f39: COMPLETED
+[coordinator] 2026-12-07 16:32:35,705 [INFO] coordinator: Assigned job sub_model_18_cde24280 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:32:35,707 [INFO] node-supervisor: Accepted job sub_model_18_cde24280 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:32:35,818 [INFO] node-supervisor: Job sub_model_18_cde24280 | Key cache miss | full
+[local-node] 2026-12-07 16:32:36,232 [INFO] node-supervisor: Job sub_model_18_cde24280 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=17/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:33:20,385 [INFO] node-supervisor: Job sub_model_18_cde24280 | Generating proof
+[local-node] 2026-12-07 16:34:07,380 [INFO] node-supervisor: Job sub_model_18_cde24280 | proof ready | key stage 44.15s | proving 46.68s | total 91.56s
+[local-node] 2026-12-07 16:34:10,127 [INFO] node-supervisor: Key cache | job=sub_model_18_cde24280 | bytes saved=4433382418
+[coordinator] 2026-12-07 16:34:10,132 [INFO] coordinator: Completed job sub_model_18_cde24280 | request=req_f759c0c12294 | progress=18/52 (34.6%) | running=0 queued=34 failed=0
+[local-node] 2026-12-07 16:34:10,134 [INFO] node-supervisor: Reported job sub_model_18_cde24280: COMPLETED
+[coordinator] 2026-12-07 16:34:10,142 [INFO] coordinator: Assigned job sub_model_19_c1776797 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:34:10,143 [INFO] node-supervisor: Accepted job sub_model_19_c1776797 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:34:10,174 [INFO] node-supervisor: Job sub_model_19_c1776797 | Key cache miss | full
+[local-node] 2026-12-07 16:34:10,583 [INFO] node-supervisor: Job sub_model_19_c1776797 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=18/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:34:22,912 [INFO] node-supervisor: Job sub_model_19_c1776797 | Generating proof
+[local-node] 2026-12-07 16:34:35,551 [INFO] node-supervisor: Job sub_model_19_c1776797 | proof ready | key stage 12.32s | proving 12.48s | total 25.38s
+[local-node] 2026-12-07 16:34:36,302 [INFO] node-supervisor: Key cache | job=sub_model_19_c1776797 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:34:36,306 [INFO] coordinator: Completed job sub_model_19_c1776797 | request=req_f759c0c12294 | progress=19/52 (36.5%) | running=0 queued=33 failed=0
+[local-node] 2026-12-07 16:34:36,308 [INFO] node-supervisor: Reported job sub_model_19_c1776797: COMPLETED
+[coordinator] 2026-12-07 16:34:36,321 [INFO] coordinator: Assigned job sub_model_20_8e8190e8 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:34:36,322 [INFO] node-supervisor: Accepted job sub_model_20_8e8190e8 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:34:36,328 [INFO] node-supervisor: Job sub_model_20_8e8190e8 | Key cache miss | full
+[local-node] 2026-12-07 16:34:36,737 [INFO] node-supervisor: Job sub_model_20_8e8190e8 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=19/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:35:54,358 [INFO] node-supervisor: Job sub_model_20_8e8190e8 | Generating proof
+[local-node] 2026-12-07 16:37:26,835 [INFO] node-supervisor: Job sub_model_20_8e8190e8 | proof ready | key stage 77.62s | proving 92.00s | total 170.51s
+[local-node] 2026-12-07 16:37:32,391 [INFO] node-supervisor: Key cache | job=sub_model_20_8e8190e8 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:37:32,396 [INFO] coordinator: Completed job sub_model_20_8e8190e8 | request=req_f759c0c12294 | progress=20/52 (38.5%) | running=0 queued=32 failed=0
+[local-node] 2026-12-07 16:37:32,397 [INFO] node-supervisor: Reported job sub_model_20_8e8190e8: COMPLETED
+[coordinator] 2026-12-07 16:37:32,411 [INFO] coordinator: Assigned job sub_model_21_49bca21d to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:37:32,413 [INFO] node-supervisor: Accepted job sub_model_21_49bca21d | predicted peak memory=unknown
+[local-node] 2026-12-07 16:37:32,419 [INFO] node-supervisor: Job sub_model_21_49bca21d | Key cache miss | full
+[local-node] 2026-12-07 16:37:32,827 [INFO] node-supervisor: Job sub_model_21_49bca21d | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=20/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:37:52,492 [INFO] node-supervisor: Job sub_model_21_49bca21d | Generating proof
+[local-node] 2026-12-07 16:38:15,102 [INFO] node-supervisor: Job sub_model_21_49bca21d | proof ready | key stage 19.66s | proving 22.39s | total 42.68s
+[local-node] 2026-12-07 16:38:16,584 [INFO] node-supervisor: Key cache | job=sub_model_21_49bca21d | bytes saved=2217744674
+[coordinator] 2026-12-07 16:38:16,589 [INFO] coordinator: Completed job sub_model_21_49bca21d | request=req_f759c0c12294 | progress=21/52 (40.4%) | running=0 queued=31 failed=0
+[local-node] 2026-12-07 16:38:16,590 [INFO] node-supervisor: Reported job sub_model_21_49bca21d: COMPLETED
+[coordinator] 2026-12-07 16:38:16,604 [INFO] coordinator: Assigned job sub_model_22_7d805947 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:38:16,605 [INFO] node-supervisor: Accepted job sub_model_22_7d805947 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:38:16,612 [INFO] node-supervisor: Job sub_model_22_7d805947 | Key cache miss | full
+[local-node] 2026-12-07 16:38:17,020 [INFO] node-supervisor: Job sub_model_22_7d805947 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=21/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:38:28,975 [INFO] node-supervisor: Job sub_model_22_7d805947 | Generating proof
+[local-node] 2026-12-07 16:38:41,925 [INFO] node-supervisor: Job sub_model_22_7d805947 | proof ready | key stage 11.95s | proving 12.79s | total 25.31s
+[local-node] 2026-12-07 16:38:42,665 [INFO] node-supervisor: Key cache | job=sub_model_22_7d805947 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:38:42,670 [INFO] coordinator: Completed job sub_model_22_7d805947 | request=req_f759c0c12294 | progress=22/52 (42.3%) | running=0 queued=30 failed=0
+[local-node] 2026-12-07 16:38:42,672 [INFO] node-supervisor: Reported job sub_model_22_7d805947: COMPLETED
+[coordinator] 2026-12-07 16:38:42,680 [INFO] coordinator: Assigned job sub_model_23_ebc76c03 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:38:42,681 [INFO] node-supervisor: Accepted job sub_model_23_ebc76c03 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:38:42,686 [INFO] node-supervisor: Job sub_model_23_ebc76c03 | Key cache miss | full
+[local-node] 2026-12-07 16:38:43,090 [INFO] node-supervisor: Job sub_model_23_ebc76c03 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=22/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:38:55,273 [INFO] node-supervisor: Job sub_model_23_ebc76c03 | Generating proof
+[local-node] 2026-12-07 16:39:07,030 [INFO] node-supervisor: Job sub_model_23_ebc76c03 | proof ready | key stage 12.18s | proving 11.60s | total 24.34s
+[local-node] 2026-12-07 16:39:07,788 [INFO] node-supervisor: Key cache | job=sub_model_23_ebc76c03 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:39:07,793 [INFO] coordinator: Completed job sub_model_23_ebc76c03 | request=req_f759c0c12294 | progress=23/52 (44.2%) | running=0 queued=29 failed=0
+[local-node] 2026-12-07 16:39:07,795 [INFO] node-supervisor: Reported job sub_model_23_ebc76c03: COMPLETED
+[coordinator] 2026-12-07 16:39:07,809 [INFO] coordinator: Assigned job sub_model_24_2510de33 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:39:07,810 [INFO] node-supervisor: Accepted job sub_model_24_2510de33 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:39:07,816 [INFO] node-supervisor: Job sub_model_24_2510de33 | Key cache miss | full
+[local-node] 2026-12-07 16:39:08,220 [INFO] node-supervisor: Job sub_model_24_2510de33 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=23/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:40:26,300 [INFO] node-supervisor: Job sub_model_24_2510de33 | Generating proof
+[local-node] 2026-12-07 16:41:57,127 [INFO] node-supervisor: Job sub_model_24_2510de33 | proof ready | key stage 78.07s | proving 90.33s | total 169.31s
+[local-node] 2026-12-07 16:42:02,653 [INFO] node-supervisor: Key cache | job=sub_model_24_2510de33 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:42:02,658 [INFO] coordinator: Completed job sub_model_24_2510de33 | request=req_f759c0c12294 | progress=24/52 (46.2%) | running=0 queued=28 failed=0
+[local-node] 2026-12-07 16:42:02,660 [INFO] node-supervisor: Reported job sub_model_24_2510de33: COMPLETED
+[coordinator] 2026-12-07 16:42:02,673 [INFO] coordinator: Assigned job sub_model_25_675e4958 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:42:02,675 [INFO] node-supervisor: Accepted job sub_model_25_675e4958 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:42:02,680 [INFO] node-supervisor: Job sub_model_25_675e4958 | Key cache miss | full
+[local-node] 2026-12-07 16:42:03,088 [INFO] node-supervisor: Job sub_model_25_675e4958 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=24/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:42:14,967 [INFO] node-supervisor: Job sub_model_25_675e4958 | Generating proof
+[local-node] 2026-12-07 16:42:27,377 [INFO] node-supervisor: Job sub_model_25_675e4958 | proof ready | key stage 11.87s | proving 12.23s | total 24.70s
+[local-node] 2026-12-07 16:42:28,143 [INFO] node-supervisor: Key cache | job=sub_model_25_675e4958 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:42:28,148 [INFO] coordinator: Completed job sub_model_25_675e4958 | request=req_f759c0c12294 | progress=25/52 (48.1%) | running=0 queued=27 failed=0
+[local-node] 2026-12-07 16:42:28,150 [INFO] node-supervisor: Reported job sub_model_25_675e4958: COMPLETED
+[coordinator] 2026-12-07 16:42:28,164 [INFO] coordinator: Assigned job sub_model_26_37c22ce6 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:42:28,165 [INFO] node-supervisor: Accepted job sub_model_26_37c22ce6 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:42:28,170 [INFO] node-supervisor: Job sub_model_26_37c22ce6 | Key cache miss | full
+[local-node] 2026-12-07 16:42:28,579 [INFO] node-supervisor: Job sub_model_26_37c22ce6 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=25/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:43:47,562 [INFO] node-supervisor: Job sub_model_26_37c22ce6 | Generating proof
+[local-node] 2026-12-07 16:45:19,262 [INFO] node-supervisor: Job sub_model_26_37c22ce6 | proof ready | key stage 78.98s | proving 91.24s | total 171.09s
+[local-node] 2026-12-07 16:45:24,858 [INFO] node-supervisor: Key cache | job=sub_model_26_37c22ce6 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:45:24,863 [INFO] coordinator: Completed job sub_model_26_37c22ce6 | request=req_f759c0c12294 | progress=26/52 (50.0%) | running=0 queued=26 failed=0
+[local-node] 2026-12-07 16:45:24,865 [INFO] node-supervisor: Reported job sub_model_26_37c22ce6: COMPLETED
+[coordinator] 2026-12-07 16:45:24,879 [INFO] coordinator: Assigned job sub_model_27_1433ec83 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:45:24,881 [INFO] node-supervisor: Accepted job sub_model_27_1433ec83 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:45:24,888 [INFO] node-supervisor: Job sub_model_27_1433ec83 | Key cache miss | full
+[local-node] 2026-12-07 16:45:25,299 [INFO] node-supervisor: Job sub_model_27_1433ec83 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=26/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:45:37,406 [INFO] node-supervisor: Job sub_model_27_1433ec83 | Generating proof
+[local-node] 2026-12-07 16:45:49,421 [INFO] node-supervisor: Job sub_model_27_1433ec83 | proof ready | key stage 12.10s | proving 11.84s | total 24.53s
+[local-node] 2026-12-07 16:45:50,167 [INFO] node-supervisor: Key cache | job=sub_model_27_1433ec83 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:45:50,172 [INFO] coordinator: Completed job sub_model_27_1433ec83 | request=req_f759c0c12294 | progress=27/52 (51.9%) | running=0 queued=25 failed=0
+[local-node] 2026-12-07 16:45:50,173 [INFO] node-supervisor: Reported job sub_model_27_1433ec83: COMPLETED
+[coordinator] 2026-12-07 16:45:50,185 [INFO] coordinator: Assigned job sub_model_28_cd911014 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:45:50,187 [INFO] node-supervisor: Accepted job sub_model_28_cd911014 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:45:50,191 [INFO] node-supervisor: Job sub_model_28_cd911014 | Key cache miss | full
+[local-node] 2026-12-07 16:45:50,601 [INFO] node-supervisor: Job sub_model_28_cd911014 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=27/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:46:02,448 [INFO] node-supervisor: Job sub_model_28_cd911014 | Generating proof
+[local-node] 2026-12-07 16:46:15,063 [INFO] node-supervisor: Job sub_model_28_cd911014 | proof ready | key stage 11.84s | proving 12.44s | total 24.87s
+[local-node] 2026-12-07 16:46:15,778 [INFO] node-supervisor: Key cache | job=sub_model_28_cd911014 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:46:15,783 [INFO] coordinator: Completed job sub_model_28_cd911014 | request=req_f759c0c12294 | progress=28/52 (53.8%) | running=0 queued=24 failed=0
+[local-node] 2026-12-07 16:46:15,785 [INFO] node-supervisor: Reported job sub_model_28_cd911014: COMPLETED
+[coordinator] 2026-12-07 16:46:15,798 [INFO] coordinator: Assigned job sub_model_29_8699b84f to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:46:15,800 [INFO] node-supervisor: Accepted job sub_model_29_8699b84f | predicted peak memory=unknown
+[local-node] 2026-12-07 16:46:15,805 [INFO] node-supervisor: Job sub_model_29_8699b84f | Key cache miss | full
+[local-node] 2026-12-07 16:46:16,213 [INFO] node-supervisor: Job sub_model_29_8699b84f | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=28/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:47:35,569 [INFO] node-supervisor: Job sub_model_29_8699b84f | Generating proof
+[local-node] 2026-12-07 16:49:03,370 [INFO] node-supervisor: Job sub_model_29_8699b84f | proof ready | key stage 79.35s | proving 87.30s | total 167.56s
+[local-node] 2026-12-07 16:49:08,969 [INFO] node-supervisor: Key cache | job=sub_model_29_8699b84f | bytes saved=8866761746
+[coordinator] 2026-12-07 16:49:08,977 [INFO] coordinator: Completed job sub_model_29_8699b84f | request=req_f759c0c12294 | progress=29/52 (55.8%) | running=0 queued=23 failed=0
+[local-node] 2026-12-07 16:49:08,980 [INFO] node-supervisor: Reported job sub_model_29_8699b84f: COMPLETED
+[coordinator] 2026-12-07 16:49:08,989 [INFO] coordinator: Assigned job sub_model_30_a5419749 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:49:08,990 [INFO] node-supervisor: Accepted job sub_model_30_a5419749 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:49:08,995 [INFO] node-supervisor: Job sub_model_30_a5419749 | Key cache miss | full
+[local-node] 2026-12-07 16:49:09,404 [INFO] node-supervisor: Job sub_model_30_a5419749 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=29/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:49:21,826 [INFO] node-supervisor: Job sub_model_30_a5419749 | Generating proof
+[local-node] 2026-12-07 16:49:34,565 [INFO] node-supervisor: Job sub_model_30_a5419749 | proof ready | key stage 12.42s | proving 12.58s | total 25.57s
+[local-node] 2026-12-07 16:49:35,276 [INFO] node-supervisor: Key cache | job=sub_model_30_a5419749 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:49:35,281 [INFO] coordinator: Completed job sub_model_30_a5419749 | request=req_f759c0c12294 | progress=30/52 (57.7%) | running=0 queued=22 failed=0
+[local-node] 2026-12-07 16:49:35,283 [INFO] node-supervisor: Reported job sub_model_30_a5419749: COMPLETED
+[coordinator] 2026-12-07 16:49:35,290 [INFO] coordinator: Assigned job sub_model_31_9de485af to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:49:35,291 [INFO] node-supervisor: Accepted job sub_model_31_9de485af | predicted peak memory=unknown
+[local-node] 2026-12-07 16:49:35,295 [INFO] node-supervisor: Job sub_model_31_9de485af | Key cache miss | full
+[local-node] 2026-12-07 16:49:35,703 [INFO] node-supervisor: Job sub_model_31_9de485af | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=30/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:50:54,409 [INFO] node-supervisor: Job sub_model_31_9de485af | Generating proof
+[local-node] 2026-12-07 16:52:25,864 [INFO] node-supervisor: Job sub_model_31_9de485af | proof ready | key stage 78.70s | proving 90.98s | total 170.57s
+[local-node] 2026-12-07 16:52:32,082 [INFO] node-supervisor: Key cache | job=sub_model_31_9de485af | bytes saved=8866761746
+[coordinator] 2026-12-07 16:52:32,087 [INFO] coordinator: Completed job sub_model_31_9de485af | request=req_f759c0c12294 | progress=31/52 (59.6%) | running=0 queued=21 failed=0
+[local-node] 2026-12-07 16:52:32,089 [INFO] node-supervisor: Reported job sub_model_31_9de485af: COMPLETED
+[coordinator] 2026-12-07 16:52:32,097 [INFO] coordinator: Assigned job sub_model_32_d1c8e9a4 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:52:32,098 [INFO] node-supervisor: Accepted job sub_model_32_d1c8e9a4 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:52:32,104 [INFO] node-supervisor: Job sub_model_32_d1c8e9a4 | Key cache miss | full
+[local-node] 2026-12-07 16:52:32,511 [INFO] node-supervisor: Job sub_model_32_d1c8e9a4 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=31/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:52:44,892 [INFO] node-supervisor: Job sub_model_32_d1c8e9a4 | Generating proof
+[local-node] 2026-12-07 16:52:57,092 [INFO] node-supervisor: Job sub_model_32_d1c8e9a4 | proof ready | key stage 12.38s | proving 12.03s | total 24.99s
+[local-node] 2026-12-07 16:52:57,788 [INFO] node-supervisor: Key cache | job=sub_model_32_d1c8e9a4 | bytes saved=1108347922
+[coordinator] 2026-12-07 16:52:57,793 [INFO] coordinator: Completed job sub_model_32_d1c8e9a4 | request=req_f759c0c12294 | progress=32/52 (61.5%) | running=0 queued=20 failed=0
+[local-node] 2026-12-07 16:52:57,795 [INFO] node-supervisor: Reported job sub_model_32_d1c8e9a4: COMPLETED
+[coordinator] 2026-12-07 16:52:57,807 [INFO] coordinator: Assigned job sub_model_33_93aa70ba to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:52:57,808 [INFO] node-supervisor: Accepted job sub_model_33_93aa70ba | predicted peak memory=unknown
+[local-node] 2026-12-07 16:52:57,813 [INFO] node-supervisor: Job sub_model_33_93aa70ba | Key cache miss | full
+[local-node] 2026-12-07 16:52:58,221 [INFO] node-supervisor: Job sub_model_33_93aa70ba | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=32/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:53:10,633 [INFO] node-supervisor: Job sub_model_33_93aa70ba | Generating proof
+[local-node] 2026-12-07 16:53:23,076 [INFO] node-supervisor: Job sub_model_33_93aa70ba | proof ready | key stage 12.41s | proving 12.28s | total 25.26s
+[local-node] 2026-12-07 16:53:23,802 [INFO] node-supervisor: Key cache | job=sub_model_33_93aa70ba | bytes saved=1108347922
+[coordinator] 2026-12-07 16:53:23,806 [INFO] coordinator: Completed job sub_model_33_93aa70ba | request=req_f759c0c12294 | progress=33/52 (63.5%) | running=0 queued=19 failed=0
+[local-node] 2026-12-07 16:53:23,808 [INFO] node-supervisor: Reported job sub_model_33_93aa70ba: COMPLETED
+[coordinator] 2026-12-07 16:53:23,820 [INFO] coordinator: Assigned job sub_model_34_dad0214a to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:53:23,821 [INFO] node-supervisor: Accepted job sub_model_34_dad0214a | predicted peak memory=unknown
+[local-node] 2026-12-07 16:53:23,825 [INFO] node-supervisor: Job sub_model_34_dad0214a | Key cache miss | full
+[local-node] 2026-12-07 16:53:24,230 [INFO] node-supervisor: Job sub_model_34_dad0214a | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=33/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:54:04,582 [INFO] node-supervisor: Job sub_model_34_dad0214a | Generating proof
+[local-node] 2026-12-07 16:54:51,454 [INFO] node-supervisor: Job sub_model_34_dad0214a | proof ready | key stage 40.35s | proving 46.57s | total 87.63s
+[local-node] 2026-12-07 16:54:54,309 [INFO] node-supervisor: Key cache | job=sub_model_34_dad0214a | bytes saved=4433382418
+[coordinator] 2026-12-07 16:54:54,316 [INFO] coordinator: Completed job sub_model_34_dad0214a | request=req_f759c0c12294 | progress=34/52 (65.4%) | running=0 queued=18 failed=0
+[local-node] 2026-12-07 16:54:54,318 [INFO] node-supervisor: Reported job sub_model_34_dad0214a: COMPLETED
+[coordinator] 2026-12-07 16:54:54,331 [INFO] coordinator: Assigned job sub_model_35_814e5855 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:54:54,332 [INFO] node-supervisor: Accepted job sub_model_35_814e5855 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:54:54,351 [INFO] node-supervisor: Job sub_model_35_814e5855 | Key cache miss | full
+[local-node] 2026-12-07 16:54:54,761 [INFO] node-supervisor: Job sub_model_35_814e5855 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=34/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:55:00,703 [INFO] node-supervisor: Job sub_model_35_814e5855 | Generating proof
+[local-node] 2026-12-07 16:55:06,981 [INFO] node-supervisor: Job sub_model_35_814e5855 | proof ready | key stage 5.94s | proving 6.15s | total 12.63s
+[local-node] 2026-12-07 16:55:07,373 [INFO] node-supervisor: Key cache | job=sub_model_35_814e5855 | bytes saved=554175506
+[coordinator] 2026-12-07 16:55:07,378 [INFO] coordinator: Completed job sub_model_35_814e5855 | request=req_f759c0c12294 | progress=35/52 (67.3%) | running=0 queued=17 failed=0
+[local-node] 2026-12-07 16:55:07,380 [INFO] node-supervisor: Reported job sub_model_35_814e5855: COMPLETED
+[coordinator] 2026-12-07 16:55:07,393 [INFO] coordinator: Assigned job sub_model_36_a70b3cc4 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:55:07,394 [INFO] node-supervisor: Accepted job sub_model_36_a70b3cc4 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:55:07,399 [INFO] node-supervisor: Job sub_model_36_a70b3cc4 | Key cache miss | full
+[local-node] 2026-12-07 16:55:07,808 [INFO] node-supervisor: Job sub_model_36_a70b3cc4 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=35/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:56:26,415 [INFO] node-supervisor: Job sub_model_36_a70b3cc4 | Generating proof
+[local-node] 2026-12-07 16:57:56,203 [INFO] node-supervisor: Job sub_model_36_a70b3cc4 | proof ready | key stage 78.60s | proving 89.33s | total 168.80s
+[local-node] 2026-12-07 16:58:01,842 [INFO] node-supervisor: Key cache | job=sub_model_36_a70b3cc4 | bytes saved=8866761746
+[coordinator] 2026-12-07 16:58:01,847 [INFO] coordinator: Completed job sub_model_36_a70b3cc4 | request=req_f759c0c12294 | progress=36/52 (69.2%) | running=0 queued=16 failed=0
+[local-node] 2026-12-07 16:58:01,849 [INFO] node-supervisor: Reported job sub_model_36_a70b3cc4: COMPLETED
+[coordinator] 2026-12-07 16:58:01,862 [INFO] coordinator: Assigned job sub_model_37_c7eee5f8 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:58:01,864 [INFO] node-supervisor: Accepted job sub_model_37_c7eee5f8 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:58:01,868 [INFO] node-supervisor: Job sub_model_37_c7eee5f8 | Key cache miss | full
+[local-node] 2026-12-07 16:58:02,278 [INFO] node-supervisor: Job sub_model_37_c7eee5f8 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=36/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:58:12,153 [INFO] node-supervisor: Job sub_model_37_c7eee5f8 | Generating proof
+[local-node] 2026-12-07 16:58:23,551 [INFO] node-supervisor: Job sub_model_37_c7eee5f8 | proof ready | key stage 9.87s | proving 11.20s | total 21.68s
+[local-node] 2026-12-07 16:58:24,295 [INFO] node-supervisor: Key cache | job=sub_model_37_c7eee5f8 | bytes saved=1108875554
+[coordinator] 2026-12-07 16:58:24,300 [INFO] coordinator: Completed job sub_model_37_c7eee5f8 | request=req_f759c0c12294 | progress=37/52 (71.2%) | running=0 queued=15 failed=0
+[local-node] 2026-12-07 16:58:24,303 [INFO] node-supervisor: Reported job sub_model_37_c7eee5f8: COMPLETED
+[coordinator] 2026-12-07 16:58:24,317 [INFO] coordinator: Assigned job sub_model_38_9f737fec to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:58:24,318 [INFO] node-supervisor: Accepted job sub_model_38_9f737fec | predicted peak memory=unknown
+[local-node] 2026-12-07 16:58:24,323 [INFO] node-supervisor: Job sub_model_38_9f737fec | Key cache miss | full
+[local-node] 2026-12-07 16:58:24,732 [INFO] node-supervisor: Job sub_model_38_9f737fec | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=37/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:58:30,471 [INFO] node-supervisor: Job sub_model_38_9f737fec | Generating proof
+[local-node] 2026-12-07 16:58:36,727 [INFO] node-supervisor: Job sub_model_38_9f737fec | proof ready | key stage 5.73s | proving 6.12s | total 12.40s
+[local-node] 2026-12-07 16:58:37,083 [INFO] node-supervisor: Key cache | job=sub_model_38_9f737fec | bytes saved=554175506
+[coordinator] 2026-12-07 16:58:37,088 [INFO] coordinator: Completed job sub_model_38_9f737fec | request=req_f759c0c12294 | progress=38/52 (73.1%) | running=0 queued=14 failed=0
+[local-node] 2026-12-07 16:58:37,091 [INFO] node-supervisor: Reported job sub_model_38_9f737fec: COMPLETED
+[coordinator] 2026-12-07 16:58:37,100 [INFO] coordinator: Assigned job sub_model_39_6eb8fab5 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:58:37,101 [INFO] node-supervisor: Accepted job sub_model_39_6eb8fab5 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:58:37,104 [INFO] node-supervisor: Job sub_model_39_6eb8fab5 | Key cache miss | full
+[local-node] 2026-12-07 16:58:37,513 [INFO] node-supervisor: Job sub_model_39_6eb8fab5 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=38/52 | running=1 | failed=0
+[local-node] 2026-12-07 16:58:43,408 [INFO] node-supervisor: Job sub_model_39_6eb8fab5 | Generating proof
+[local-node] 2026-12-07 16:58:49,894 [INFO] node-supervisor: Job sub_model_39_6eb8fab5 | proof ready | key stage 5.89s | proving 6.35s | total 12.79s
+[local-node] 2026-12-07 16:58:50,274 [INFO] node-supervisor: Key cache | job=sub_model_39_6eb8fab5 | bytes saved=554175506
+[coordinator] 2026-12-07 16:58:50,280 [INFO] coordinator: Completed job sub_model_39_6eb8fab5 | request=req_f759c0c12294 | progress=39/52 (75.0%) | running=0 queued=13 failed=0
+[local-node] 2026-12-07 16:58:50,281 [INFO] node-supervisor: Reported job sub_model_39_6eb8fab5: COMPLETED
+[coordinator] 2026-12-07 16:58:50,295 [INFO] coordinator: Assigned job sub_model_40_ab7e7fb6 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 16:58:50,296 [INFO] node-supervisor: Accepted job sub_model_40_ab7e7fb6 | predicted peak memory=unknown
+[local-node] 2026-12-07 16:58:50,300 [INFO] node-supervisor: Job sub_model_40_ab7e7fb6 | Key cache miss | full
+[local-node] 2026-12-07 16:58:50,709 [INFO] node-supervisor: Job sub_model_40_ab7e7fb6 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=39/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:00:07,615 [INFO] node-supervisor: Job sub_model_40_ab7e7fb6 | Generating proof
+[local-node] 2026-12-07 17:01:38,017 [INFO] node-supervisor: Job sub_model_40_ab7e7fb6 | proof ready | key stage 76.90s | proving 89.97s | total 167.72s
+[local-node] 2026-12-07 17:01:43,761 [INFO] node-supervisor: Key cache | job=sub_model_40_ab7e7fb6 | bytes saved=8866761746
+[coordinator] 2026-12-07 17:01:43,766 [INFO] coordinator: Completed job sub_model_40_ab7e7fb6 | request=req_f759c0c12294 | progress=40/52 (76.9%) | running=0 queued=12 failed=0
+[local-node] 2026-12-07 17:01:43,769 [INFO] node-supervisor: Reported job sub_model_40_ab7e7fb6: COMPLETED
+[coordinator] 2026-12-07 17:01:43,783 [INFO] coordinator: Assigned job sub_model_41_6894474e to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:01:43,785 [INFO] node-supervisor: Accepted job sub_model_41_6894474e | predicted peak memory=unknown
+[local-node] 2026-12-07 17:01:43,789 [INFO] node-supervisor: Job sub_model_41_6894474e | Key cache miss | full
+[local-node] 2026-12-07 17:01:44,198 [INFO] node-supervisor: Job sub_model_41_6894474e | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=40/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:01:50,466 [INFO] node-supervisor: Job sub_model_41_6894474e | Generating proof
+[local-node] 2026-12-07 17:01:57,008 [INFO] node-supervisor: Job sub_model_41_6894474e | proof ready | key stage 6.26s | proving 6.41s | total 13.22s
+[local-node] 2026-12-07 17:01:57,361 [INFO] node-supervisor: Key cache | job=sub_model_41_6894474e | bytes saved=554175506
+[coordinator] 2026-12-07 17:01:57,369 [INFO] coordinator: Completed job sub_model_41_6894474e | request=req_f759c0c12294 | progress=41/52 (78.8%) | running=0 queued=11 failed=0
+[local-node] 2026-12-07 17:01:57,372 [INFO] node-supervisor: Reported job sub_model_41_6894474e: COMPLETED
+[coordinator] 2026-12-07 17:01:57,386 [INFO] coordinator: Assigned job sub_model_42_1676fb57 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:01:57,387 [INFO] node-supervisor: Accepted job sub_model_42_1676fb57 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:01:57,391 [INFO] node-supervisor: Job sub_model_42_1676fb57 | Key cache miss | full
+[local-node] 2026-12-07 17:01:57,801 [INFO] node-supervisor: Job sub_model_42_1676fb57 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=41/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:03:15,143 [INFO] node-supervisor: Job sub_model_42_1676fb57 | Generating proof
+[local-node] 2026-12-07 17:04:42,397 [INFO] node-supervisor: Job sub_model_42_1676fb57 | proof ready | key stage 77.34s | proving 86.83s | total 165.01s
+[local-node] 2026-12-07 17:04:48,199 [INFO] node-supervisor: Key cache | job=sub_model_42_1676fb57 | bytes saved=8866761746
+[coordinator] 2026-12-07 17:04:48,206 [INFO] coordinator: Completed job sub_model_42_1676fb57 | request=req_f759c0c12294 | progress=42/52 (80.8%) | running=0 queued=10 failed=0
+[local-node] 2026-12-07 17:04:48,210 [INFO] node-supervisor: Reported job sub_model_42_1676fb57: COMPLETED
+[coordinator] 2026-12-07 17:04:48,224 [INFO] coordinator: Assigned job sub_model_43_cc45aaf0 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:04:48,225 [INFO] node-supervisor: Accepted job sub_model_43_cc45aaf0 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:04:48,229 [INFO] node-supervisor: Job sub_model_43_cc45aaf0 | Key cache miss | full
+[local-node] 2026-12-07 17:04:48,638 [INFO] node-supervisor: Job sub_model_43_cc45aaf0 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=42/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:04:54,547 [INFO] node-supervisor: Job sub_model_43_cc45aaf0 | Generating proof
+[local-node] 2026-12-07 17:05:00,820 [INFO] node-supervisor: Job sub_model_43_cc45aaf0 | proof ready | key stage 5.90s | proving 6.13s | total 12.59s
+[local-node] 2026-12-07 17:05:01,191 [INFO] node-supervisor: Key cache | job=sub_model_43_cc45aaf0 | bytes saved=554175506
+[coordinator] 2026-12-07 17:05:01,196 [INFO] coordinator: Completed job sub_model_43_cc45aaf0 | request=req_f759c0c12294 | progress=43/52 (82.7%) | running=0 queued=9 failed=0
+[local-node] 2026-12-07 17:05:01,199 [INFO] node-supervisor: Reported job sub_model_43_cc45aaf0: COMPLETED
+[coordinator] 2026-12-07 17:05:01,209 [INFO] coordinator: Assigned job sub_model_44_b4a09607 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:05:01,210 [INFO] node-supervisor: Accepted job sub_model_44_b4a09607 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:05:01,213 [INFO] node-supervisor: Job sub_model_44_b4a09607 | Key cache miss | full
+[local-node] 2026-12-07 17:05:01,624 [INFO] node-supervisor: Job sub_model_44_b4a09607 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=43/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:05:07,933 [INFO] node-supervisor: Job sub_model_44_b4a09607 | Generating proof
+[local-node] 2026-12-07 17:05:14,090 [INFO] node-supervisor: Job sub_model_44_b4a09607 | proof ready | key stage 6.30s | proving 6.00s | total 12.88s
+[local-node] 2026-12-07 17:05:14,461 [INFO] node-supervisor: Key cache | job=sub_model_44_b4a09607 | bytes saved=554175506
+[coordinator] 2026-12-07 17:05:14,465 [INFO] coordinator: Completed job sub_model_44_b4a09607 | request=req_f759c0c12294 | progress=44/52 (84.6%) | running=0 queued=8 failed=0
+[local-node] 2026-12-07 17:05:14,467 [INFO] node-supervisor: Reported job sub_model_44_b4a09607: COMPLETED
+[coordinator] 2026-12-07 17:05:14,481 [INFO] coordinator: Assigned job sub_model_45_01bedc37 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:05:14,482 [INFO] node-supervisor: Accepted job sub_model_45_01bedc37 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:05:14,487 [INFO] node-supervisor: Job sub_model_45_01bedc37 | Key cache miss | full
+[local-node] 2026-12-07 17:05:14,896 [INFO] node-supervisor: Job sub_model_45_01bedc37 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=44/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:06:32,586 [INFO] node-supervisor: Job sub_model_45_01bedc37 | Generating proof
+[local-node] 2026-12-07 17:07:58,477 [INFO] node-supervisor: Job sub_model_45_01bedc37 | proof ready | key stage 77.67s | proving 85.49s | total 163.99s
+[local-node] 2026-12-07 17:08:03,888 [INFO] node-supervisor: Key cache | job=sub_model_45_01bedc37 | bytes saved=8866761746
+[coordinator] 2026-12-07 17:08:03,893 [INFO] coordinator: Completed job sub_model_45_01bedc37 | request=req_f759c0c12294 | progress=45/52 (86.5%) | running=0 queued=7 failed=0
+[local-node] 2026-12-07 17:08:03,896 [INFO] node-supervisor: Reported job sub_model_45_01bedc37: COMPLETED
+[coordinator] 2026-12-07 17:08:03,911 [INFO] coordinator: Assigned job sub_model_46_98bae3c9 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:08:03,912 [INFO] node-supervisor: Accepted job sub_model_46_98bae3c9 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:08:03,916 [INFO] node-supervisor: Job sub_model_46_98bae3c9 | Key cache miss | full
+[local-node] 2026-12-07 17:08:04,323 [INFO] node-supervisor: Job sub_model_46_98bae3c9 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=45/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:08:10,455 [INFO] node-supervisor: Job sub_model_46_98bae3c9 | Generating proof
+[local-node] 2026-12-07 17:08:16,598 [INFO] node-supervisor: Job sub_model_46_98bae3c9 | proof ready | key stage 6.13s | proving 6.01s | total 12.68s
+[local-node] 2026-12-07 17:08:17,001 [INFO] node-supervisor: Key cache | job=sub_model_46_98bae3c9 | bytes saved=554175506
+[coordinator] 2026-12-07 17:08:17,006 [INFO] coordinator: Completed job sub_model_46_98bae3c9 | request=req_f759c0c12294 | progress=46/52 (88.5%) | running=0 queued=6 failed=0
+[local-node] 2026-12-07 17:08:17,008 [INFO] node-supervisor: Reported job sub_model_46_98bae3c9: COMPLETED
+[coordinator] 2026-12-07 17:08:17,016 [INFO] coordinator: Assigned job sub_model_47_c15d5820 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:08:17,018 [INFO] node-supervisor: Accepted job sub_model_47_c15d5820 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:08:17,022 [INFO] node-supervisor: Job sub_model_47_c15d5820 | Key cache miss | full
+[local-node] 2026-12-07 17:08:17,433 [INFO] node-supervisor: Job sub_model_47_c15d5820 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=46/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:09:34,851 [INFO] node-supervisor: Job sub_model_47_c15d5820 | Generating proof
+[local-node] 2026-12-07 17:11:04,878 [INFO] node-supervisor: Job sub_model_47_c15d5820 | proof ready | key stage 77.41s | proving 89.59s | total 167.86s
+[local-node] 2026-12-07 17:11:10,303 [INFO] node-supervisor: Key cache | job=sub_model_47_c15d5820 | bytes saved=8866761746
+[coordinator] 2026-12-07 17:11:10,308 [INFO] coordinator: Completed job sub_model_47_c15d5820 | request=req_f759c0c12294 | progress=47/52 (90.4%) | running=0 queued=5 failed=0
+[local-node] 2026-12-07 17:11:10,310 [INFO] node-supervisor: Reported job sub_model_47_c15d5820: COMPLETED
+[coordinator] 2026-12-07 17:11:10,323 [INFO] coordinator: Assigned job sub_model_48_643fb476 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:11:10,324 [INFO] node-supervisor: Accepted job sub_model_48_643fb476 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:11:10,328 [INFO] node-supervisor: Job sub_model_48_643fb476 | Key cache miss | full
+[local-node] 2026-12-07 17:11:10,738 [INFO] node-supervisor: Job sub_model_48_643fb476 | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=47/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:11:17,243 [INFO] node-supervisor: Job sub_model_48_643fb476 | Generating proof
+[local-node] 2026-12-07 17:11:23,782 [INFO] node-supervisor: Job sub_model_48_643fb476 | proof ready | key stage 6.50s | proving 6.39s | total 13.45s
+[local-node] 2026-12-07 17:11:24,161 [INFO] node-supervisor: Key cache | job=sub_model_48_643fb476 | bytes saved=554175506
+[coordinator] 2026-12-07 17:11:24,166 [INFO] coordinator: Completed job sub_model_48_643fb476 | request=req_f759c0c12294 | progress=48/52 (92.3%) | running=0 queued=4 failed=0
+[local-node] 2026-12-07 17:11:24,168 [INFO] node-supervisor: Reported job sub_model_48_643fb476: COMPLETED
+[coordinator] 2026-12-07 17:11:24,175 [INFO] coordinator: Assigned job sub_model_49_4e06e4dc to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:11:24,176 [INFO] node-supervisor: Accepted job sub_model_49_4e06e4dc | predicted peak memory=unknown
+[local-node] 2026-12-07 17:11:24,179 [INFO] node-supervisor: Job sub_model_49_4e06e4dc | Key cache miss | full
+[local-node] 2026-12-07 17:11:24,589 [INFO] node-supervisor: Job sub_model_49_4e06e4dc | Generating PK/VK
+Request req_f759c0c12294 | in_progress | completed=48/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:11:30,306 [INFO] node-supervisor: Job sub_model_49_4e06e4dc | Generating proof
+[local-node] 2026-12-07 17:11:36,507 [INFO] node-supervisor: Job sub_model_49_4e06e4dc | proof ready | key stage 5.71s | proving 6.05s | total 12.33s
+[local-node] 2026-12-07 17:11:36,886 [INFO] node-supervisor: Key cache | job=sub_model_49_4e06e4dc | bytes saved=554175506
+[coordinator] 2026-12-07 17:11:36,891 [INFO] coordinator: Completed job sub_model_49_4e06e4dc | request=req_f759c0c12294 | progress=49/52 (94.2%) | running=0 queued=3 failed=0
+[local-node] 2026-12-07 17:11:36,893 [INFO] node-supervisor: Reported job sub_model_49_4e06e4dc: COMPLETED
+[coordinator] 2026-12-07 17:11:36,900 [INFO] coordinator: Assigned job sub_model_50_83455a07 to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:11:36,901 [INFO] node-supervisor: Accepted job sub_model_50_83455a07 | predicted peak memory=unknown
+[local-node] 2026-12-07 17:11:36,908 [INFO] node-supervisor: Job sub_model_50_83455a07 | Key cache miss | full
+[local-node] 2026-12-07 17:11:37,317 [INFO] node-supervisor: Job sub_model_50_83455a07 | Generating PK/VK
+[local-node] 2026-12-07 17:11:38,892 [INFO] node-supervisor: Job sub_model_50_83455a07 | Generating proof
+[local-node] 2026-12-07 17:11:40,534 [INFO] node-supervisor: Job sub_model_50_83455a07 | proof ready | key stage 1.57s | proving 1.58s | total 3.62s
+[local-node] 2026-12-07 17:11:40,621 [INFO] node-supervisor: Key cache | job=sub_model_50_83455a07 | bytes saved=138546194
+[coordinator] 2026-12-07 17:11:40,627 [INFO] coordinator: Completed job sub_model_50_83455a07 | request=req_f759c0c12294 | progress=50/52 (96.2%) | running=0 queued=2 failed=0
+[local-node] 2026-12-07 17:11:40,628 [INFO] node-supervisor: Reported job sub_model_50_83455a07: COMPLETED
+[coordinator] 2026-12-07 17:11:40,635 [INFO] coordinator: Assigned job sub_model_51_871b470d to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:11:40,636 [INFO] node-supervisor: Accepted job sub_model_51_871b470d | predicted peak memory=unknown
+[local-node] 2026-12-07 17:11:40,638 [INFO] node-supervisor: Job sub_model_51_871b470d | Key cache miss | full
+Request req_f759c0c12294 | in_progress | completed=50/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:11:41,045 [INFO] node-supervisor: Job sub_model_51_871b470d | Generating PK/VK
+[local-node] 2026-12-07 17:11:41,981 [INFO] node-supervisor: Job sub_model_51_871b470d | Generating proof
+[local-node] 2026-12-07 17:11:43,325 [INFO] node-supervisor: Job sub_model_51_871b470d | proof ready | key stage 0.93s | proving 1.28s | total 2.69s
+[local-node] 2026-12-07 17:11:43,419 [INFO] node-supervisor: Key cache | job=sub_model_51_871b470d | bytes saved=138546194
+[coordinator] 2026-12-07 17:11:43,424 [INFO] coordinator: Completed job sub_model_51_871b470d | request=req_f759c0c12294 | progress=51/52 (98.1%) | running=0 queued=1 failed=0
+[local-node] 2026-12-07 17:11:43,426 [INFO] node-supervisor: Reported job sub_model_51_871b470d: COMPLETED
+[coordinator] 2026-12-07 17:11:43,435 [INFO] coordinator: Assigned job sub_model_52_dac09ccb to local-node | request=req_f759c0c12294
+[local-node] 2026-12-07 17:11:43,436 [INFO] node-supervisor: Accepted job sub_model_52_dac09ccb | predicted peak memory=unknown
+[local-node] 2026-12-07 17:11:43,438 [INFO] node-supervisor: Job sub_model_52_dac09ccb | Key cache miss | full
+[local-node] 2026-12-07 17:11:43,847 [INFO] node-supervisor: Job sub_model_52_dac09ccb | Generating PK/VK
+[local-node] 2026-12-07 17:11:45,199 [INFO] node-supervisor: Job sub_model_52_dac09ccb | Generating proof
+Request req_f759c0c12294 | in_progress | completed=51/52 | running=1 | failed=0
+[local-node] 2026-12-07 17:11:46,766 [INFO] node-supervisor: Job sub_model_52_dac09ccb | proof ready | key stage 1.35s | proving 1.48s | total 3.33s
+[local-node] 2026-12-07 17:11:46,888 [INFO] node-supervisor: Key cache | job=sub_model_52_dac09ccb | bytes saved=138546194
+[coordinator] 2026-12-07 17:11:46,894 [INFO] coordinator: Completed job sub_model_52_dac09ccb | request=req_f759c0c12294 | progress=52/52 (100.0%) | running=0 queued=0 failed=0
+[coordinator] 2026-12-07 17:11:46,897 [WARNING] coordinator: Request req_f759c0c12294 | verification skipped (benchmark only)
+[coordinator] 2026-12-07 17:11:46,897 [INFO] coordinator: Request req_f759c0c12294 completed (unverified).
+[local-node] 2026-12-07 17:11:46,897 [INFO] node-supervisor: Reported job sub_model_52_dac09ccb: COMPLETED
+Request req_f759c0c12294 | completed | completed=52/52 | running=0 | failed=0
+2026-12-07 17:11:50,813 [INFO] All workloads completed
+2026-12-07 17:11:50,813 [INFO] Stopping local-node
+[local-node] 2026-12-07 17:11:50,814 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[local-node] 2026-12-07 17:11:50,815 [INFO] node-supervisor: Node supervisor stopped successfully
+2026-12-07 17:11:50,978 [INFO] local-node exited successfully
+2026-12-07 17:11:50,978 [INFO] Stopping coordinator
+[coordinator] 2026-12-07 17:11:50,978 [INFO] coordinator: Shutdown requested; stopping coordinator
+[coordinator] 2026-12-07 17:11:50,980 [INFO] coordinator: Coordinator stopped successfully
+2026-12-07 17:11:51,092 [INFO] coordinator exited successfully
+2026-12-07 17:11:51,097 [INFO] Generating request profiling reports (including partial results)
+2026-12-07 17:11:51,323 [INFO] Saved /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910/requests/req_f759c0c12294/reports/phase_report.csv (936 phase occurrences)
+2026-12-07 17:11:51,328 [INFO] Cleaning temporary storage according to output settings
+2026-12-07 17:11:51,404 [INFO] Deleted canonical request data for req_f759c0c12294; reusable setup and experiment records retained
+2026-12-07 17:11:51,405 [INFO] Experiment completed successfully
+2026-12-07 17:11:51,405 [INFO] Results saved to /data/shared/pwatters/project/zkinfer/experiments/runs/2026-12-07_16-04-14_resnet20_cifar100_p1_c1_fifo_d5ce5910
