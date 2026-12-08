@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""Four-node serving performance comparison.
-
-Requires numpy and matplotlib.
-
-Run:
-    python plot_serving_performance.py --output figures
-
-Each measurement is:
-    (mean proof-delivery latency in seconds,
-     proof-delivery makespan in seconds,
-     completed requests)
-
-None indicates an unmeasured configuration.
-OOM, FAIL and TIMEOUT indicate observed unsuccessful configurations.
-INFEAS denotes profiled memory infeasibility, not an observed OOM.
-Lists of tuples represent repeated experiments.
-
-Only compare matching four-prover, warm-cache experiments.
-"""
 
 from pathlib import Path
 import argparse
@@ -53,21 +34,28 @@ BURSTS = [1, 2, 4, 8]
 
 # --------------------------------------------------
 # Measured results
-# All timings are in seconds.
+#
+# Each tuple contains:
+#   (mean latency in seconds,
+#    makespan in seconds,
+#    completed requests)
+#
+# None = unavailable measurement
+# OOM = memory infeasibility
 # --------------------------------------------------
 
 DATA = {
-    'NanoGPT': {
+    "NanoGPT": {
         "EZKL": ["OOM"] * 4,
 
-        'EZKL (Partitioned)': [
+        "EZKL (Partitioned)": [
             (704.117844, 704.117844, 1),
             (913.766179, 1080.635843, 2),
             (1437.760220, 1798.530033, 4),
             (2676.236872, 3276.561268, 8),
         ],
 
-        'zkServe': [
+        "zkServe": [
             (329.685832, 329.685832, 1),
             (423.537605, 502.711948, 2),
             (599.252285, 839.363314, 4),
@@ -75,35 +63,35 @@ DATA = {
         ],
     },
 
-    'ResNet20': {
+    "ResNet20": {
         "EZKL": ["OOM"] * 4,
 
-        'EZKL (Partitioned)': [
+        "EZKL (Partitioned)": [
             (1033.2322, 1033.2322, 1),
             (1888.686536, 1939.772106, 2),
             (3584.4982775, 3733.283899, 4),
             (6981.25660975, 7275.294332, 8),
         ],
 
-        'zkServe': [
+        "zkServe": [
             (437.470816, 437.470816, 1),
             (642.3678795, 820.182614, 2),
-            None,
+            (1058.00196475, 1589.123461, 4),
             None,
         ],
     },
 
-    'MobileNetV1': {
-       "EZKL": ["OOM"] * 4,
+    "MobileNetV1": {
+        "EZKL": ["OOM"] * 4,
 
-        'EZKL (Partitioned)': [
+        "EZKL (Partitioned)": [
             (1370.745943, 1370.745943, 1),
             None,
             None,
             None,
         ],
 
-        'zkServe': [
+        "zkServe": [
             None,
             None,
             None,
@@ -124,7 +112,7 @@ GOLD = "#C19A58"
 STYLE = {
     "EZKL": {
         "color": GREY,
-        "hatch": "///",
+        "hatch": "",
     },
     "EZKL (Partitioned)": {
         "color": BLUE,
@@ -187,9 +175,7 @@ def stats(cell, metric, burst):
     trials = [cell] if isinstance(cell, tuple) else cell
 
     if not trials:
-        raise ValueError(
-            "Empty repetition list; use None instead."
-        )
+        raise ValueError("Empty repetition list.")
 
     values = []
 
@@ -197,8 +183,8 @@ def stats(cell, metric, burst):
 
         if isinstance(trial, str) or trial is None:
             raise ValueError(
-                "Mixed successful and failed trials must "
-                "be reported separately."
+                "Mixed successful and failed trials "
+                "must be reported separately."
             )
 
         latency, makespan, completed = trial
@@ -218,12 +204,12 @@ def stats(cell, metric, burst):
 
         if metric == "latency":
 
-            # Convert seconds to minutes
+            # Seconds to minutes
             value = latency / 60
 
         elif metric == "throughput":
 
-            # Completed requests per hour
+            # Requests per hour
             value = 3600 * completed / makespan
 
         else:
@@ -243,34 +229,33 @@ def stats(cell, metric, burst):
 
 
 # --------------------------------------------------
-# Shared y-axis limits for each metric
+# Independent y-axis limits
 # --------------------------------------------------
 
-def get_upper_limit(metric):
+def get_upper_limit(model, metric):
 
     upper = 0.0
 
-    for model in MODELS:
-        for system in SYSTEMS:
+    for system in SYSTEMS:
 
-            cells = DATA[model][system]
+        cells = DATA[model][system]
 
-            if len(cells) != len(BURSTS):
-                raise ValueError(
-                    f"{model}/{system}: incorrect cell count"
-                )
+        if len(cells) != len(BURSTS):
+            raise ValueError(
+                f"{model}/{system}: incorrect cell count"
+            )
 
-            for burst, cell in zip(BURSTS, cells):
+        for burst, cell in zip(BURSTS, cells):
 
-                value, error, status = stats(
-                    cell, metric, burst
-                )
+            value, error, status = stats(
+                cell, metric, burst
+            )
 
-                if not status:
-                    upper = max(upper, value + error)
+            if not status:
+                upper = max(upper, value + error)
 
-    # Leave some headroom above the tallest bar
-    return upper * 1.12 if upper > 0 else 1.0
+    # Additional headroom above tallest bar
+    return upper * 1.15 if upper > 0 else 1.0
 
 
 # --------------------------------------------------
@@ -281,7 +266,6 @@ def annotate_status(ax, pos, status):
 
     if status == "N/M":
 
-        # Unmeasured configurations are not failures
         ax.text(
             pos,
             0.025,
@@ -295,7 +279,6 @@ def annotate_status(ax, pos, status):
 
     else:
 
-        # Identify observed failures or profiled infeasibility
         ax.text(
             pos,
             0.025,
@@ -320,24 +303,19 @@ def plot():
         len(MODELS),
         figsize=(7.16, 3.25),
         sharex=True,
-        sharey="row",
+        sharey=False,
         squeeze=False,
     )
 
     x = np.arange(len(BURSTS))
 
-    group_width = 0.78
+    group_width = 0.84
     bar_width = group_width / len(SYSTEMS)
 
     metrics = [
         ("latency", "Mean latency (min)"),
         ("throughput", "Throughput (req/h)"),
     ]
-
-    upper_limits = {
-        metric: get_upper_limit(metric)
-        for metric, _ in metrics
-    }
 
     for j, model in enumerate(MODELS):
 
@@ -346,6 +324,7 @@ def plot():
             ax = axs[i, j]
 
             missing = []
+            measured = False
 
             # --------------------------------------
             # Grouped bars
@@ -377,6 +356,8 @@ def plot():
                         missing.append((pos, status))
                         continue
 
+                    measured = True
+
                     ax.bar(
                         pos,
                         value,
@@ -396,21 +377,12 @@ def plot():
                     )
 
             # --------------------------------------
-            # Axis styling
+            # Independent axis limits
             # --------------------------------------
-
-            ax.set_axisbelow(True)
-
-            ax.grid(
-                axis="y",
-                linestyle=":",
-                linewidth=0.6,
-                alpha=0.65,
-            )
 
             ax.set_ylim(
                 0,
-                upper_limits[metric],
+                get_upper_limit(model, metric),
             )
 
             ax.set_xlim(
@@ -425,11 +397,33 @@ def plot():
                 MaxNLocator(nbins=4)
             )
 
+            if not measured:
+                ax.set_yticks([])
+
+            # --------------------------------------
+            # Axis styling
+            # --------------------------------------
+
+            ax.set_axisbelow(True)
+
+            ax.grid(
+                axis="y",
+                linestyle=":",
+                linewidth=0.6,
+                alpha=0.65,
+            )
+
             ax.tick_params(
                 axis="both",
                 length=2.5,
                 width=0.7,
                 pad=3,
+            )
+
+            # Keep y-axis tick labels on every panel
+            ax.tick_params(
+                axis="y",
+                labelleft=True,
             )
 
             # --------------------------------------
@@ -453,7 +447,7 @@ def plot():
                 )
 
             # --------------------------------------
-            # Row labels
+            # Shared metric labels
             # --------------------------------------
 
             if j == 0:
@@ -461,14 +455,6 @@ def plot():
                 ax.set_ylabel(
                     ylabel,
                     labelpad=5,
-                )
-
-            else:
-
-                ax.tick_params(
-                    axis="y",
-                    labelleft=False,
-                    length=0,
                 )
 
     # --------------------------------------------------
@@ -511,6 +497,7 @@ def plot():
 
     # --------------------------------------------------
     # Layout
+    # Extra horizontal spacing for independent y-axes
     # --------------------------------------------------
 
     fig.subplots_adjust(
@@ -518,8 +505,8 @@ def plot():
         right=0.985,
         bottom=0.15,
         top=0.83,
-        wspace=0.15,
-        hspace=0.22,
+        wspace=0.30,
+        hspace=0.25,
     )
 
     return fig
@@ -531,9 +518,7 @@ def plot():
 
 def main():
 
-    parser = argparse.ArgumentParser(
-        description=__doc__
-    )
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "--output",
