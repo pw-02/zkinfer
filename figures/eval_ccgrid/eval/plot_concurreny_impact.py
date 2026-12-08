@@ -1,25 +1,33 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+from matplotlib.ticker import MaxNLocator
 
 # --------------------------------------------------
 # Data
 # --------------------------------------------------
 
-models = ["NanoGPT", "ResNet20"]
+models = ["GPT", "ResNet"]
 
-policies = ["Fixed (1)", "Fixed (2)", "ZkServe"]
+policies = ["Fixed (1)", "Fixed (2)", "Dynamic (zkServe)"]
 
-latency = {
+# Mean request latency in seconds
+latency_seconds = {
     "Fixed (1)": [6718.997100625, 16809.65],
     "Fixed (2)": [3439.5773005, 8420.15],
-    "ZkServe":   [1034.827092875, 3817.707587],
+    "Dynamic (zkServe)": [1034.827092875, 3817.707587],
 }
 
+# Convert to minutes
+latency = {
+    policy: np.array(values) / 60
+    for policy, values in latency_seconds.items()
+}
+
+# Throughput in requests/hour
 throughput = {
     "Fixed (1)": [4.281306010311309, 1.713],
     "Fixed (2)": [8.359295345466505, 3.419],
-    "ZkServe":   [23.32300875834452, 6.826018211521268],
+    "Dynamic (zkServe)": [23.32300875834452, 6.826018211521268],
 }
 
 # --------------------------------------------------
@@ -43,13 +51,13 @@ plt.rcParams.update({
 colors = {
     "Fixed (1)": "#B9BDC2",
     "Fixed (2)": "#7399B5",
-    "ZkServe":   "#C19A58",
+    "Dynamic (zkServe)": "#C19A58",
 }
 
 hatches = {
     "Fixed (1)": "",
     "Fixed (2)": "//",
-    "ZkServe":   "",
+    "Dynamic (zkServe)": "",
 }
 
 # --------------------------------------------------
@@ -65,7 +73,7 @@ x = np.arange(len(models))
 width = 0.24
 
 panels = [
-    (latency, "Mean latency (s)", "(a) Request latency"),
+    (latency, "Mean latency (min)", "(a) Request latency"),
     (throughput, "Throughput (req/h)", "(b) Throughput"),
 ]
 
@@ -114,14 +122,12 @@ for ax, (data, ylabel, title) in zip(axes, panels):
         direction="out",
         length=2.5,
         width=0.6,
+        pad=2,
     )
 
 # Axis formatting
-axes[0].set_ylim(0, 18000)
-axes[0].set_yticks([0, 5000, 10000, 15000])
-axes[0].yaxis.set_major_formatter(
-    StrMethodFormatter("{x:,.0f}")
-)
+axes[0].set_ylim(0, 300)
+axes[0].set_yticks([0, 100, 200, 300])
 
 axes[1].set_ylim(0, 26)
 axes[1].set_yticks([0, 5, 10, 15, 20, 25])
@@ -139,8 +145,8 @@ fig.legend(
     bbox_to_anchor=(0.5, 1.0),
     ncol=3,
     frameon=False,
-    columnspacing=1.0,
-    handlelength=1.5,
+    columnspacing=0.9,
+    handlelength=1.4,
     handletextpad=0.4,
 )
 
@@ -149,11 +155,11 @@ fig.legend(
 # --------------------------------------------------
 
 fig.subplots_adjust(
-    left=0.19,
+    left=0.15,
     right=0.99,
     bottom=0.15,
     top=0.75,
-    wspace=0.70,
+    wspace=0.60,
 )
 
 fig.savefig(
