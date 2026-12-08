@@ -36,12 +36,13 @@ git pull --rebase && git push
 
 git pull origin ccgrid-upstream-v23
 tmux new -s scheduling
-for model in nano_gpt_2_layers_32_embd resnet20_cifar100; do
+for model in mobilenetv1_cifar10; do
     python -u -m experiments.run_local_exp \
         --config experiments/config/scheduling_eval.yaml \
         --workload "$model" \
         --timeout 21600 || break
 done
+
 
 
 3. Determine the memory budget

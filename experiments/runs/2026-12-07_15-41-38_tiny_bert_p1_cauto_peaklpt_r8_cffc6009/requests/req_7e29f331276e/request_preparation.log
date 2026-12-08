@@ -1,0 +1,63 @@
+INFO:preparation:Preparing request req_7e29f331276e using split_mode=fixed operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/121 | sub_model_1
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /home/pwatters/projects/zkinfer/storage/cache/bert_tiny_44155c6d439e3fe0/p1_simplified/slice_c21584e79321561d
+INFO:zkinfer.preparation.progress:Partition 1/121 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 1/121 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/121 | witness ready | 0.00s | logrows=15
+INFO:zkinfer.preparation.progress:Partition 2/121 | sub_model_2
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /home/pwatters/projects/zkinfer/storage/cache/bert_tiny_44155c6d439e3fe0/p1_simplified/slice_275ac5c539172c57
+INFO:zkinfer.preparation.progress:Partition 2/121 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 2/121 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 2/121 | witness ready | 0.00s | logrows=15
+INFO:zkinfer.preparation.progress:Partition 3/121 | sub_model_3
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache hit: /home/pwatters/projects/zkinfer/storage/cache/bert_tiny_44155c6d439e3fe0/p1_simplified/slice_71d02dcc16cf69c7
+INFO:zkinfer.preparation.progress:Partition 3/121 | circuit cache hit | calibration 0.00s | compilation 0.00s
+INFO:zkinfer.preparation.progress:Partition 3/121 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 3/121 | witness ready | 0.00s | logrows=15
+INFO:zkinfer.preparation.progress:Partition 4/121 | sub_model_4
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /home/pwatters/projects/zkinfer/storage/cache/bert_tiny_44155c6d439e3fe0/p1_simplified/gather_add_48dd069f8c85e913
+INFO:zkinfer.preparation.progress:Calibrating circuit
+ERROR:ezkl.tensor.var:There are too many values to flush for this column size, try setting the logrows to a higher value (eg. --logrows 22 on the cli)
+ERROR:ezkl.graph.model:[halo2] General synthesis error
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /home/pwatters/projects/zkinfer/storage/cache/bert_tiny_44155c6d439e3fe0/p1_simplified/gather_add_48dd069f8c85e913
+INFO:zkinfer.preparation.progress:Calibrating circuit
+ERROR:ezkl.tensor.var:There are too many values to flush for this column size, try setting the logrows to a higher value (eg. --logrows 22 on the cli)
+ERROR:ezkl.graph.model:[halo2] General synthesis error
+Traceback (most recent call last):
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 419, in prepare_partitions
+    setup = _prepare_setup(
+            ^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 317, in _prepare_setup
+    settings, compiled, cal_s, comp_s = _run_setup(
+                                        ^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 244, in _run_setup
+    ezkl.gen_settings(str(model), str(settings), py_run_args=args)
+RuntimeError: Failed to generate settings: [graph] [halo2] General synthesis error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pwatters/projects/zkinfer/zkinfer/runtime/preparation_process.py", line 56, in run
+    jobs = builder.build_jobs(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/runtime/request_builder.py", line 63, in build_jobs
+    return self._build_jobs_with_workspace(request, shared_storage, setup_store, max_retries,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/runtime/request_builder.py", line 77, in _build_jobs_with_workspace
+    return self._build_jobs(request, shared_storage, setup_store, max_retries,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/runtime/request_builder.py", line 357, in _build_jobs
+    prepared = prepare_partitions(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 427, in prepare_partitions
+    setup = _prepare_setup(
+            ^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 317, in _prepare_setup
+    settings, compiled, cal_s, comp_s = _run_setup(
+                                        ^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/backends/ezkl/preparation.py", line 244, in _run_setup
+    ezkl.gen_settings(str(model), str(settings), py_run_args=args)
+RuntimeError: Failed to generate settings: [graph] [halo2] General synthesis error
