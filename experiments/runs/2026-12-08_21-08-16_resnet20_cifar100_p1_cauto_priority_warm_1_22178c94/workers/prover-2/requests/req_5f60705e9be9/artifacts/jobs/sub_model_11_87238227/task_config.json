@@ -1,0 +1,103 @@
+{
+  "node_id": "prover-2",
+  "request_id": "req_5f60705e9be9",
+  "job_id": "sub_model_11_87238227",
+  "setup_key": "694643a725594a915501fa54d9db42e4cf77345adb287ef3294c582ebb679502",
+  "model_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/model.onnx",
+  "input_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/input.json",
+  "setup_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/setup",
+  "tmp_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227",
+  "output_dir": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/artifacts/jobs/sub_model_11_87238227",
+  "output_prefix": "storage/requests/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/req_5f60705e9be9/proofs/00010_694643a725594a91",
+  "output_backend": "s3",
+  "output_s3_bucket": "zkinfer",
+  "history_key": "694643a725594a915501fa54d9db42e4cf77345adb287ef3294c582ebb679502:rayon-8",
+  "setup_read_only": false,
+  "prepared_witness_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/witness",
+  "prepared_settings_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/settings",
+  "prepared_compiled_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/compiled",
+  "cached_pk_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/keys/compact/pk.json",
+  "cached_vk_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/keys/compact/vk.json",
+  "srs_dir": "/home/ubuntu/zkinfer/srs",
+  "publish_keys": false,
+  "resource_sampling_interval_sec": 5.0,
+  "model_materialize_time_s": 0.07516888300233404,
+  "input_materialize_time_s": 0.06636390799758374,
+  "transfer_metrics": {
+    "model": {
+      "uri": "storage/cache/resnet20_cifar100_d686c424574d59c6/p1_simplified/add_f29578e5b13775f5/model.onnx",
+      "backend": "s3",
+      "bytes_downloaded": 377,
+      "bytes_referenced": 0,
+      "materialize_time(s)": 0.07516888300233404,
+      "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/model.onnx"
+    },
+    "input": {
+      "uri": "storage/requests/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/req_5f60705e9be9/inputs/00010_694643a725594a91.prepared.json",
+      "backend": "s3",
+      "bytes_downloaded": 1251,
+      "bytes_referenced": 0,
+      "materialize_time(s)": 0.06636390799758374,
+      "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/input.json"
+    },
+    "setup": {
+      "setup_key": "694643a725594a915501fa54d9db42e4cf77345adb287ef3294c582ebb679502",
+      "shared_setup_uri": "storage/cache/resnet20_cifar100_d686c424574d59c6/p1_simplified/add_f29578e5b13775f5",
+      "files": {
+        "pk.json": {
+          "bytes": 336594357,
+          "source": "s3"
+        },
+        "vk.json": {
+          "bytes": 1049863,
+          "source": "s3"
+        }
+      },
+      "paths": {
+        "pk.json": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/keys/compact/pk.json",
+        "vk.json": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/keys/compact/vk.json"
+      },
+      "bytes_downloaded": 337644220,
+      "bytes_referenced": 0,
+      "local_hit": false,
+      "remote_hit": true,
+      "restore_time(s)": 5.263790039000014
+    },
+    "prepared": {
+      "settings": {
+        "uri": "storage/cache/resnet20_cifar100_d686c424574d59c6/p1_simplified/add_f29578e5b13775f5/settings.json",
+        "backend": "s3",
+        "bytes_downloaded": 1341,
+        "bytes_referenced": 0,
+        "materialize_time(s)": 0.07363297800111468,
+        "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/settings"
+      },
+      "compiled": {
+        "uri": "storage/cache/resnet20_cifar100_d686c424574d59c6/p1_simplified/add_f29578e5b13775f5/network.compiled",
+        "backend": "s3",
+        "bytes_downloaded": 1049908,
+        "bytes_referenced": 0,
+        "materialize_time(s)": 0.13450334899971494,
+        "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/compiled"
+      },
+      "witness": {
+        "uri": "storage/requests/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/req_5f60705e9be9/prepared/00010_694643a725594a91/witness.json",
+        "backend": "s3",
+        "bytes_downloaded": 7503102,
+        "bytes_referenced": 0,
+        "materialize_time(s)": 0.1402100609993795,
+        "local_path": "/home/ubuntu/zkinfer/experiments/runs/2026-12-08_21-08-16_resnet20_cifar100_p1_cauto_priority_warm_1_22178c94/requests/req_5f60705e9be9/tmp/sub_model_11_87238227/transfer/witness"
+      }
+    },
+    "prepare_local_task_time(s)": 5.754439197000465
+  },
+  "stage_admission_dir": "/home/ubuntu/zkinfer/storage/node/runtime",
+  "stage_admission_enabled": false,
+  "admission_mode": "whole_job",
+  "memory_safety_reserve_gb": 8.0,
+  "history_percentile": 0.9,
+  "use_resource_history": true,
+  "predicted_peak_memory_gb": 4.747394561767578,
+  "lease_id": "sub_model_11_87238227-9a279731",
+  "keep_proof_artifacts": false
+}

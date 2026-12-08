@@ -1,0 +1,16 @@
+INFO:preparation:Preparing request req_c9fb51a2d652 using split_mode=fixed operators_per_partition=1 simplify_model=True
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:preparation:Resource profile not found for sub_model_1 at storage/cache/nano_gpt_2_layers_32_embd_77cc30d970ebd71b/p1_simplified/gather_add_3f3bece12d5bc3fc/rayon-8/resource_profile.json; using conservative defaults
+Traceback (most recent call last):
+  File "/home/ubuntu/zkinfer/zkinfer/runtime/preparation_process.py", line 56, in run
+    jobs = builder.build_jobs(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/zkinfer/zkinfer/runtime/request_builder.py", line 63, in build_jobs
+    return self._build_jobs_with_workspace(request, shared_storage, setup_store, max_retries,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/zkinfer/zkinfer/runtime/request_builder.py", line 74, in _build_jobs_with_workspace
+    return self._build_jobs(request, shared_storage, setup_store, max_retries,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/zkinfer/zkinfer/runtime/request_builder.py", line 182, in _build_jobs
+    raise ValueError(f"Missing planned resource profile for {partition.name}")
+ValueError: Missing planned resource profile for sub_model_1
