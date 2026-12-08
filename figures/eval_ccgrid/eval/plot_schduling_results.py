@@ -1,7 +1,10 @@
+#!/usr/bin/env python3
+
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
+
 
 # ---------------------------------------------------------
 # Experimental results
@@ -24,24 +27,27 @@ makespan_seconds = {
     "zkServe": [1213.135865, 4292.364999, 2760.970824],
 }
 
+# Convert latency to minutes
 latency = {
-    policy: np.array(values) / 60
+    policy: np.asarray(values) / 60.0
     for policy, values in latency_seconds.items()
 }
 
+# Convert makespan to requests per hour
 throughput = {
-    policy: 8 * 3600 / np.array(values)
+    policy: 8 * 3600 / np.asarray(values)
     for policy, values in makespan_seconds.items()
 }
+
 
 # ---------------------------------------------------------
 # Figure style
 # ---------------------------------------------------------
 
 colors = {
-    "RR-FIFO": "#B9BDC1",
-    "RR-LPT":  "#7297AD",
-    "zkServe": "#C4A15D",
+    "RR-FIFO": "#B9BDC2",
+    "RR-LPT":  "#7399B5",
+    "zkServe": "#C19A58",
 }
 
 hatches = {
@@ -51,21 +57,29 @@ hatches = {
 }
 
 plt.rcParams.update({
-    "font.family": "sans-serif",
+    "font.family": "DejaVu Sans",
     "font.size": 8,
     "axes.labelsize": 8,
     "axes.titlesize": 9,
     "xtick.labelsize": 7,
     "ytick.labelsize": 7,
     "legend.fontsize": 8,
+
     "axes.linewidth": 0.8,
     "hatch.linewidth": 0.5,
+
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
+
+    "savefig.dpi": 600,
 })
 
+
 # ---------------------------------------------------------
-# Plot
+# Figure
 # ---------------------------------------------------------
 
 fig, axes = plt.subplots(
@@ -89,9 +103,15 @@ panels = [
     ),
 ]
 
+
+# ---------------------------------------------------------
+# Grouped bars
+# ---------------------------------------------------------
+
 for ax, (data, ylabel, title) in zip(axes, panels):
 
     for i, policy in enumerate(policies):
+
         ax.bar(
             x + (i - 1) * width,
             data[policy],
@@ -106,11 +126,22 @@ for ax, (data, ylabel, title) in zip(axes, panels):
 
     ax.set_xticks(x)
     ax.set_xticklabels(workloads)
-    ax.set_ylabel(ylabel)
-    ax.set_title(title, pad=5)
 
-    ax.set_xlim(-0.5, len(workloads) - 0.5)
-    ax.set_ylim(bottom=0)
+    ax.set_ylabel(ylabel, labelpad=4)
+
+    # Panel titles above the plots
+    ax.set_title(
+        title,
+        fontsize=9,
+        pad=5,
+    )
+
+    ax.set_xlim(
+        -0.5,
+        len(workloads) - 0.5,
+    )
+
+    ax.set_axisbelow(True)
 
     ax.grid(
         axis="y",
@@ -118,11 +149,7 @@ for ax, (data, ylabel, title) in zip(axes, panels):
         linewidth=0.6,
         color="#D0D0D0",
         alpha=0.8,
-        zorder=0,
     )
-
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
 
     ax.tick_params(
         axis="both",
@@ -131,14 +158,22 @@ for ax, (data, ylabel, title) in zip(axes, panels):
         pad=2,
     )
 
+
+# ---------------------------------------------------------
 # Axis limits and ticks
+# ---------------------------------------------------------
+
 axes[0].set_ylim(0, 80)
 axes[0].set_yticks([0, 20, 40, 60, 80])
 
-axes[1].set_ylim(0, 28)
+axes[1].set_ylim(0, 26)
 axes[1].set_yticks([0, 5, 10, 15, 20, 25])
 
+
+# ---------------------------------------------------------
 # Shared legend
+# ---------------------------------------------------------
+
 handles, labels = axes[0].get_legend_handles_labels()
 
 fig.legend(
@@ -151,28 +186,42 @@ fig.legend(
     columnspacing=1.0,
     handlelength=1.4,
     handletextpad=0.4,
+    borderaxespad=0.2,
 )
 
+
+# ---------------------------------------------------------
+# Layout
+# ---------------------------------------------------------
+
 fig.subplots_adjust(
-    left=0.13,
+    left=0.15,
     right=0.99,
     bottom=0.14,
     top=0.76,
-    wspace=0.55,
+    wspace=0.60,
 )
 
+
 # ---------------------------------------------------------
-# Save
+# Export
 # ---------------------------------------------------------
 
-output = Path("scheduling_policy.pdf")
+output = Path("figures/evaluation")
+output.mkdir(parents=True, exist_ok=True)
 
-fig.savefig(
-    output,
-    bbox_inches="tight",
-    pad_inches=0.02,
-)
+for ext in ["pdf", "png"]:
 
-print(f"Saved figure to {output.resolve()}")
+    path = output / f"scheduling_policy.{ext}"
 
-plt.show()
+    fig.savefig(
+        path,
+        dpi=600,
+        facecolor="white",
+        bbox_inches="tight",
+        pad_inches=0.02,
+    )
+
+    print(f"Saved: {path}")
+
+plt.close(fig)
