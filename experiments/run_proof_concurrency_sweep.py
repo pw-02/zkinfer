@@ -109,6 +109,94 @@ def warm_peak(run_dir, expected_requests):
     return max(peaks)
 
 
+def cached_peak(cfg):
+    """Read the exact workload's warm profiles without running any proofs."""
+    import hashlib
+    import logging
+    from types import SimpleNamespace
+    from experiments.run_local_exp import load_workload_cfg
+    from zkinfer.runtime.request_builder import RequestBuilder, EZKL_SETUP_IDENTITY
+    from zkinfer.runtime.resource_profiles import get_profile_estimates, max_stage_memory_gb
+    from zkinfer.backends.ezkl.preparation import (
+        PREPARATION_VERSION, partition_specs, dependency_order, validate_settings,
+    )
+    from zkinfer.storage.shared_store import SharedStorage
+    from zkinfer.storage.partition_cache import metadata, matches
+
+    workload = load_workload_cfg(cfg.workload)
+    request = SimpleNamespace(
+        request_id="profile-preflight", name=workload.name,
+        onnx_model_path=workload.onnx_file, input_data_path=workload.input_file,
+        split_mode="fixed" if cfg.partitioning.enabled else "none",
+        ops_per_chunk=int(cfg.partitioning.size),
+        simplify_model=bool(cfg.partitioning.simplify),
+        input_shapes=workload.get("input_shapes"), preparation_metrics={},
+    )
+    builder = RequestBuilder(logging.getLogger(__name__), witness_preparation="upfront")
+    parts = list(builder._load_or_split_model(request))
+    if not parts:
+        raise ValueError("No expected partitions")
+    by_name = {part.name: part for part in parts}
+    specs = {part.name: partition_specs(part) for part in parts}
+    order, producers = dependency_order(specs)
+    cache = Path(str(cfg.cache.path)).resolve()
+    profiles = Path(str(cfg.resource_model.get("path") or cache)).resolve()
+    store = SharedStorage("filesystem", str(cache), str(cache))
+    threads = cfg.resources.prover_threads
+    thread_label = "rayon-auto" if threads is None else f"rayon-{threads}"
+    scales, peaks = {}, []
+    for name in order:
+        part = by_name[name]
+        model = part.model.SerializeToString()
+        label = ("monolithic" if request.split_mode == "none" else
+                 "_".join(dict.fromkeys(n.op_type.lower() for n in part.model.graph.node)) or "partition")
+        namespace = store.partition_path(
+            Path(request.onnx_model_path).stem, part.parent_hash, model, label,
+            split_mode=request.split_mode, ops_per_chunk=request.ops_per_chunk,
+            simplify_model=request.simplify_model, bind=False,
+        )
+        directory = cache / namespace
+        circuit = metadata(directory).get("circuit", {})
+        hashes = circuit.get("sha256", {})
+        inputs, outputs = specs[name]
+        incoming = {scales[spec.name] for spec in inputs if spec.name in producers}
+        candidate = next(iter(incoming)) if len(incoming) == 1 else None
+        if incoming and (candidate is None or candidate > cfg.partitioning.max_propagated_scale):
+            if not cfg.partitioning.allow_boundary_rescale:
+                raise ValueError(f"Cannot propagate scales for {name}")
+            candidate = None
+        expected = dict(version=PREPARATION_VERSION, model=hashlib.sha256(model).hexdigest(),
+                        candidate_scale=candidate, visibility=["public", "public", "fixed"])
+        identity = circuit.get("identity", {})
+        if (any(k not in identity or identity[k] != v for k, v in expected.items())
+                or set(hashes) != {"settings.json", "network.compiled"}
+                or not matches(directory, hashes)):
+            raise RuntimeError(f"Missing or incompatible cached circuit: {directory}; run without --skip-profiling")
+        settings = json.loads((directory / "settings.json").read_text())
+        _, output_scales = validate_settings(settings, len(inputs), len(outputs))
+        scales.update((spec.name, scale) for spec, scale in zip(outputs, output_scales))
+        setup_key = store.setup_key_for_model(model, {
+            **EZKL_SETUP_IDENTITY, "prepared_version": PREPARATION_VERSION,
+            "settings_sha256": hashes["settings.json"], "compiled_sha256": hashes["network.compiled"],
+        })
+        path = profiles / namespace / thread_label / "resource_profile.json"
+        if not path.is_file():
+            raise RuntimeError(f"Missing resource profile: {path}; run without --skip-profiling")
+        profile = json.loads(path.read_text())
+        duration = float(get_profile_estimates(profile).get("job_runtime_s") or 0)
+        peak = max_stage_memory_gb(profile)
+        if (profile.get("setup_key") != setup_key or not math.isfinite(duration)
+                or duration <= 0 or not math.isfinite(peak) or peak <= 0):
+            raise RuntimeError(f"Incompatible resource profile: {path}; run without --skip-profiling")
+        # Keep the fixed-cap bound at least as conservative as the observed RSS.
+        samples = [float(profile.get("max_process_memory(GB)") or 0)]
+        samples.extend(float(o.get("peak_memory_gb") or 0)
+                       for o in profile.get("_resource_history", {}).get("observations", []))
+        peaks.append(max(peak, *samples))
+    print(f"{cfg.workload}: reusing profiles for {len(parts)} proof jobs", flush=True)
+    return max(peaks)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", default="experiments/config/scheduling_eval.yaml")
@@ -117,6 +205,7 @@ def main():
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--profile-repeats", type=int, default=1)
     p.add_argument("--timeout", type=float, default=21600)
+    p.add_argument("--skip-profiling", action="store_true", help="Reuse compatible local profiles; skip warm-up and profiling")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--resume", type=Path, help="Resume an existing sweep directory")
     a = p.parse_args()
@@ -127,6 +216,8 @@ def main():
         p.error(f"Resume directory does not exist: {root}")
     plan = dict(config=str(Path(a.config)), workloads=a.workloads, caps=a.caps,
                 repeats=a.repeats, profile_repeats=a.profile_repeats)
+    if a.skip_profiling:
+        plan["skip_profiling"] = True
     plan_path = root / "sweep_plan.json"
     if a.resume and plan_path.exists():
         if json.loads(plan_path.read_text()) != plan:
@@ -145,7 +236,8 @@ def main():
         if max(a.caps) * base.resources.prover_threads > base.resources.prover_cpu_budget:
             p.error("Fixed concurrency exceeds CPU budget")
         configs.append((workload, base, budget))
-        print(f"{workload}: warm-up + {a.profile_repeats} profile runs; fixed {a.caps} and dynamic; {budget} GiB")
+        phase = "reuse cached profiles" if a.skip_profiling else f"warm-up + {a.profile_repeats} profile runs"
+        print(f"{workload}: {phase}; fixed {a.caps} and dynamic; {budget} GiB")
     if a.dry_run:
         return
     root.mkdir(parents=True, exist_ok=bool(a.resume))
@@ -164,22 +256,25 @@ def main():
                     raise RuntimeError(f"Duplicate summary entry: {key}")
                 previous[key] = row
     for workload, base, budget in configs:
-        profile = OmegaConf.create(OmegaConf.to_container(base, resolve=True))
-        profile.requests.concurrency = 1
-        profile.scheduling.policy = "fifo"
-        profile.scheduling.max_jobs_per_prover = 1
-        profile.scheduling.memory_admission = "disabled"
-        profile.scheduling.memory_budget_gib = None
-        profile.resource_model.use_history = False
-        profile.resource_model.update_history = False
-        run_case(root, workload + "_warmup", profile, a.timeout, resume=bool(a.resume))
-        profile.resource_model.update_history = True
-        peaks = []
-        for rep in range(1, a.profile_repeats + 1):
-            run_dir, _ = run_case(root, f"{workload}_profile_{rep}", profile, a.timeout, resume=bool(a.resume))
-            peaks.append(warm_peak(run_dir, 1))
-        peak = max(peaks)
-        print(f"{workload}: observed max RSS {peak:.3f} GiB", flush=True)
+        if a.skip_profiling:
+            peak = cached_peak(base)
+        else:
+            profile = OmegaConf.create(OmegaConf.to_container(base, resolve=True))
+            profile.requests.concurrency = 1
+            profile.scheduling.policy = "fifo"
+            profile.scheduling.max_jobs_per_prover = 1
+            profile.scheduling.memory_admission = "disabled"
+            profile.scheduling.memory_budget_gib = None
+            profile.resource_model.use_history = False
+            profile.resource_model.update_history = False
+            run_case(root, workload + "_warmup", profile, a.timeout, resume=bool(a.resume))
+            profile.resource_model.update_history = True
+            peaks = []
+            for rep in range(1, a.profile_repeats + 1):
+                run_dir, _ = run_case(root, f"{workload}_profile_{rep}", profile, a.timeout, resume=bool(a.resume))
+                peaks.append(warm_peak(run_dir, 1))
+            peak = max(peaks)
+        print(f"{workload}: profiled peak bound {peak:.3f} GiB", flush=True)
         if peak > budget:
             raise RuntimeError(f"{workload}: individual job exceeds memory budget")
         for cap in [*a.caps, None]:
