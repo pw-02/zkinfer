@@ -12,7 +12,8 @@ Each measurement is:
      completed requests)
 
 None indicates an unmeasured configuration.
-OOM, FAIL and TIMEOUT indicate unsuccessful configurations.
+OOM, FAIL and TIMEOUT indicate observed unsuccessful configurations.
+INFEAS denotes profiled memory infeasibility, not an observed OOM.
 Lists of tuples represent repeated experiments.
 
 Only compare matching four-prover, warm-cache experiments.
@@ -56,56 +57,53 @@ BURSTS = [1, 2, 4, 8]
 # --------------------------------------------------
 
 DATA = {
-    "NanoGPT": {
-        # Monolithic peak RSS: 375.62 GiB
+    'NanoGPT': {
         "EZKL": ["OOM"] * 4,
 
-        "EZKL (Partitioned)": [
+        'EZKL (Partitioned)': [
             (704.117844, 704.117844, 1),
             (913.766179, 1080.635843, 2),
             (1437.760220, 1798.530033, 4),
             (2676.236872, 3276.561268, 8),
         ],
 
-        "zkServe": [
-            None,
-            None,
-            None,
-            None,
+        'zkServe': [
+            (329.685832, 329.685832, 1),
+            (423.537605, 502.711948, 2),
+            (599.252285, 839.363314, 4),
+            (940.869218125, 1525.613864, 8),
         ],
     },
 
-    "ResNet20": {
-        # Monolithic peak RSS: 523.00 GiB
+    'ResNet20': {
         "EZKL": ["OOM"] * 4,
 
-        "EZKL (Partitioned)": [
+        'EZKL (Partitioned)': [
             (1033.2322, 1033.2322, 1),
             (1888.686536, 1939.772106, 2),
             (3584.4982775, 3733.283899, 4),
-            "FAIL",
+            (6981.25660975, 7275.294332, 8),
         ],
 
-        "zkServe": [
-            None,
-            None,
+        'zkServe': [
+            (437.470816, 437.470816, 1),
+            (642.3678795, 820.182614, 2),
             None,
             None,
         ],
     },
 
-    "MobileNetV1": {
-        # Monolithic peak RSS: 260.84 GiB
-        "EZKL": ["OOM"] * 4,
+    'MobileNetV1': {
+       "EZKL": ["OOM"] * 4,
 
-        "EZKL (Partitioned)": [
+        'EZKL (Partitioned)': [
             (1370.745943, 1370.745943, 1),
             None,
             None,
             None,
         ],
 
-        "zkServe": [
+        'zkServe': [
             None,
             None,
             None,
@@ -297,7 +295,7 @@ def annotate_status(ax, pos, status):
 
     else:
 
-        # Explicitly identify observed failures
+        # Identify observed failures or profiled infeasibility
         ax.text(
             pos,
             0.025,

@@ -37,14 +37,13 @@ node_labels = [str(n) for n in node_counts]
 
 # Fixed workload: 8 concurrent requests
 strong = {
-    "EZKL (Partitioned)": [np.nan, np.nan, 3276.561268],
-    "zkServe":            [np.nan, np.nan, np.nan],
+    "EZKL (Partitioned)": [np.nan, np.nan, 1798.530033],
+    "zkServe":            [np.nan, np.nan, 839.363314],
 }
 
-# Proportional workload: 2, 4, 8 concurrent requests
 weak = {
-    "EZKL (Partitioned)": [np.nan, np.nan, 2676.236872],
-    "zkServe":            [np.nan, np.nan, np.nan],
+    "EZKL (Partitioned)": [np.nan, np.nan, 1437.760220],
+    "zkServe":            [np.nan, np.nan, 599.252285],
 }
 
 # --------------------------------------------------
