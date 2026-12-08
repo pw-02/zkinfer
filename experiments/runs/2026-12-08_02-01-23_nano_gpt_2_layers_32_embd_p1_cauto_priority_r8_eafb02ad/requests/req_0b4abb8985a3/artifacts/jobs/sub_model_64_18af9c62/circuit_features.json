@@ -1,0 +1,171 @@
+{
+  "setup_key": "0856f299d027031701998ab4c2e8615731cba1777b2ed4e35f46d9fe06affa28",
+  "lease_id": "sub_model_64_18af9c62-30ca9415",
+  "profiling_mode": "research",
+  "rayon_num_threads": "8",
+  "settings": {
+    "run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 10,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 18,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "num_rows": 113664,
+    "total_assignments": 227328,
+    "total_const_size": 2,
+    "total_dynamic_col_size": 0,
+    "max_dynamic_input_len": 0,
+    "num_dynamic_lookups": 0,
+    "num_shuffles": 0,
+    "total_shuffle_col_size": 0,
+    "einsum_params": {
+      "equations": [
+        [
+          "abcde,abcde->abcd",
+          {
+            "a": 1,
+            "b": 4,
+            "c": 64,
+            "d": 64,
+            "e": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "e": 2,
+            "d": 8,
+            "a": 1,
+            "b": 4,
+            "c": 64
+          }
+        ],
+        [
+          "abmk,abkn->abmn",
+          {
+            "n": 8,
+            "k": 64,
+            "b": 4,
+            "m": 64,
+            "a": 1
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "c": 64,
+            "b": 4,
+            "a": 1,
+            "d": 8,
+            "e": 2
+          }
+        ],
+        [
+          "abcde,abcde->abcd",
+          {
+            "a": 1,
+            "c": 64,
+            "b": 4,
+            "e": 2,
+            "d": 8
+          }
+        ]
+      ],
+      "total_einsum_col_size": 297800
+    },
+    "model_instance_shapes": [
+      [
+        1,
+        4,
+        64,
+        64
+      ],
+      [
+        1,
+        4,
+        64,
+        8
+      ],
+      [
+        1,
+        4,
+        64,
+        8
+      ]
+    ],
+    "model_output_scales": [
+      26
+    ],
+    "model_input_scales": [
+      13,
+      13
+    ],
+    "module_sizes": {
+      "polycommit": [],
+      "poseidon": [
+        0,
+        [
+          0
+        ]
+      ]
+    },
+    "required_lookups": [],
+    "required_range_checks": [
+      [
+        0,
+        16383
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "check_mode": "UNSAFE",
+    "version": "0.0.0",
+    "num_blinding_factors": null,
+    "timestamp": 1795975822934,
+    "input_types": [
+      "F32",
+      "F32"
+    ],
+    "output_types": [
+      "F32"
+    ]
+  },
+  "halo2": {
+    "blinding_factors": 5,
+    "cs_degree": 5,
+    "k": 18,
+    "minimum_rows": 8,
+    "n": 262144,
+    "num_advice_columns": 18,
+    "num_challenges": 3,
+    "num_fixed_columns": 22,
+    "num_instance_columns": 1,
+    "num_selectors": 48
+  },
+  "rayon_pool_size": 8
+}

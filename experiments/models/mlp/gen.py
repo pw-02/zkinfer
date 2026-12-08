@@ -19,15 +19,17 @@ EXPERIMENTS_DIR = MODEL_DIR.parent.parent
 PROJECT_DIR = EXPERIMENTS_DIR.parent
 WORKLOAD_DIR = EXPERIMENTS_DIR / "config" / "workload"
 
+# CONFIGURATIONS = [
+#     (2, 128),
+#     (4, 128),
+#     (8, 128),
+#     (4, 256),
+#     (4, 512),
+#     (4, 1024),
+# ]
 CONFIGURATIONS = [
-    (2, 128),
-    (4, 128),
-    (8, 128),
-    (4, 256),
-    (4, 512),
-    (4, 1024),
+    (32, 256),
 ]
-
 
 class MLP(nn.Module):
     def __init__(self, depth, width):
