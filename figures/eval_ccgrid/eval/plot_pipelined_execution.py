@@ -1,27 +1,77 @@
-import argparse
+#!/usr/bin/env python3
+
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-
-
-# --------------------------------------------------
-# Arguments
-# --------------------------------------------------
-parser = argparse.ArgumentParser()
-parser.add_argument("--csv", required=True)
-parser.add_argument(
-    "--output",
-    default="pipelined_execution.pdf",
+from matplotlib.ticker import (
+    MaxNLocator,
+    ScalarFormatter,
+    NullLocator,
 )
-args = parser.parse_args()
+
+
+# --------------------------------------------------
+# Experimental results
+# All raw timings are in seconds.
+# --------------------------------------------------
+
+models = ["GPT", "ResNet"]
+
+first_job_ready = {
+    "Batch": [
+        638.0704931728542,
+        368.18382824771106,
+    ],
+    "zkServe": [
+        6.8410836746916175,
+        7.5944341160357,
+    ],
+}
+
+proof_delivery = {
+    "Batch": [
+        3071.635579,
+        4489.347287,
+    ],
+    "zkServe": [
+        1469.932961,
+        2322.592391,
+    ],
+}
+
+# Convert proof delivery latency to minutes
+proof_delivery_min = {
+    system: np.asarray(values) / 60.0
+    for system, values in proof_delivery.items()
+}
 
 
 # --------------------------------------------------
 # Plot configuration
 # --------------------------------------------------
+
+BLUE = "#7399B5"
+GOLD = "#C19A58"
+
+systems = ["Batch", "zkServe"]
+
+styles = {
+    "Batch": {
+        "color": BLUE,
+        "hatch": "//",
+    },
+    "zkServe": {
+        "color": GOLD,
+        "hatch": "",
+    },
+}
+
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 8,
@@ -30,136 +80,108 @@ plt.rcParams.update({
     "xtick.labelsize": 8,
     "ytick.labelsize": 8,
     "legend.fontsize": 8,
+
     "axes.linewidth": 0.7,
-    "hatch.linewidth": 0.5,
+    "xtick.major.width": 0.7,
+    "ytick.major.width": 0.7,
+
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
+
+    "hatch.linewidth": 0.6,
+    "savefig.dpi": 600,
 })
-
-COLORS = {
-    "batch": "#7399B5",
-    "streaming": "#C19A58",
-}
-
-HATCHES = {
-    "batch": "//",
-    "streaming": "",
-}
-
-LABELS = {
-    "batch": "Batch",
-    "streaming": "zkServe",
-}
-
-MODES = ["batch", "streaming"]
-
-MODEL_ORDER = ["GPT", "ResNet", "MobileNet"]
-
-
-# --------------------------------------------------
-# Load measured results
-# --------------------------------------------------
-df = pd.read_csv(args.csv)
-
-models = [
-    m for m in MODEL_ORDER
-    if m in df["model"].unique()
-]
-
-if not models:
-    raise ValueError("No supported workloads found")
-
-for model in models:
-    for mode in MODES:
-        subset = df[
-            (df["model"] == model)
-            & (df["dispatch"] == mode)
-        ]
-
-        if subset.empty:
-            raise ValueError(
-                f"Missing results: {model}, {mode}"
-            )
-
-df["proof_delivery_latency_min"] = (
-    df["proof_delivery_latency_s"] / 60
-)
 
 
 # --------------------------------------------------
 # Figure
 # --------------------------------------------------
+
 fig, axes = plt.subplots(
-    1, 2,
-    figsize=(3.5, 1.95),
+    1,
+    2,
+    figsize=(3.5, 2.10),
 )
 
 x = np.arange(len(models))
-width = 0.32
+width = 0.34
+
+panels = [
+    (
+        first_job_ready,
+        "First job ready (s)",
+        "(a) Job readiness",
+    ),
+    (
+        proof_delivery_min,
+        "Proof delivery (min)",
+        "(b) Proof delivery",
+    ),
+]
 
 
-def plot_panel(ax, metric, ylabel, panel_label):
+# --------------------------------------------------
+# Draw grouped bars
+# --------------------------------------------------
 
-    for i, mode in enumerate(MODES):
+for j, (ax, panel) in enumerate(zip(axes, panels)):
 
-        subset = df[df["dispatch"] == mode]
+    data, ylabel, panel_title = panel
 
-        grouped = (
-            subset.groupby("model")[metric]
-            .agg(["mean", "std", "count"])
-            .reindex(models)
-        )
+    for i, system in enumerate(systems):
 
-        means = grouped["mean"].to_numpy()
-        stds = grouped["std"].fillna(0).to_numpy()
+        offset = (
+            i - (len(systems) - 1) / 2
+        ) * width
 
-        offset = (i - 0.5) * width
+        values = np.asarray(data[system], dtype=float)
+
+        # Logarithmic bars require a positive baseline.
+        bottom = 1.0 if j == 0 else 0.0
 
         ax.bar(
             x + offset,
-            means,
-            width=width,
-            color=COLORS[mode],
-            hatch=HATCHES[mode],
-            edgecolor="black",
-            linewidth=0.6,
+            values - bottom,
+            bottom=bottom,
+            width=width * 0.92,
+            color=styles[system]["color"],
+            hatch=styles[system]["hatch"],
+            edgecolor="#333333",
+            linewidth=0.45,
             zorder=3,
-            yerr=stds if np.any(
-                grouped["count"] > 1
-            ) else None,
-            error_kw={
-                "elinewidth": 0.7,
-                "capsize": 2,
-                "capthick": 0.7,
-            },
         )
 
     ax.set_xticks(x)
     ax.set_xticklabels(models)
-    ax.set_ylabel(ylabel)
-    ax.set_ylim(bottom=0)
+
+    ax.set_xlim(-0.5, len(models) - 0.5)
+
+    ax.set_ylabel(ylabel, labelpad=4)
 
     ax.set_axisbelow(True)
+
     ax.grid(
         axis="y",
+        which="major",
         linestyle=":",
         linewidth=0.6,
-        alpha=0.7,
+        alpha=0.65,
     )
-
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
 
     ax.tick_params(
         axis="both",
         length=2.5,
-        width=0.6,
+        width=0.7,
         pad=2,
     )
 
     ax.text(
-        0.5, -0.27,
-        panel_label,
+        0.5,
+        -0.24,
+        panel_title,
         transform=ax.transAxes,
         ha="center",
         va="top",
@@ -168,144 +190,142 @@ def plot_panel(ax, metric, ylabel, panel_label):
 
 
 # --------------------------------------------------
-# Panel (a): First job readiness
+# Panel (a): logarithmic scale
 # --------------------------------------------------
-plot_panel(
-    axes[0],
-    metric="first_job_ready_s",
-    ylabel="Time (s)",
-    panel_label="(a) First job readiness",
+
+axes[0].set_yscale("log")
+
+axes[0].set_ylim(1, 1000)
+
+axes[0].set_yticks([
+    1,
+    10,
+    100,
+    1000,
+])
+
+axes[0].yaxis.set_major_formatter(
+    ScalarFormatter()
+)
+
+axes[0].yaxis.set_minor_locator(
+    NullLocator()
 )
 
 
 # --------------------------------------------------
-# Panel (b): Request proof-delivery latency
+# Panel (b): linear scale
 # --------------------------------------------------
-plot_panel(
-    axes[1],
-    metric="proof_delivery_latency_min",
-    ylabel="Latency (min)",
-    panel_label="(b) Proof delivery",
-)
+
+axes[1].set_ylim(0, 85)
+
+axes[1].set_yticks([
+    0,
+    20,
+    40,
+    60,
+    80,
+])
 
 
 # --------------------------------------------------
 # Shared legend
 # --------------------------------------------------
+
 handles = [
     Patch(
-        facecolor=COLORS[mode],
-        edgecolor="black",
-        linewidth=0.6,
-        hatch=HATCHES[mode],
-        label=LABELS[mode],
+        facecolor=styles[system]["color"],
+        hatch=styles[system]["hatch"],
+        edgecolor="#333333",
+        linewidth=0.45,
+        label=system,
     )
-    for mode in MODES
+    for system in systems
 ]
 
 fig.legend(
     handles=handles,
     loc="upper center",
-    bbox_to_anchor=(0.5, 1.0),
+    bbox_to_anchor=(0.5, 0.99),
     ncol=2,
     frameon=False,
-    handlelength=1.7,
+    handlelength=1.5,
     handletextpad=0.5,
-    columnspacing=1.5,
+    columnspacing=1.6,
+    borderaxespad=0.2,
 )
 
 
 # --------------------------------------------------
-# Layout and export
+# Layout
 # --------------------------------------------------
+
 fig.subplots_adjust(
-    left=0.14,
-    right=0.98,
+    left=0.19,
+    right=0.985,
     bottom=0.25,
     top=0.82,
-    wspace=0.48,
+    wspace=0.65,
 )
-
-output = Path(args.output)
-output.parent.mkdir(parents=True, exist_ok=True)
-
-fig.savefig(
-    output,
-    bbox_inches="tight",
-    pad_inches=0.025,
-    dpi=300,
-)
-
-print(f"Saved figure to {output}")
 
 
 # --------------------------------------------------
-# Print results for paper prose
+# Export
 # --------------------------------------------------
-print("\nPipelined execution improvements")
-print("-" * 55)
 
-for model in models:
+output = Path("figures/evaluation")
+output.mkdir(parents=True, exist_ok=True)
 
-    batch = df[
-        (df["model"] == model)
-        & (df["dispatch"] == "batch")
-    ]
+for ext in ["pdf", "png"]:
 
-    streaming = df[
-        (df["model"] == model)
-        & (df["dispatch"] == "streaming")
-    ]
+    path = output / f"pipelined_execution.{ext}"
 
-    b_ready = batch["first_job_ready_s"].mean()
-    s_ready = streaming["first_job_ready_s"].mean()
+    fig.savefig(
+        path,
+        dpi=600,
+        facecolor="white",
+    )
 
-    b_latency = batch[
-        "proof_delivery_latency_s"
-    ].mean()
+    print(f"Saved: {path}")
 
-    s_latency = streaming[
-        "proof_delivery_latency_s"
-    ].mean()
+plt.close(fig)
 
-    ready_reduction = (
-        100 * (1 - s_ready / b_ready)
+
+# --------------------------------------------------
+# Performance statistics
+# --------------------------------------------------
+
+for i, model in enumerate(models):
+
+    readiness_speedup = (
+        first_job_ready["Batch"][i]
+        / first_job_ready["zkServe"][i]
+    )
+
+    latency_speedup = (
+        proof_delivery["Batch"][i]
+        / proof_delivery["zkServe"][i]
     )
 
     latency_reduction = (
-        100 * (1 - s_latency / b_latency)
-    )
+        1
+        - proof_delivery["zkServe"][i]
+        / proof_delivery["Batch"][i]
+    ) * 100
 
     print(f"\n{model}")
+
     print(
-        f"  First job ready: "
-        f"{b_ready:.2f} -> {s_ready:.2f} s"
+        f"First-job readiness speedup: "
+        f"{readiness_speedup:.2f}x"
     )
+
     print(
-        f"  Readiness reduction: "
-        f"{ready_reduction:.2f}%"
+        f"Proof delivery speedup: "
+        f"{latency_speedup:.2f}x"
     )
+
     print(
-        f"  Proof delivery: "
-        f"{b_latency:.2f} -> {s_latency:.2f} s"
-    )
-    print(
-        f"  Latency reduction: "
+        f"Proof delivery latency reduction: "
         f"{latency_reduction:.2f}%"
     )
-    print(
-        f"  Absolute saving: "
-        f"{b_latency - s_latency:.2f} s"
-    )
-
-plt.show()
-
-'''
-RESULTS=$(ls -t experiments/config/ablations/execution_*/results.csv | head -1)
-
-python plot_pipelined_execution.py \
-    --csv "$RESULTS" \
-    --output figures/eval_ccgrid/figures/pipelined_execution.pdf
-
-
-'''
