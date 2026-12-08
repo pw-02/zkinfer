@@ -1,0 +1,435 @@
+Run directory: experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144
+2026-12-07 21:15:30,753 [INFO] Starting coordinator: /home/pwatters/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/requests coordinator.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/logs coordinator.state_db_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/requests node.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=1 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=1 resources.prover_cpu_budget=58 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-07 21:15:31,134 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-07 21:15:31,345 [INFO] coordinator: Coordinator gRPC server running at localhost:50051
+2026-12-07 21:15:31,756 [INFO] Starting local-node: /home/pwatters/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.node.supervisor coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/requests coordinator.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/logs coordinator.state_db_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/requests node.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=1 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=1 resources.prover_cpu_budget=58 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_21-15-30_mobilenetv1_cifar10_p1_c1_fifo_dd450144/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[local-node] 2026-12-07 21:15:32,108 [INFO] node-supervisor: Starting NodeSupervisor...
+[local-node] 2026-12-07 21:15:32,135 [INFO] node-supervisor: Node local-node connected to coordinator at localhost:50051
+[coordinator] 2026-12-07 21:15:32,165 [INFO] coordinator: Node local-node | ready to accept jobs
+[coordinator] 2026-12-07 21:15:32,809 [INFO] coordinator: Request req_56c83cc8cbe0 | preparing model
+Submitted request: req_56c83cc8cbe0
+Request req_56c83cc8cbe0 | preparing | completed=0/0 | running=0 | failed=0
+[coordinator] 2026-12-07 21:15:33,361 [INFO] coordinator: Request req_56c83cc8cbe0 | planned 57 proof jobs
+[coordinator] 2026-12-07 21:15:33,411 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 1/57 | sub_model_1
+[coordinator] 2026-12-07 21:15:33,411 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 1/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:33,411 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 1/57 | generating witness
+[coordinator] 2026-12-07 21:15:33,762 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 1/57 | witness ready | 0.34s | logrows=20
+[coordinator] 2026-12-07 21:15:33,762 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 2/57 | sub_model_2
+[coordinator] 2026-12-07 21:15:33,813 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 2/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:33,863 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 2/57 | generating witness
+[coordinator] 2026-12-07 21:15:34,364 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 2/57 | witness ready | 0.49s | logrows=20
+[coordinator] 2026-12-07 21:15:34,365 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 3/57 | sub_model_3
+[coordinator] 2026-12-07 21:15:34,415 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 3/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:34,415 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 3/57 | generating witness
+[coordinator] 2026-12-07 21:15:34,916 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 3/57 | witness ready | 0.45s | logrows=20
+[coordinator] 2026-12-07 21:15:34,916 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 4/57 | sub_model_4
+[coordinator] 2026-12-07 21:15:34,967 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 4/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:34,967 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 4/57 | generating witness
+[coordinator] 2026-12-07 21:15:35,519 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 4/57 | witness ready | 0.50s | logrows=20
+[coordinator] 2026-12-07 21:15:35,519 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 5/57 | sub_model_5
+[coordinator] 2026-12-07 21:15:35,569 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 5/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:35,569 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 5/57 | generating witness
+[coordinator] 2026-12-07 21:15:36,421 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 5/57 | witness ready | 0.78s | logrows=20
+[coordinator] 2026-12-07 21:15:36,421 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 6/57 | sub_model_6
+[coordinator] 2026-12-07 21:15:36,472 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 6/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:36,522 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 6/57 | generating witness
+[coordinator] 2026-12-07 21:15:37,675 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 6/57 | witness ready | 1.03s | logrows=21
+[coordinator] 2026-12-07 21:15:37,675 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 7/57 | sub_model_7
+[coordinator] 2026-12-07 21:15:37,725 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 7/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:37,725 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 7/57 | generating witness
+[coordinator] 2026-12-07 21:15:38,427 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 7/57 | witness ready | 0.63s | logrows=20
+[coordinator] 2026-12-07 21:15:38,427 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 8/57 | sub_model_8
+[coordinator] 2026-12-07 21:15:38,477 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 8/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:38,478 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 8/57 | generating witness
+[coordinator] 2026-12-07 21:15:38,678 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 8/57 | witness ready | 0.21s | logrows=19
+[coordinator] 2026-12-07 21:15:38,678 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 9/57 | sub_model_9
+[coordinator] 2026-12-07 21:15:38,729 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 9/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:38,729 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 9/57 | generating witness
+[coordinator] 2026-12-07 21:15:39,130 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 9/57 | witness ready | 0.39s | logrows=19
+[coordinator] 2026-12-07 21:15:39,130 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 10/57 | sub_model_10
+[coordinator] 2026-12-07 21:15:39,180 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 10/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:39,230 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 10/57 | generating witness
+[coordinator] 2026-12-07 21:15:39,732 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 10/57 | witness ready | 0.49s | logrows=20
+[coordinator] 2026-12-07 21:15:39,732 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 11/57 | sub_model_11
+[coordinator] 2026-12-07 21:15:39,782 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 11/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:39,782 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 11/57 | generating witness
+[coordinator] 2026-12-07 21:15:40,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 11/57 | witness ready | 0.46s | logrows=20
+[coordinator] 2026-12-07 21:15:40,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 12/57 | sub_model_12
+[coordinator] 2026-12-07 21:15:40,334 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 12/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:40,384 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 12/57 | generating witness
+[coordinator] 2026-12-07 21:15:40,935 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 12/57 | witness ready | 0.51s | logrows=20
+[coordinator] 2026-12-07 21:15:40,935 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 13/57 | sub_model_13
+[coordinator] 2026-12-07 21:15:40,935 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 13/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:40,985 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 13/57 | generating witness
+[coordinator] 2026-12-07 21:15:41,587 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 13/57 | witness ready | 0.55s | logrows=20
+[coordinator] 2026-12-07 21:15:41,587 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 14/57 | sub_model_14
+[coordinator] 2026-12-07 21:15:41,637 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 14/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:41,637 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 14/57 | generating witness
+[coordinator] 2026-12-07 21:15:42,189 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 14/57 | witness ready | 0.51s | logrows=20
+[coordinator] 2026-12-07 21:15:42,189 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 15/57 | sub_model_15
+[coordinator] 2026-12-07 21:15:42,239 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 15/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:42,239 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 15/57 | generating witness
+[coordinator] 2026-12-07 21:15:42,590 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 15/57 | witness ready | 0.31s | logrows=19
+[coordinator] 2026-12-07 21:15:42,590 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 16/57 | sub_model_16
+[coordinator] 2026-12-07 21:15:42,590 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 16/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:42,590 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 16/57 | generating witness
+[coordinator] 2026-12-07 21:15:42,691 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 16/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:42,691 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 17/57 | sub_model_17
+[coordinator] 2026-12-07 21:15:42,741 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 17/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:42,741 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 17/57 | generating witness
+[coordinator] 2026-12-07 21:15:42,992 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 17/57 | witness ready | 0.25s | logrows=18
+[coordinator] 2026-12-07 21:15:42,992 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 18/57 | sub_model_18
+[coordinator] 2026-12-07 21:15:42,992 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 18/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:43,042 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 18/57 | generating witness
+[coordinator] 2026-12-07 21:15:43,243 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 18/57 | witness ready | 0.21s | logrows=19
+[coordinator] 2026-12-07 21:15:43,243 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 19/57 | sub_model_19
+[coordinator] 2026-12-07 21:15:43,293 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 19/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:43,294 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 19/57 | generating witness
+[coordinator] 2026-12-07 21:15:43,494 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 19/57 | witness ready | 0.19s | logrows=19
+[coordinator] 2026-12-07 21:15:43,494 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 20/57 | sub_model_20
+[coordinator] 2026-12-07 21:15:43,544 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 20/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:43,545 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 20/57 | generating witness
+[coordinator] 2026-12-07 21:15:43,795 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 20/57 | witness ready | 0.22s | logrows=19
+[coordinator] 2026-12-07 21:15:43,795 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 21/57 | sub_model_21
+[coordinator] 2026-12-07 21:15:43,795 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 21/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:43,796 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 21/57 | generating witness
+[coordinator] 2026-12-07 21:15:44,197 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 21/57 | witness ready | 0.37s | logrows=19
+[coordinator] 2026-12-07 21:15:44,197 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 22/57 | sub_model_22
+[coordinator] 2026-12-07 21:15:44,197 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 22/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:44,247 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 22/57 | generating witness
+[coordinator] 2026-12-07 21:15:44,448 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 22/57 | witness ready | 0.20s | logrows=19
+[coordinator] 2026-12-07 21:15:44,448 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 23/57 | sub_model_23
+[coordinator] 2026-12-07 21:15:44,448 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 23/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:44,498 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 23/57 | generating witness
+[coordinator] 2026-12-07 21:15:44,649 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 23/57 | witness ready | 0.14s | logrows=18
+[coordinator] 2026-12-07 21:15:44,649 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 24/57 | sub_model_24
+[coordinator] 2026-12-07 21:15:44,649 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 24/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:44,649 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 24/57 | generating witness
+[coordinator] 2026-12-07 21:15:44,699 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 24/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 21:15:44,699 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 25/57 | sub_model_25
+[coordinator] 2026-12-07 21:15:44,749 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 25/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:44,750 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 25/57 | generating witness
+[coordinator] 2026-12-07 21:15:45,050 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 25/57 | witness ready | 0.28s | logrows=17
+[coordinator] 2026-12-07 21:15:45,051 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 26/57 | sub_model_26
+[coordinator] 2026-12-07 21:15:45,051 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 26/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:45,051 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 26/57 | generating witness
+[coordinator] 2026-12-07 21:15:45,201 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 26/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:45,201 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 27/57 | sub_model_27
+[coordinator] 2026-12-07 21:15:45,201 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 27/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:45,201 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 27/57 | generating witness
+[coordinator] 2026-12-07 21:15:45,302 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 27/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:45,302 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 28/57 | sub_model_28
+[coordinator] 2026-12-07 21:15:45,302 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 28/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:45,352 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 28/57 | generating witness
+[coordinator] 2026-12-07 21:15:45,453 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 28/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:45,453 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 29/57 | sub_model_29
+[coordinator] 2026-12-07 21:15:45,453 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 29/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:45,503 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 29/57 | generating witness
+[coordinator] 2026-12-07 21:15:46,005 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 29/57 | witness ready | 0.52s | logrows=18
+[coordinator] 2026-12-07 21:15:46,005 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 30/57 | sub_model_30
+[coordinator] 2026-12-07 21:15:46,005 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 30/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:46,055 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 30/57 | generating witness
+[coordinator] 2026-12-07 21:15:46,156 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 30/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:46,156 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 31/57 | sub_model_31
+[coordinator] 2026-12-07 21:15:46,156 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 31/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:46,156 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 31/57 | generating witness
+[coordinator] 2026-12-07 21:15:46,306 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 31/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:46,306 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 32/57 | sub_model_32
+[coordinator] 2026-12-07 21:15:46,306 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 32/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:46,307 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 32/57 | generating witness
+[coordinator] 2026-12-07 21:15:46,407 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 32/57 | witness ready | 0.12s | logrows=18
+[coordinator] 2026-12-07 21:15:46,407 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 33/57 | sub_model_33
+[coordinator] 2026-12-07 21:15:46,457 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 33/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:46,457 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 33/57 | generating witness
+[coordinator] 2026-12-07 21:15:46,959 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 33/57 | witness ready | 0.51s | logrows=18
+[coordinator] 2026-12-07 21:15:46,959 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 34/57 | sub_model_34
+[coordinator] 2026-12-07 21:15:47,009 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 34/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:47,009 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 34/57 | generating witness
+[coordinator] 2026-12-07 21:15:47,110 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 34/57 | witness ready | 0.12s | logrows=18
+[coordinator] 2026-12-07 21:15:47,110 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 35/57 | sub_model_35
+[coordinator] 2026-12-07 21:15:47,160 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 35/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:47,160 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 35/57 | generating witness
+[coordinator] 2026-12-07 21:15:47,261 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 35/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:47,261 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 36/57 | sub_model_36
+[coordinator] 2026-12-07 21:15:47,261 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 36/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:47,261 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 36/57 | generating witness
+[coordinator] 2026-12-07 21:15:47,411 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 36/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:47,412 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 37/57 | sub_model_37
+[coordinator] 2026-12-07 21:15:47,412 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 37/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:47,412 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 37/57 | generating witness
+[coordinator] 2026-12-07 21:15:47,913 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 37/57 | witness ready | 0.50s | logrows=18
+[coordinator] 2026-12-07 21:15:47,913 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 38/57 | sub_model_38
+[coordinator] 2026-12-07 21:15:47,964 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 38/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:47,964 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 38/57 | generating witness
+[coordinator] 2026-12-07 21:15:48,064 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 38/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:48,064 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 39/57 | sub_model_39
+[coordinator] 2026-12-07 21:15:48,064 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 39/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:48,064 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 39/57 | generating witness
+[coordinator] 2026-12-07 21:15:48,215 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 39/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:48,215 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 40/57 | sub_model_40
+[coordinator] 2026-12-07 21:15:48,215 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 40/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:48,215 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 40/57 | generating witness
+[coordinator] 2026-12-07 21:15:48,316 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 40/57 | witness ready | 0.12s | logrows=18
+[coordinator] 2026-12-07 21:15:48,316 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 41/57 | sub_model_41
+[coordinator] 2026-12-07 21:15:48,366 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 41/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:48,366 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 41/57 | generating witness
+[coordinator] 2026-12-07 21:15:48,867 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 41/57 | witness ready | 0.51s | logrows=18
+[coordinator] 2026-12-07 21:15:48,867 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 42/57 | sub_model_42
+[coordinator] 2026-12-07 21:15:48,867 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 42/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:48,917 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 42/57 | generating witness
+[coordinator] 2026-12-07 21:15:49,018 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 42/57 | witness ready | 0.12s | logrows=18
+[coordinator] 2026-12-07 21:15:49,018 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 43/57 | sub_model_43
+[coordinator] 2026-12-07 21:15:49,018 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 43/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:49,018 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 43/57 | generating witness
+[coordinator] 2026-12-07 21:15:49,169 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 43/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:49,169 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 44/57 | sub_model_44
+[coordinator] 2026-12-07 21:15:49,169 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 44/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:49,169 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 44/57 | generating witness
+[coordinator] 2026-12-07 21:15:49,269 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 44/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 21:15:49,269 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 45/57 | sub_model_45
+[coordinator] 2026-12-07 21:15:49,319 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 45/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:49,319 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 45/57 | generating witness
+[coordinator] 2026-12-07 21:15:50,021 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 45/57 | witness ready | 0.70s | logrows=18
+[coordinator] 2026-12-07 21:15:50,021 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 46/57 | sub_model_46
+[coordinator] 2026-12-07 21:15:50,021 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 46/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:50,021 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 46/57 | generating witness
+[coordinator] 2026-12-07 21:15:50,122 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 46/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 21:15:50,122 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 47/57 | sub_model_47
+[coordinator] 2026-12-07 21:15:50,172 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 47/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:50,172 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 47/57 | generating witness
+[coordinator] 2026-12-07 21:15:50,222 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 47/57 | witness ready | 0.08s | logrows=17
+[coordinator] 2026-12-07 21:15:50,222 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 48/57 | sub_model_48
+[coordinator] 2026-12-07 21:15:50,272 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 48/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:50,272 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 48/57 | generating witness
+[coordinator] 2026-12-07 21:15:50,272 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 48/57 | witness ready | 0.03s | logrows=16
+[coordinator] 2026-12-07 21:15:50,273 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 49/57 | sub_model_49
+[coordinator] 2026-12-07 21:15:50,323 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 49/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:50,323 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 49/57 | generating witness
+[coordinator] 2026-12-07 21:15:51,024 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 49/57 | witness ready | 0.70s | logrows=19
+[coordinator] 2026-12-07 21:15:51,025 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 50/57 | sub_model_50
+[coordinator] 2026-12-07 21:15:51,025 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 50/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:51,025 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 50/57 | generating witness
+[coordinator] 2026-12-07 21:15:51,075 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 50/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 21:15:51,075 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 51/57 | sub_model_51
+[coordinator] 2026-12-07 21:15:51,075 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 51/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:51,075 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 51/57 | generating witness
+[coordinator] 2026-12-07 21:15:51,176 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 51/57 | witness ready | 0.05s | logrows=17
+[coordinator] 2026-12-07 21:15:51,176 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 52/57 | sub_model_52
+[coordinator] 2026-12-07 21:15:51,176 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 52/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:51,176 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 52/57 | generating witness
+[coordinator] 2026-12-07 21:15:51,226 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 52/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 21:15:51,226 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 53/57 | sub_model_53
+[coordinator] 2026-12-07 21:15:51,828 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 53/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:51,828 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 53/57 | generating witness
+[coordinator] 2026-12-07 21:15:53,080 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 53/57 | witness ready | 1.25s | logrows=20
+[coordinator] 2026-12-07 21:15:53,081 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 54/57 | sub_model_54
+[coordinator] 2026-12-07 21:15:53,081 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 54/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:53,081 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 54/57 | generating witness
+[coordinator] 2026-12-07 21:15:53,181 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 54/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 21:15:53,181 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 55/57 | sub_model_55
+[coordinator] 2026-12-07 21:15:53,181 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 55/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:53,182 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 55/57 | generating witness
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 55/57 | witness ready | 0.11s | logrows=16
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 56/57 | sub_model_56
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 56/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 56/57 | generating witness
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 56/57 | witness ready | 0.01s | logrows=15
+[coordinator] 2026-12-07 21:15:53,282 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 57/57 | sub_model_57
+[coordinator] 2026-12-07 21:15:53,332 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 57/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 21:15:53,332 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 57/57 | generating witness
+[coordinator] 2026-12-07 21:15:53,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition 57/57 | witness ready | 0.01s | logrows=15
+[coordinator] 2026-12-07 21:15:53,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_1 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_2 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_3 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,333 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_4 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_5 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_6 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_7 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_8 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_9 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_10 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_11 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_12 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,383 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_13 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,384 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_14 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,384 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_15 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,384 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_16 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_17 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_18 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_19 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_20 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_21 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_22 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_23 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_24 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_25 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_26 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_27 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_28 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_29 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,434 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_30 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,435 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_31 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,435 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_32 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,435 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_33 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,435 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_34 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,435 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_35 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_36 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_37 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_38 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_39 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_40 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_41 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_42 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_43 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_44 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,485 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_45 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_46 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_47 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_48 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_49 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_50 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_51 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_52 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_53 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_54 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_55 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_56 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | Partition sub_model_57 | Circuit cache hit (local)
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 1/57 | sub_model_1_c96a8770
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 2/57 | sub_model_2_cf6db040
+[coordinator] 2026-12-07 21:15:53,486 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 3/57 | sub_model_3_3f1bbaf1
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 4/57 | sub_model_4_642cd5a7
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 5/57 | sub_model_5_3f1eb71d
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 6/57 | sub_model_6_3a58a607
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 7/57 | sub_model_7_f5073077
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 8/57 | sub_model_8_1b40fa8b
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 9/57 | sub_model_9_bd32e1e0
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 10/57 | sub_model_10_3f9c8614
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 11/57 | sub_model_11_8e5064ba
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 12/57 | sub_model_12_9d13140f
+[coordinator] 2026-12-07 21:15:53,487 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 13/57 | sub_model_13_5925792b
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 14/57 | sub_model_14_de734342
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 15/57 | sub_model_15_a5720aad
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 16/57 | sub_model_16_9388f30d
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 17/57 | sub_model_17_13edfe27
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 18/57 | sub_model_18_f7a2cc39
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 19/57 | sub_model_19_af726a7a
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 20/57 | sub_model_20_544afd88
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 21/57 | sub_model_21_476e3cbe
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 22/57 | sub_model_22_18f81085
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 23/57 | sub_model_23_57728972
+[coordinator] 2026-12-07 21:15:53,488 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 24/57 | sub_model_24_cfac239b
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 25/57 | sub_model_25_05c55c12
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 26/57 | sub_model_26_01889f87
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 27/57 | sub_model_27_80f0e48c
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 28/57 | sub_model_28_10327a38
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 29/57 | sub_model_29_a53e3a0b
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 30/57 | sub_model_30_ae07fd08
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 31/57 | sub_model_31_6e1f7e23
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 32/57 | sub_model_32_6c015903
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 33/57 | sub_model_33_979a2707
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 34/57 | sub_model_34_a6e5c740
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 35/57 | sub_model_35_df3c8806
+[coordinator] 2026-12-07 21:15:53,489 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 36/57 | sub_model_36_e8ad3daf
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 37/57 | sub_model_37_1d1e896e
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 38/57 | sub_model_38_ea957e7a
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 39/57 | sub_model_39_020689a4
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 40/57 | sub_model_40_ccc5c1a6
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 41/57 | sub_model_41_332542bb
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 42/57 | sub_model_42_386b45ef
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 43/57 | sub_model_43_0ce7ee97
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 44/57 | sub_model_44_7ca098ca
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 45/57 | sub_model_45_daa0ee0f
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 46/57 | sub_model_46_1cee26ae
+[coordinator] 2026-12-07 21:15:53,490 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 47/57 | sub_model_47_7596bb4d
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 48/57 | sub_model_48_15b3d64e
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 49/57 | sub_model_49_d7132c3b
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 50/57 | sub_model_50_f8c97fbc
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 51/57 | sub_model_51_3acf2f76
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 52/57 | sub_model_52_2bfb0535
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 53/57 | sub_model_53_5e26e162
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 54/57 | sub_model_54_bbdf00e7
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 55/57 | sub_model_55_6617a9fb
+[coordinator] 2026-12-07 21:15:53,491 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 56/57 | sub_model_56_5230e1cd
+[coordinator] 2026-12-07 21:15:53,492 [INFO] coordinator: Request req_56c83cc8cbe0 | job ready 57/57 | sub_model_57_d95fb01b
+[coordinator] 2026-12-07 21:15:53,592 [INFO] coordinator: Request req_56c83cc8cbe0 | preparation complete | 57 jobs | 20.78s
+[local-node] 2026-12-07 21:15:58,596 [ERROR] node-supervisor: PollNode failed, attempt 1/3: <_InactiveRpcError of RPC that terminated with:
+[local-node] 	status = StatusCode.DEADLINE_EXCEEDED
+[local-node] 	details = "Deadline Exceeded"
+[local-node] 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Deadline Exceeded", grpc_status:4}"
+[local-node] > code=StatusCode.DEADLINE_EXCEEDED
+[local-node] 2026-12-07 21:16:03,626 [ERROR] node-supervisor: PollNode failed, attempt 2/3: <_InactiveRpcError of RPC that terminated with:
+[local-node] 	status = StatusCode.DEADLINE_EXCEEDED
+[local-node] 	details = "Deadline Exceeded"
+[local-node] 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Deadline Exceeded", grpc_status:4}"
+[local-node] > code=StatusCode.DEADLINE_EXCEEDED
+[local-node] 2026-12-07 21:16:07,138 [ERROR] node-supervisor: SendNodeHeartbeat failed, attempt 1/1: <_InactiveRpcError of RPC that terminated with:
+[local-node] 	status = StatusCode.DEADLINE_EXCEEDED
+[local-node] 	details = "Deadline Exceeded"
+[local-node] 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:4, grpc_message:"Deadline Exceeded"}"
+[local-node] > code=StatusCode.DEADLINE_EXCEEDED
+[local-node] 2026-12-07 21:16:07,139 [WARNING] node-supervisor: Node heartbeat failed
+[local-node] Traceback (most recent call last):
+[local-node]   File "/home/pwatters/projects/zkinfer/zkinfer/runtime/node/supervisor.py", line 371, in heartbeat_loop
+[local-node]     self.send_heartbeat()
+[local-node]   File "/home/pwatters/projects/zkinfer/zkinfer/runtime/node/supervisor.py", line 366, in send_heartbeat
+[local-node]     self.safe_grpc_call(_call, action="SendNodeHeartbeat", max_retries=1)
+[local-node]   File "/home/pwatters/projects/zkinfer/zkinfer/runtime/node/supervisor.py", line 195, in safe_grpc_call
+[local-node]     raise last_error
+[local-node]   File "/home/pwatters/projects/zkinfer/zkinfer/runtime/node/supervisor.py", line 165, in safe_grpc_call
+[local-node]     return call_fn()
+[local-node]            ^^^^^^^^^
+[local-node]   File "/home/pwatters/projects/zkinfer/zkinfer/runtime/node/supervisor.py", line 356, in _call
+[local-node]     return self.stub.SendNodeHeartbeat(
+[local-node]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[local-node]   File "/home/pwatters/miniconda3/envs/zk/lib/python3.11/site-packages/grpc/_channel.py", line 1159, in __call__
+[local-node]     return _end_unary_response_blocking(state, call, False, None)
+[local-node]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[local-node]   File "/home/pwatters/miniconda3/envs/zk/lib/python3.11/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+[local-node]     raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+[local-node]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[local-node] grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+[local-node] 	status = StatusCode.DEADLINE_EXCEEDED
+[local-node] 	details = "Deadline Exceeded"
+[local-node] 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:4, grpc_message:"Deadline Exceeded"}"
+[local-node] >
+2026-12-07 21:16:07,820 [INFO] Stopping local-node
+[local-node] 2026-12-07 21:16:08,021 [INFO] node-supervisor: Shutdown requested; draining active proof jobs
+[local-node] 2026-12-07 21:16:08,022 [INFO] node-supervisor: Node supervisor stopped successfully
+2026-12-07 21:16:08,084 [INFO] local-node exited successfully
+2026-12-07 21:16:08,084 [INFO] Stopping coordinator
+[coordinator] 2026-12-07 21:16:08,084 [INFO] coordinator: Shutdown requested; stopping coordinator
+[coordinator] 2026-12-07 21:16:16,084 [INFO] coordinator: Assigned job sub_model_1_c96a8770 to local-node | request=req_56c83cc8cbe0
+[coordinator] 2026-12-07 21:16:16,128 [INFO] coordinator: Assigned job sub_model_2_cf6db040 to local-node | request=req_56c83cc8cbe0
+[coordinator] 2026-12-07 21:16:16,188 [INFO] coordinator: Assigned job sub_model_3_3f1bbaf1 to local-node | request=req_56c83cc8cbe0
+[coordinator] 2026-12-07 21:16:16,189 [INFO] coordinator: Coordinator stopped successfully
+2026-12-07 21:16:16,273 [INFO] coordinator exited successfully
+2026-12-07 21:16:16,276 [INFO] Generating request profiling reports (including partial results)
+2026-12-07 21:16:16,279 [WARNING] Run failed, was interrupted, or required forced shutdown; retaining diagnostic storage
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pwatters/projects/zkinfer/experiments/run_local_exp.py", line 463, in <module>
+    main()
+  File "/home/pwatters/projects/zkinfer/experiments/run_local_exp.py", line 459, in main
+    run(cfg, workloads, timeout=args.timeout)
+  File "/home/pwatters/projects/zkinfer/experiments/run_local_exp.py", line 395, in run
+    outcomes, errors = submit(cfg, timeout, group, submitted_request_ids.append)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/experiments/run_distributed_exp.py", line 67, in submit
+    status = client.get_request_status(request_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/projects/zkinfer/zkinfer/client/api.py", line 89, in get_request_status
+    return stub.GetRequestStatus(pb.RequestStatusRequest(request_id=request_id), timeout=self.rpc_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/miniconda3/envs/zk/lib/python3.11/site-packages/grpc/_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pwatters/miniconda3/envs/zk/lib/python3.11/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.DEADLINE_EXCEEDED
+	details = "Deadline Exceeded"
+	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:4, grpc_message:"Deadline Exceeded"}"
+>

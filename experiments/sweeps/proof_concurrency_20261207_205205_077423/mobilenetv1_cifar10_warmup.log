@@ -1,0 +1,400 @@
+Run directory: experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21
+2026-12-07 20:52:05,180 [INFO] Starting coordinator: /home/pwatters/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.coordinator_grpc coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/requests coordinator.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/logs coordinator.state_db_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/requests node.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=1 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=1 resources.prover_cpu_budget=58 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[coordinator] 2026-12-07 20:52:05,572 [INFO] coordinator: Starting ZK Coordinator gRPC Service
+[coordinator] 2026-12-07 20:52:05,679 [INFO] coordinator: Coordinator gRPC server running at localhost:50051
+2026-12-07 20:52:05,682 [INFO] Starting local-node: /home/pwatters/miniconda3/envs/zk/bin/python -u -m zkinfer.runtime.node.supervisor coordinator.host=localhost coordinator.port=50051 coordinator.grpc_thread_pool_size=8 coordinator.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/requests coordinator.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/logs coordinator.state_db_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/.runtime/coordinator_state.sqlite3 node.node_id=local-node node.runs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/requests node.logs_dir=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/logs node.runtime_state_dir=storage/node/runtime node.job_poll_interval_sec=0.5 partitioning.enabled=true partitioning.size=1 partitioning.simplify=true partitioning.max_propagated_scale=0 partitioning.allow_boundary_rescale=true preparation.dispatch=batch preparation.workers=1 preparation.max_pending=8 scheduling.policy=fifo scheduling.max_concurrent_jobs=1 scheduling.memory_admission=disabled scheduling.memory_reserve_gib=1 scheduling.memory_budget_gib=null scheduling.history_percentile=0.9 resources.coordinator_threads=16 resources.prover_threads=1 resources.prover_cpu_budget=58 proving.key_representation=full proving.evict_pk_page_cache=true cache.path=storage/cache cache.circuits=true cache.keys=true cache.persist_downloads=false resource_model.use_history=false resource_model.update_history=false resource_model.path=null profiling.mode=research profiling.sampling_interval_sec=0.1 verification.enabled=false verification.srs_dir=srs verification.trusted_vk_manifest=null storage.backend=filesystem storage.s3_bucket=null storage.s3_prefix="" storage.request_path=/home/pwatters/projects/zkinfer/experiments/runs/2026-12-07_20-52-05_mobilenetv1_cifar10_p1_c1_fifo_5cf14f21/.runtime/storage/requests jobs.max_retries=1 heartbeat.interval_sec=15 heartbeat.timeout_sec=60
+[local-node] 2026-12-07 20:52:06,037 [INFO] node-supervisor: Starting NodeSupervisor...
+[local-node] 2026-12-07 20:52:06,056 [INFO] node-supervisor: Node local-node connected to coordinator at localhost:50051
+[coordinator] 2026-12-07 20:52:06,103 [INFO] coordinator: Node local-node | ready to accept jobs
+[coordinator] 2026-12-07 20:52:06,749 [INFO] coordinator: Request req_e7de202d47a6 | preparing model
+Submitted request: req_e7de202d47a6
+Request req_e7de202d47a6 | preparing | completed=0/0 | running=0 | failed=0
+[coordinator] 2026-12-07 20:52:07,301 [INFO] coordinator: Request req_e7de202d47a6 | planned 57 proof jobs
+[coordinator] 2026-12-07 20:52:07,301 [INFO] coordinator: Request req_e7de202d47a6 | Partition 1/57 | sub_model_1
+[coordinator] 2026-12-07 20:52:07,351 [INFO] coordinator: Request req_e7de202d47a6 | Partition 1/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:07,352 [INFO] coordinator: Request req_e7de202d47a6 | Partition 1/57 | generating witness
+[coordinator] 2026-12-07 20:52:07,702 [INFO] coordinator: Request req_e7de202d47a6 | Partition 1/57 | witness ready | 0.36s | logrows=20
+[coordinator] 2026-12-07 20:52:07,703 [INFO] coordinator: Request req_e7de202d47a6 | Partition 2/57 | sub_model_2
+[coordinator] 2026-12-07 20:52:07,753 [INFO] coordinator: Request req_e7de202d47a6 | Partition 2/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:07,753 [INFO] coordinator: Request req_e7de202d47a6 | Partition 2/57 | generating witness
+[coordinator] 2026-12-07 20:52:08,254 [INFO] coordinator: Request req_e7de202d47a6 | Partition 2/57 | witness ready | 0.48s | logrows=20
+[coordinator] 2026-12-07 20:52:08,254 [INFO] coordinator: Request req_e7de202d47a6 | Partition 3/57 | sub_model_3
+[coordinator] 2026-12-07 20:52:08,304 [INFO] coordinator: Request req_e7de202d47a6 | Partition 3/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:08,304 [INFO] coordinator: Request req_e7de202d47a6 | Partition 3/57 | generating witness
+[coordinator] 2026-12-07 20:52:08,805 [INFO] coordinator: Request req_e7de202d47a6 | Partition 3/57 | witness ready | 0.45s | logrows=20
+[coordinator] 2026-12-07 20:52:08,806 [INFO] coordinator: Request req_e7de202d47a6 | Partition 4/57 | sub_model_4
+[coordinator] 2026-12-07 20:52:08,856 [INFO] coordinator: Request req_e7de202d47a6 | Partition 4/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:08,856 [INFO] coordinator: Request req_e7de202d47a6 | Partition 4/57 | generating witness
+[coordinator] 2026-12-07 20:52:09,407 [INFO] coordinator: Request req_e7de202d47a6 | Partition 4/57 | witness ready | 0.48s | logrows=20
+[coordinator] 2026-12-07 20:52:09,408 [INFO] coordinator: Request req_e7de202d47a6 | Partition 5/57 | sub_model_5
+[coordinator] 2026-12-07 20:52:09,408 [INFO] coordinator: Request req_e7de202d47a6 | Partition 5/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:09,408 [INFO] coordinator: Request req_e7de202d47a6 | Partition 5/57 | generating witness
+[coordinator] 2026-12-07 20:52:10,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 5/57 | witness ready | 0.74s | logrows=20
+[coordinator] 2026-12-07 20:52:10,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 6/57 | sub_model_6
+[coordinator] 2026-12-07 20:52:10,260 [INFO] coordinator: Request req_e7de202d47a6 | Partition 6/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:10,310 [INFO] coordinator: Request req_e7de202d47a6 | Partition 6/57 | generating witness
+[coordinator] 2026-12-07 20:52:11,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition 6/57 | witness ready | 1.04s | logrows=21
+[coordinator] 2026-12-07 20:52:11,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition 7/57 | sub_model_7
+[coordinator] 2026-12-07 20:52:11,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition 7/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:11,513 [INFO] coordinator: Request req_e7de202d47a6 | Partition 7/57 | generating witness
+[coordinator] 2026-12-07 20:52:12,215 [INFO] coordinator: Request req_e7de202d47a6 | Partition 7/57 | witness ready | 0.63s | logrows=20
+[coordinator] 2026-12-07 20:52:12,215 [INFO] coordinator: Request req_e7de202d47a6 | Partition 8/57 | sub_model_8
+[coordinator] 2026-12-07 20:52:12,215 [INFO] coordinator: Request req_e7de202d47a6 | Partition 8/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:12,215 [INFO] coordinator: Request req_e7de202d47a6 | Partition 8/57 | generating witness
+[coordinator] 2026-12-07 20:52:12,466 [INFO] coordinator: Request req_e7de202d47a6 | Partition 8/57 | witness ready | 0.21s | logrows=19
+[coordinator] 2026-12-07 20:52:12,466 [INFO] coordinator: Request req_e7de202d47a6 | Partition 9/57 | sub_model_9
+[coordinator] 2026-12-07 20:52:12,466 [INFO] coordinator: Request req_e7de202d47a6 | Partition 9/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:12,466 [INFO] coordinator: Request req_e7de202d47a6 | Partition 9/57 | generating witness
+[coordinator] 2026-12-07 20:52:12,867 [INFO] coordinator: Request req_e7de202d47a6 | Partition 9/57 | witness ready | 0.36s | logrows=19
+[coordinator] 2026-12-07 20:52:12,867 [INFO] coordinator: Request req_e7de202d47a6 | Partition 10/57 | sub_model_10
+[coordinator] 2026-12-07 20:52:12,917 [INFO] coordinator: Request req_e7de202d47a6 | Partition 10/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:12,917 [INFO] coordinator: Request req_e7de202d47a6 | Partition 10/57 | generating witness
+[coordinator] 2026-12-07 20:52:13,419 [INFO] coordinator: Request req_e7de202d47a6 | Partition 10/57 | witness ready | 0.46s | logrows=20
+[coordinator] 2026-12-07 20:52:13,419 [INFO] coordinator: Request req_e7de202d47a6 | Partition 11/57 | sub_model_11
+[coordinator] 2026-12-07 20:52:13,469 [INFO] coordinator: Request req_e7de202d47a6 | Partition 11/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:13,469 [INFO] coordinator: Request req_e7de202d47a6 | Partition 11/57 | generating witness
+[coordinator] 2026-12-07 20:52:13,870 [INFO] coordinator: Request req_e7de202d47a6 | Partition 11/57 | witness ready | 0.38s | logrows=20
+[coordinator] 2026-12-07 20:52:13,870 [INFO] coordinator: Request req_e7de202d47a6 | Partition 12/57 | sub_model_12
+[coordinator] 2026-12-07 20:52:13,920 [INFO] coordinator: Request req_e7de202d47a6 | Partition 12/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:13,921 [INFO] coordinator: Request req_e7de202d47a6 | Partition 12/57 | generating witness
+[coordinator] 2026-12-07 20:52:14,372 [INFO] coordinator: Request req_e7de202d47a6 | Partition 12/57 | witness ready | 0.40s | logrows=20
+[coordinator] 2026-12-07 20:52:14,372 [INFO] coordinator: Request req_e7de202d47a6 | Partition 13/57 | sub_model_13
+[coordinator] 2026-12-07 20:52:14,372 [INFO] coordinator: Request req_e7de202d47a6 | Partition 13/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:14,422 [INFO] coordinator: Request req_e7de202d47a6 | Partition 13/57 | generating witness
+[coordinator] 2026-12-07 20:52:14,974 [INFO] coordinator: Request req_e7de202d47a6 | Partition 13/57 | witness ready | 0.51s | logrows=20
+[coordinator] 2026-12-07 20:52:14,974 [INFO] coordinator: Request req_e7de202d47a6 | Partition 14/57 | sub_model_14
+[coordinator] 2026-12-07 20:52:14,974 [INFO] coordinator: Request req_e7de202d47a6 | Partition 14/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:15,024 [INFO] coordinator: Request req_e7de202d47a6 | Partition 14/57 | generating witness
+[coordinator] 2026-12-07 20:52:15,526 [INFO] coordinator: Request req_e7de202d47a6 | Partition 14/57 | witness ready | 0.48s | logrows=20
+[coordinator] 2026-12-07 20:52:15,526 [INFO] coordinator: Request req_e7de202d47a6 | Partition 15/57 | sub_model_15
+[coordinator] 2026-12-07 20:52:15,576 [INFO] coordinator: Request req_e7de202d47a6 | Partition 15/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:15,576 [INFO] coordinator: Request req_e7de202d47a6 | Partition 15/57 | generating witness
+[coordinator] 2026-12-07 20:52:15,877 [INFO] coordinator: Request req_e7de202d47a6 | Partition 15/57 | witness ready | 0.28s | logrows=19
+[coordinator] 2026-12-07 20:52:15,877 [INFO] coordinator: Request req_e7de202d47a6 | Partition 16/57 | sub_model_16
+[coordinator] 2026-12-07 20:52:15,877 [INFO] coordinator: Request req_e7de202d47a6 | Partition 16/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:15,877 [INFO] coordinator: Request req_e7de202d47a6 | Partition 16/57 | generating witness
+[coordinator] 2026-12-07 20:52:16,028 [INFO] coordinator: Request req_e7de202d47a6 | Partition 16/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:16,028 [INFO] coordinator: Request req_e7de202d47a6 | Partition 17/57 | sub_model_17
+[coordinator] 2026-12-07 20:52:16,028 [INFO] coordinator: Request req_e7de202d47a6 | Partition 17/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:16,028 [INFO] coordinator: Request req_e7de202d47a6 | Partition 17/57 | generating witness
+[coordinator] 2026-12-07 20:52:16,279 [INFO] coordinator: Request req_e7de202d47a6 | Partition 17/57 | witness ready | 0.25s | logrows=18
+[coordinator] 2026-12-07 20:52:16,279 [INFO] coordinator: Request req_e7de202d47a6 | Partition 18/57 | sub_model_18
+[coordinator] 2026-12-07 20:52:16,329 [INFO] coordinator: Request req_e7de202d47a6 | Partition 18/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:16,329 [INFO] coordinator: Request req_e7de202d47a6 | Partition 18/57 | generating witness
+[coordinator] 2026-12-07 20:52:16,580 [INFO] coordinator: Request req_e7de202d47a6 | Partition 18/57 | witness ready | 0.22s | logrows=19
+[coordinator] 2026-12-07 20:52:16,580 [INFO] coordinator: Request req_e7de202d47a6 | Partition 19/57 | sub_model_19
+[coordinator] 2026-12-07 20:52:16,580 [INFO] coordinator: Request req_e7de202d47a6 | Partition 19/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:16,580 [INFO] coordinator: Request req_e7de202d47a6 | Partition 19/57 | generating witness
+[coordinator] 2026-12-07 20:52:16,781 [INFO] coordinator: Request req_e7de202d47a6 | Partition 19/57 | witness ready | 0.19s | logrows=19
+[coordinator] 2026-12-07 20:52:16,781 [INFO] coordinator: Request req_e7de202d47a6 | Partition 20/57 | sub_model_20
+[coordinator] 2026-12-07 20:52:16,781 [INFO] coordinator: Request req_e7de202d47a6 | Partition 20/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:16,831 [INFO] coordinator: Request req_e7de202d47a6 | Partition 20/57 | generating witness
+[coordinator] 2026-12-07 20:52:17,032 [INFO] coordinator: Request req_e7de202d47a6 | Partition 20/57 | witness ready | 0.21s | logrows=19
+[coordinator] 2026-12-07 20:52:17,032 [INFO] coordinator: Request req_e7de202d47a6 | Partition 21/57 | sub_model_21
+[coordinator] 2026-12-07 20:52:17,082 [INFO] coordinator: Request req_e7de202d47a6 | Partition 21/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:17,082 [INFO] coordinator: Request req_e7de202d47a6 | Partition 21/57 | generating witness
+[coordinator] 2026-12-07 20:52:17,433 [INFO] coordinator: Request req_e7de202d47a6 | Partition 21/57 | witness ready | 0.33s | logrows=19
+[coordinator] 2026-12-07 20:52:17,433 [INFO] coordinator: Request req_e7de202d47a6 | Partition 22/57 | sub_model_22
+[coordinator] 2026-12-07 20:52:17,433 [INFO] coordinator: Request req_e7de202d47a6 | Partition 22/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:17,433 [INFO] coordinator: Request req_e7de202d47a6 | Partition 22/57 | generating witness
+[coordinator] 2026-12-07 20:52:17,683 [INFO] coordinator: Request req_e7de202d47a6 | Partition 22/57 | witness ready | 0.21s | logrows=19
+[coordinator] 2026-12-07 20:52:17,684 [INFO] coordinator: Request req_e7de202d47a6 | Partition 23/57 | sub_model_23
+[coordinator] 2026-12-07 20:52:17,684 [INFO] coordinator: Request req_e7de202d47a6 | Partition 23/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:17,684 [INFO] coordinator: Request req_e7de202d47a6 | Partition 23/57 | generating witness
+[coordinator] 2026-12-07 20:52:17,884 [INFO] coordinator: Request req_e7de202d47a6 | Partition 23/57 | witness ready | 0.15s | logrows=18
+[coordinator] 2026-12-07 20:52:17,885 [INFO] coordinator: Request req_e7de202d47a6 | Partition 24/57 | sub_model_24
+[coordinator] 2026-12-07 20:52:17,885 [INFO] coordinator: Request req_e7de202d47a6 | Partition 24/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:17,885 [INFO] coordinator: Request req_e7de202d47a6 | Partition 24/57 | generating witness
+[coordinator] 2026-12-07 20:52:17,935 [INFO] coordinator: Request req_e7de202d47a6 | Partition 24/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 20:52:17,935 [INFO] coordinator: Request req_e7de202d47a6 | Partition 25/57 | sub_model_25
+[coordinator] 2026-12-07 20:52:17,935 [INFO] coordinator: Request req_e7de202d47a6 | Partition 25/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:17,935 [INFO] coordinator: Request req_e7de202d47a6 | Partition 25/57 | generating witness
+[coordinator] 2026-12-07 20:52:18,236 [INFO] coordinator: Request req_e7de202d47a6 | Partition 25/57 | witness ready | 0.27s | logrows=17
+[coordinator] 2026-12-07 20:52:18,236 [INFO] coordinator: Request req_e7de202d47a6 | Partition 26/57 | sub_model_26
+[coordinator] 2026-12-07 20:52:18,236 [INFO] coordinator: Request req_e7de202d47a6 | Partition 26/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:18,236 [INFO] coordinator: Request req_e7de202d47a6 | Partition 26/57 | generating witness
+[coordinator] 2026-12-07 20:52:18,387 [INFO] coordinator: Request req_e7de202d47a6 | Partition 26/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:18,387 [INFO] coordinator: Request req_e7de202d47a6 | Partition 27/57 | sub_model_27
+[coordinator] 2026-12-07 20:52:18,387 [INFO] coordinator: Request req_e7de202d47a6 | Partition 27/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:18,387 [INFO] coordinator: Request req_e7de202d47a6 | Partition 27/57 | generating witness
+[coordinator] 2026-12-07 20:52:18,487 [INFO] coordinator: Request req_e7de202d47a6 | Partition 27/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 20:52:18,487 [INFO] coordinator: Request req_e7de202d47a6 | Partition 28/57 | sub_model_28
+[coordinator] 2026-12-07 20:52:18,487 [INFO] coordinator: Request req_e7de202d47a6 | Partition 28/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:18,487 [INFO] coordinator: Request req_e7de202d47a6 | Partition 28/57 | generating witness
+[coordinator] 2026-12-07 20:52:18,638 [INFO] coordinator: Request req_e7de202d47a6 | Partition 28/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:18,638 [INFO] coordinator: Request req_e7de202d47a6 | Partition 29/57 | sub_model_29
+[coordinator] 2026-12-07 20:52:18,638 [INFO] coordinator: Request req_e7de202d47a6 | Partition 29/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:18,638 [INFO] coordinator: Request req_e7de202d47a6 | Partition 29/57 | generating witness
+[coordinator] 2026-12-07 20:52:19,139 [INFO] coordinator: Request req_e7de202d47a6 | Partition 29/57 | witness ready | 0.50s | logrows=18
+[coordinator] 2026-12-07 20:52:19,139 [INFO] coordinator: Request req_e7de202d47a6 | Partition 30/57 | sub_model_30
+[coordinator] 2026-12-07 20:52:19,139 [INFO] coordinator: Request req_e7de202d47a6 | Partition 30/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:19,190 [INFO] coordinator: Request req_e7de202d47a6 | Partition 30/57 | generating witness
+[coordinator] 2026-12-07 20:52:19,290 [INFO] coordinator: Request req_e7de202d47a6 | Partition 30/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:19,290 [INFO] coordinator: Request req_e7de202d47a6 | Partition 31/57 | sub_model_31
+[coordinator] 2026-12-07 20:52:19,290 [INFO] coordinator: Request req_e7de202d47a6 | Partition 31/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:19,290 [INFO] coordinator: Request req_e7de202d47a6 | Partition 31/57 | generating witness
+[coordinator] 2026-12-07 20:52:19,390 [INFO] coordinator: Request req_e7de202d47a6 | Partition 31/57 | witness ready | 0.09s | logrows=18
+[coordinator] 2026-12-07 20:52:19,390 [INFO] coordinator: Request req_e7de202d47a6 | Partition 32/57 | sub_model_32
+[coordinator] 2026-12-07 20:52:19,391 [INFO] coordinator: Request req_e7de202d47a6 | Partition 32/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:19,391 [INFO] coordinator: Request req_e7de202d47a6 | Partition 32/57 | generating witness
+[coordinator] 2026-12-07 20:52:19,541 [INFO] coordinator: Request req_e7de202d47a6 | Partition 32/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:19,541 [INFO] coordinator: Request req_e7de202d47a6 | Partition 33/57 | sub_model_33
+[coordinator] 2026-12-07 20:52:19,541 [INFO] coordinator: Request req_e7de202d47a6 | Partition 33/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:19,541 [INFO] coordinator: Request req_e7de202d47a6 | Partition 33/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,042 [INFO] coordinator: Request req_e7de202d47a6 | Partition 33/57 | witness ready | 0.48s | logrows=18
+[coordinator] 2026-12-07 20:52:20,043 [INFO] coordinator: Request req_e7de202d47a6 | Partition 34/57 | sub_model_34
+[coordinator] 2026-12-07 20:52:20,043 [INFO] coordinator: Request req_e7de202d47a6 | Partition 34/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,043 [INFO] coordinator: Request req_e7de202d47a6 | Partition 34/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,193 [INFO] coordinator: Request req_e7de202d47a6 | Partition 34/57 | witness ready | 0.12s | logrows=18
+[coordinator] 2026-12-07 20:52:20,193 [INFO] coordinator: Request req_e7de202d47a6 | Partition 35/57 | sub_model_35
+[coordinator] 2026-12-07 20:52:20,193 [INFO] coordinator: Request req_e7de202d47a6 | Partition 35/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,193 [INFO] coordinator: Request req_e7de202d47a6 | Partition 35/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,294 [INFO] coordinator: Request req_e7de202d47a6 | Partition 35/57 | witness ready | 0.08s | logrows=18
+[coordinator] 2026-12-07 20:52:20,294 [INFO] coordinator: Request req_e7de202d47a6 | Partition 36/57 | sub_model_36
+[coordinator] 2026-12-07 20:52:20,294 [INFO] coordinator: Request req_e7de202d47a6 | Partition 36/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,294 [INFO] coordinator: Request req_e7de202d47a6 | Partition 36/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,394 [INFO] coordinator: Request req_e7de202d47a6 | Partition 36/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 20:52:20,394 [INFO] coordinator: Request req_e7de202d47a6 | Partition 37/57 | sub_model_37
+[coordinator] 2026-12-07 20:52:20,394 [INFO] coordinator: Request req_e7de202d47a6 | Partition 37/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,445 [INFO] coordinator: Request req_e7de202d47a6 | Partition 37/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,845 [INFO] coordinator: Request req_e7de202d47a6 | Partition 37/57 | witness ready | 0.43s | logrows=18
+[coordinator] 2026-12-07 20:52:20,845 [INFO] coordinator: Request req_e7de202d47a6 | Partition 38/57 | sub_model_38
+[coordinator] 2026-12-07 20:52:20,845 [INFO] coordinator: Request req_e7de202d47a6 | Partition 38/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,896 [INFO] coordinator: Request req_e7de202d47a6 | Partition 38/57 | generating witness
+[coordinator] 2026-12-07 20:52:20,996 [INFO] coordinator: Request req_e7de202d47a6 | Partition 38/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:20,996 [INFO] coordinator: Request req_e7de202d47a6 | Partition 39/57 | sub_model_39
+[coordinator] 2026-12-07 20:52:20,996 [INFO] coordinator: Request req_e7de202d47a6 | Partition 39/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:20,996 [INFO] coordinator: Request req_e7de202d47a6 | Partition 39/57 | generating witness
+[coordinator] 2026-12-07 20:52:21,097 [INFO] coordinator: Request req_e7de202d47a6 | Partition 39/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 20:52:21,097 [INFO] coordinator: Request req_e7de202d47a6 | Partition 40/57 | sub_model_40
+[coordinator] 2026-12-07 20:52:21,097 [INFO] coordinator: Request req_e7de202d47a6 | Partition 40/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:21,147 [INFO] coordinator: Request req_e7de202d47a6 | Partition 40/57 | generating witness
+[coordinator] 2026-12-07 20:52:21,247 [INFO] coordinator: Request req_e7de202d47a6 | Partition 40/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:21,247 [INFO] coordinator: Request req_e7de202d47a6 | Partition 41/57 | sub_model_41
+[coordinator] 2026-12-07 20:52:21,248 [INFO] coordinator: Request req_e7de202d47a6 | Partition 41/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:21,248 [INFO] coordinator: Request req_e7de202d47a6 | Partition 41/57 | generating witness
+[coordinator] 2026-12-07 20:52:21,749 [INFO] coordinator: Request req_e7de202d47a6 | Partition 41/57 | witness ready | 0.48s | logrows=18
+[coordinator] 2026-12-07 20:52:21,749 [INFO] coordinator: Request req_e7de202d47a6 | Partition 42/57 | sub_model_42
+[coordinator] 2026-12-07 20:52:21,749 [INFO] coordinator: Request req_e7de202d47a6 | Partition 42/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:21,749 [INFO] coordinator: Request req_e7de202d47a6 | Partition 42/57 | generating witness
+[coordinator] 2026-12-07 20:52:21,899 [INFO] coordinator: Request req_e7de202d47a6 | Partition 42/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:21,899 [INFO] coordinator: Request req_e7de202d47a6 | Partition 43/57 | sub_model_43
+[coordinator] 2026-12-07 20:52:21,899 [INFO] coordinator: Request req_e7de202d47a6 | Partition 43/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:21,900 [INFO] coordinator: Request req_e7de202d47a6 | Partition 43/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,000 [INFO] coordinator: Request req_e7de202d47a6 | Partition 43/57 | witness ready | 0.10s | logrows=18
+[coordinator] 2026-12-07 20:52:22,000 [INFO] coordinator: Request req_e7de202d47a6 | Partition 44/57 | sub_model_44
+[coordinator] 2026-12-07 20:52:22,000 [INFO] coordinator: Request req_e7de202d47a6 | Partition 44/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,000 [INFO] coordinator: Request req_e7de202d47a6 | Partition 44/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,150 [INFO] coordinator: Request req_e7de202d47a6 | Partition 44/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:22,150 [INFO] coordinator: Request req_e7de202d47a6 | Partition 45/57 | sub_model_45
+[coordinator] 2026-12-07 20:52:22,151 [INFO] coordinator: Request req_e7de202d47a6 | Partition 45/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,151 [INFO] coordinator: Request req_e7de202d47a6 | Partition 45/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,652 [INFO] coordinator: Request req_e7de202d47a6 | Partition 45/57 | witness ready | 0.48s | logrows=18
+[coordinator] 2026-12-07 20:52:22,652 [INFO] coordinator: Request req_e7de202d47a6 | Partition 46/57 | sub_model_46
+[coordinator] 2026-12-07 20:52:22,652 [INFO] coordinator: Request req_e7de202d47a6 | Partition 46/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,652 [INFO] coordinator: Request req_e7de202d47a6 | Partition 46/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,802 [INFO] coordinator: Request req_e7de202d47a6 | Partition 46/57 | witness ready | 0.11s | logrows=18
+[coordinator] 2026-12-07 20:52:22,802 [INFO] coordinator: Request req_e7de202d47a6 | Partition 47/57 | sub_model_47
+[coordinator] 2026-12-07 20:52:22,803 [INFO] coordinator: Request req_e7de202d47a6 | Partition 47/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,803 [INFO] coordinator: Request req_e7de202d47a6 | Partition 47/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 47/57 | witness ready | 0.08s | logrows=17
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 48/57 | sub_model_48
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 48/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 48/57 | generating witness
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 48/57 | witness ready | 0.03s | logrows=16
+[coordinator] 2026-12-07 20:52:22,903 [INFO] coordinator: Request req_e7de202d47a6 | Partition 49/57 | sub_model_49
+[coordinator] 2026-12-07 20:52:22,954 [INFO] coordinator: Request req_e7de202d47a6 | Partition 49/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:22,954 [INFO] coordinator: Request req_e7de202d47a6 | Partition 49/57 | generating witness
+[coordinator] 2026-12-07 20:52:23,655 [INFO] coordinator: Request req_e7de202d47a6 | Partition 49/57 | witness ready | 0.70s | logrows=19
+[coordinator] 2026-12-07 20:52:23,655 [INFO] coordinator: Request req_e7de202d47a6 | Partition 50/57 | sub_model_50
+[coordinator] 2026-12-07 20:52:23,655 [INFO] coordinator: Request req_e7de202d47a6 | Partition 50/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:23,655 [INFO] coordinator: Request req_e7de202d47a6 | Partition 50/57 | generating witness
+[coordinator] 2026-12-07 20:52:23,706 [INFO] coordinator: Request req_e7de202d47a6 | Partition 50/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 20:52:23,706 [INFO] coordinator: Request req_e7de202d47a6 | Partition 51/57 | sub_model_51
+[coordinator] 2026-12-07 20:52:23,706 [INFO] coordinator: Request req_e7de202d47a6 | Partition 51/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:23,706 [INFO] coordinator: Request req_e7de202d47a6 | Partition 51/57 | generating witness
+[coordinator] 2026-12-07 20:52:23,806 [INFO] coordinator: Request req_e7de202d47a6 | Partition 51/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 20:52:23,806 [INFO] coordinator: Request req_e7de202d47a6 | Partition 52/57 | sub_model_52
+[coordinator] 2026-12-07 20:52:23,806 [INFO] coordinator: Request req_e7de202d47a6 | Partition 52/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:23,806 [INFO] coordinator: Request req_e7de202d47a6 | Partition 52/57 | generating witness
+[coordinator] 2026-12-07 20:52:23,857 [INFO] coordinator: Request req_e7de202d47a6 | Partition 52/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 20:52:23,857 [INFO] coordinator: Request req_e7de202d47a6 | Partition 53/57 | sub_model_53
+[coordinator] 2026-12-07 20:52:23,857 [INFO] coordinator: Request req_e7de202d47a6 | Partition 53/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:23,907 [INFO] coordinator: Request req_e7de202d47a6 | Partition 53/57 | generating witness
+[coordinator] 2026-12-07 20:52:25,159 [INFO] coordinator: Request req_e7de202d47a6 | Partition 53/57 | witness ready | 1.25s | logrows=20
+[coordinator] 2026-12-07 20:52:25,159 [INFO] coordinator: Request req_e7de202d47a6 | Partition 54/57 | sub_model_54
+[coordinator] 2026-12-07 20:52:25,159 [INFO] coordinator: Request req_e7de202d47a6 | Partition 54/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:25,159 [INFO] coordinator: Request req_e7de202d47a6 | Partition 54/57 | generating witness
+[coordinator] 2026-12-07 20:52:25,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 54/57 | witness ready | 0.06s | logrows=17
+[coordinator] 2026-12-07 20:52:25,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 55/57 | sub_model_55
+[coordinator] 2026-12-07 20:52:25,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 55/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:25,210 [INFO] coordinator: Request req_e7de202d47a6 | Partition 55/57 | generating witness
+[coordinator] 2026-12-07 20:52:25,310 [INFO] coordinator: Request req_e7de202d47a6 | Partition 55/57 | witness ready | 0.11s | logrows=16
+[coordinator] 2026-12-07 20:52:25,310 [INFO] coordinator: Request req_e7de202d47a6 | Partition 56/57 | sub_model_56
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 56/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 56/57 | generating witness
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 56/57 | witness ready | 0.01s | logrows=15
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 57/57 | sub_model_57
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 57/57 | circuit cache hit | calibration 0.00s | compilation 0.00s
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 57/57 | generating witness
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition 57/57 | witness ready | 0.01s | logrows=15
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_1 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,361 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_2 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_3 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_4 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_5 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_6 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_7 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_8 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_9 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_10 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,412 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_11 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,462 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_12 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_13 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_14 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_15 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_16 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_17 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_18 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_19 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_20 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_21 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,463 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_22 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_23 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_24 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_25 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_26 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_27 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_28 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_29 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_30 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,464 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_31 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,514 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_32 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,514 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_33 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,514 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_34 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,514 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_35 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,514 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_36 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_37 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_38 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_39 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_40 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_41 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_42 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_43 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_44 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_45 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_46 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_47 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_48 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_49 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_50 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_51 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_52 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_53 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,515 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_54 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_55 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_56 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | Partition sub_model_57 | Circuit cache hit (local)
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 1/57 | sub_model_1_98ac2f61
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 2/57 | sub_model_2_e7e799a9
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 3/57 | sub_model_3_c0242212
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 4/57 | sub_model_4_384d20ac
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 5/57 | sub_model_5_4d1941ac
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 6/57 | sub_model_6_443e3949
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 7/57 | sub_model_7_32eaf716
+[coordinator] 2026-12-07 20:52:25,516 [INFO] coordinator: Request req_e7de202d47a6 | job ready 8/57 | sub_model_8_9c626740
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 9/57 | sub_model_9_36d59172
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 10/57 | sub_model_10_55261c5a
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 11/57 | sub_model_11_aaf148e6
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 12/57 | sub_model_12_a412b469
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 13/57 | sub_model_13_f73178ab
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 14/57 | sub_model_14_6bc11b50
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 15/57 | sub_model_15_5b30ca8e
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 16/57 | sub_model_16_3baa3e30
+[coordinator] 2026-12-07 20:52:25,517 [INFO] coordinator: Request req_e7de202d47a6 | job ready 17/57 | sub_model_17_972ad0c2
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 18/57 | sub_model_18_d9206072
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 19/57 | sub_model_19_511234b4
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 20/57 | sub_model_20_af93e1fb
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 21/57 | sub_model_21_f84258ab
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 22/57 | sub_model_22_06fd0136
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 23/57 | sub_model_23_97eb95f8
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 24/57 | sub_model_24_75f87b3f
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 25/57 | sub_model_25_d099fc73
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 26/57 | sub_model_26_8d24cbbd
+[coordinator] 2026-12-07 20:52:25,518 [INFO] coordinator: Request req_e7de202d47a6 | job ready 27/57 | sub_model_27_a79b851a
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 28/57 | sub_model_28_15cfef7b
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 29/57 | sub_model_29_a4b4e22f
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 30/57 | sub_model_30_f3166cf4
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 31/57 | sub_model_31_9d30d24d
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 32/57 | sub_model_32_b2abdb93
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 33/57 | sub_model_33_59a82cbd
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 34/57 | sub_model_34_883d4716
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 35/57 | sub_model_35_a01ff0e9
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 36/57 | sub_model_36_e90a6efd
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 37/57 | sub_model_37_92740b8b
+[coordinator] 2026-12-07 20:52:25,519 [INFO] coordinator: Request req_e7de202d47a6 | job ready 38/57 | sub_model_38_edfd25ca
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 39/57 | sub_model_39_19773425
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 40/57 | sub_model_40_d3a324f9
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 41/57 | sub_model_41_d0807b35
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 42/57 | sub_model_42_18e6b8c9
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 43/57 | sub_model_43_1385ae23
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 44/57 | sub_model_44_0b119f0e
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 45/57 | sub_model_45_51bf4a3e
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 46/57 | sub_model_46_997227d3
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 47/57 | sub_model_47_545e598c
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 48/57 | sub_model_48_eacd3e59
+[coordinator] 2026-12-07 20:52:25,520 [INFO] coordinator: Request req_e7de202d47a6 | job ready 49/57 | sub_model_49_cfed9d53
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 50/57 | sub_model_50_264a595f
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 51/57 | sub_model_51_dc0bec24
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 52/57 | sub_model_52_8206bbde
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 53/57 | sub_model_53_de1c6656
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 54/57 | sub_model_54_d33616f9
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 55/57 | sub_model_55_9d48e938
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 56/57 | sub_model_56_2a3e4deb
+[coordinator] 2026-12-07 20:52:25,521 [INFO] coordinator: Request req_e7de202d47a6 | job ready 57/57 | sub_model_57_439d6f10
+[coordinator] 2026-12-07 20:52:25,621 [INFO] coordinator: Request req_e7de202d47a6 | preparation complete | 57 jobs | 18.87s
+[coordinator] 2026-12-07 20:52:29,237 [INFO] coordinator: Assigned job sub_model_1_98ac2f61 to local-node | request=req_e7de202d47a6
+Request req_e7de202d47a6 | in_progress | completed=0/57 | running=1 | failed=0
+[local-node] 2026-12-07 20:52:29,238 [INFO] node-supervisor: Accepted job sub_model_1_98ac2f61 | predicted peak memory=unknown
+[local-node] 2026-12-07 20:52:29,674 [INFO] node-supervisor: Job sub_model_1_98ac2f61 | Key cache miss | full
+[local-node] 2026-12-07 20:52:29,955 [INFO] node-supervisor: Job sub_model_1_98ac2f61 | Generating PK/VK
+[local-node] 2026-12-07 20:54:19,180 [INFO] node-supervisor: Job sub_model_1_98ac2f61 | Generating proof
+[local-node] 2026-12-07 20:57:22,206 [INFO] node-supervisor: Job sub_model_1_98ac2f61 | proof ready | key stage 109.22s | proving 182.80s | total 292.53s
+[local-node] 2026-12-07 20:57:24,151 [INFO] node-supervisor: Key cache | job=sub_model_1_98ac2f61 | bytes saved=4433382418
+[coordinator] 2026-12-07 20:57:24,191 [INFO] coordinator: Completed job sub_model_1_98ac2f61 | request=req_e7de202d47a6 | progress=1/57 (1.8%) | running=0 queued=56 failed=0
+[local-node] 2026-12-07 20:57:24,192 [INFO] node-supervisor: Reported job sub_model_1_98ac2f61: COMPLETED
+[coordinator] 2026-12-07 20:57:24,241 [INFO] coordinator: Assigned job sub_model_2_e7e799a9 to local-node | request=req_e7de202d47a6
+[local-node] 2026-12-07 20:57:24,242 [INFO] node-supervisor: Accepted job sub_model_2_e7e799a9 | predicted peak memory=unknown
+[local-node] 2026-12-07 20:57:24,252 [INFO] node-supervisor: Job sub_model_2_e7e799a9 | Key cache miss | full
+Request req_e7de202d47a6 | in_progress | completed=1/57 | running=1 | failed=0
+[local-node] 2026-12-07 20:57:24,640 [INFO] node-supervisor: Job sub_model_2_e7e799a9 | Generating PK/VK
+[local-node] 2026-12-07 20:59:13,000 [INFO] node-supervisor: Job sub_model_2_e7e799a9 | Generating proof
+[local-node] 2026-12-07 21:02:18,192 [INFO] node-supervisor: Job sub_model_2_e7e799a9 | proof ready | key stage 108.36s | proving 184.96s | total 293.94s
+[local-node] 2026-12-07 21:02:20,109 [INFO] node-supervisor: Key cache | job=sub_model_2_e7e799a9 | bytes saved=4433382418
+[coordinator] 2026-12-07 21:02:20,164 [INFO] coordinator: Completed job sub_model_2_e7e799a9 | request=req_e7de202d47a6 | progress=2/57 (3.5%) | running=0 queued=55 failed=0
+[local-node] 2026-12-07 21:02:20,165 [INFO] node-supervisor: Reported job sub_model_2_e7e799a9: COMPLETED
+[coordinator] 2026-12-07 21:02:20,217 [INFO] coordinator: Assigned job sub_model_3_c0242212 to local-node | request=req_e7de202d47a6
+[local-node] 2026-12-07 21:02:20,217 [INFO] node-supervisor: Accepted job sub_model_3_c0242212 | predicted peak memory=unknown
+[local-node] 2026-12-07 21:02:20,225 [INFO] node-supervisor: Job sub_model_3_c0242212 | Key cache miss | full
+[local-node] 2026-12-07 21:02:20,474 [INFO] node-supervisor: Job sub_model_3_c0242212 | Generating PK/VK
+Request req_e7de202d47a6 | in_progress | completed=2/57 | running=1 | failed=0
+[local-node] 2026-12-07 21:04:09,361 [INFO] node-supervisor: Job sub_model_3_c0242212 | Generating proof
+[local-node] 2026-12-07 21:07:17,563 [INFO] node-supervisor: Job sub_model_3_c0242212 | proof ready | key stage 108.88s | proving 187.99s | total 297.34s
+[local-node] 2026-12-07 21:07:19,503 [INFO] node-supervisor: Key cache | job=sub_model_3_c0242212 | bytes saved=4433382418
+[coordinator] 2026-12-07 21:07:19,564 [INFO] coordinator: Completed job sub_model_3_c0242212 | request=req_e7de202d47a6 | progress=3/57 (5.3%) | running=0 queued=54 failed=0
+[local-node] 2026-12-07 21:07:19,565 [INFO] node-supervisor: Reported job sub_model_3_c0242212: COMPLETED
+[coordinator] 2026-12-07 21:07:19,618 [INFO] coordinator: Assigned job sub_model_4_384d20ac to local-node | request=req_e7de202d47a6
+Request req_e7de202d47a6 | in_progress | completed=3/57 | running=1 | failed=0
+[local-node] 2026-12-07 21:07:19,619 [INFO] node-supervisor: Accepted job sub_model_4_384d20ac | predicted peak memory=unknown
+[local-node] 2026-12-07 21:07:19,626 [INFO] node-supervisor: Job sub_model_4_384d20ac | Key cache miss | full
+[local-node] 2026-12-07 21:07:19,856 [INFO] node-supervisor: Job sub_model_4_384d20ac | Generating PK/VK
+[local-node] 2026-12-07 21:09:08,315 [INFO] node-supervisor: Job sub_model_4_384d20ac | Generating proof
+[local-node] 2026-12-07 21:12:09,625 [INFO] node-supervisor: Job sub_model_4_384d20ac | proof ready | key stage 108.46s | proving 181.11s | total 290.00s
+[local-node] 2026-12-07 21:12:11,561 [INFO] node-supervisor: Key cache | job=sub_model_4_384d20ac | bytes saved=4433382418
+[coordinator] 2026-12-07 21:12:11,625 [INFO] coordinator: Completed job sub_model_4_384d20ac | request=req_e7de202d47a6 | progress=4/57 (7.0%) | running=0 queued=53 failed=0
+[local-node] 2026-12-07 21:12:11,626 [INFO] node-supervisor: Reported job sub_model_4_384d20ac: COMPLETED
+[coordinator] 2026-12-07 21:12:11,685 [INFO] coordinator: Assigned job sub_model_5_4d1941ac to local-node | request=req_e7de202d47a6
+[local-node] 2026-12-07 21:12:11,686 [INFO] node-supervisor: Accepted job sub_model_5_4d1941ac | predicted peak memory=unknown
+[local-node] 2026-12-07 21:12:11,714 [INFO] node-supervisor: Job sub_model_5_4d1941ac | Key cache miss | full
+[local-node] 2026-12-07 21:12:11,946 [INFO] node-supervisor: Job sub_model_5_4d1941ac | Generating PK/VK
+Request req_e7de202d47a6 | in_progress | completed=4/57 | running=1 | failed=0
