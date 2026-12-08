@@ -1,0 +1,96 @@
+defaults:
+- _self_
+- override hydra/hydra_logging: disabled
+- override hydra/job_logging: disabled
+coordinator:
+  host: localhost
+  port: 50051
+  grpc_thread_pool_size: 8
+  runs_dir: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8/requests
+  logs_dir: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8/logs
+  state_db_path: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8/.runtime/coordinator_state.sqlite3
+node:
+  node_id: local-node
+  runs_dir: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8/requests
+  logs_dir: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8/logs
+  runtime_state_dir: storage/node/runtime
+  job_poll_interval_sec: 0.5
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: batch
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: fifo
+  max_concurrent_jobs: 1
+  memory_admission: disabled
+  memory_reserve_gib: 8
+  memory_budget_gib: null
+  history_percentile: 0.9
+resources:
+  coordinator_threads: null
+  prover_threads: null
+  prover_cpu_budget: null
+proving:
+  key_representation: full
+  evict_pk_page_cache: true
+cache:
+  path: storage/cache
+  circuits: true
+  keys: true
+  persist_downloads: false
+resource_model:
+  use_history: false
+  update_history: false
+  path: null
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+verification:
+  enabled: true
+  srs_dir: srs
+  trusted_vk_manifest: null
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
+  request_path: storage/requests/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8
+jobs:
+  max_retries: 1
+heartbeat:
+  interval_sec: 15
+  timeout_sec: 60
+hydra:
+  run:
+    dir: .
+  sweep:
+    dir: .
+  output_subdir: null
+workload: mlp_32_layers_256_width
+requests:
+  concurrency: 1
+output:
+  keep_proofs: false
+suite:
+  workloads:
+  - mlp_32_layers_256_width
+paths:
+  runs_dir: /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_06-33-15_mlp_32_layers_256_width_p1_c1_fifo_b41e7ae8
+launch:
+  coordinator_ready_timeout_sec: 30
+  node_startup_delay_sec: 1
+  poll_completion_interval_sec: 5
+workload_definitions:
+  mlp_32_layers_256_width:
+    name: mlp_32_layers_256_width
+    onnx_file: experiments/models/mlp/mlp_32_layers_256_width.onnx
+    input_file: experiments/models/mlp/input.json
+    input_shapes:
+      input:
+      - 1
+      - 784

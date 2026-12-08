@@ -8,7 +8,7 @@ requests:
   concurrency: 1 # Number of inference requests in one distributed burst.
 
 partitioning:
-  enabled: false # false proves the entire model as one job.
+  enabled: true # false proves the entire model as one job.
   size: 1 # Number of consecutive ONNX operators per partition.
   simplify: true
   # Fixed-point scale propagation cap; 0 means positive incoming scales use local calibration.
@@ -32,7 +32,7 @@ proving:
   evict_pk_page_cache: true # Linux: flush and request eviction of only the PK before proving.
 
 verification:
-  enabled: false # false = skip proof and boundary verification for benchmarking only.
+  enabled: true # false = skip proof and boundary verification for benchmarking only.
 
 cache:
   path: storage/cache
