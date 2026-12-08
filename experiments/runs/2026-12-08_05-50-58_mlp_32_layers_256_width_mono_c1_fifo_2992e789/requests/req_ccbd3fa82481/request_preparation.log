@@ -1,0 +1,26 @@
+INFO:preparation:Preparing request req_ccbd3fa82481 using split_mode=none operators_per_partition=1 simplify_model=True
+INFO:zkinfer.preparation.progress:Partition 1/1 | mlp_32_layers_256_width
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:zkinfer.backends.ezkl.preparation:Circuit cache miss: no committed circuit at /home/pwatters/projects/zkinfer/experiments/runs/2026-12-08_05-50-58_mlp_32_layers_256_width_mono_c1_fifo_2992e789/requests/req_ccbd3fa82481/.prepare-wy7c18px/circuits/mlp_32_layers_256_width_ae14400786064adc/monolithic_simplified/monolithic_ae14400786064adc
+INFO:zkinfer.preparation.progress:Calibrating circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:ezkl.execute:num calibration batches: 1
+WARNING:ezkl.execute:
+
+ <------------- Numerical Fidelity Report (input_scale: 13, param_scale: 13, scale_input_multiplier: 1) ------------->
+
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| mean_error       | median_error    | max_error      | min_error       | mean_abs_error | median_abs_error | max_abs_error  | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+| -0.0000008769333 | -0.000020543113 | 0.000051202253 | -0.000058856793 | 0.000026051513 | 0.000020543113   | 0.000058856793 | 0.0000112243  | 0.0000000009377283 | 0.0024975375       | 0.004624597            |
++------------------+-----------------+----------------+-----------------+----------------+------------------+----------------+---------------+--------------------+--------------------+------------------------+
+
+
+INFO:zkinfer.preparation.progress:Calibration complete | 22.81s; compiling circuit
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | circuit cache miss | calibration 22.81s | compilation 0.19s
+INFO:zkinfer.preparation.progress:Partition 1/1 | generating witness
+WARNING:ezkl:Artifact version is 0.0.0, skipping version check
+INFO:zkinfer.preparation.progress:Partition 1/1 | witness ready | 1.30s | logrows=21
+INFO:zkinfer.preparation.progress:Partition mlp_32_layers_256_width | Circuit cache miss
+INFO:preparation:Materialized 1 jobs into setup/request storage in 2.618s model + 2.735s input

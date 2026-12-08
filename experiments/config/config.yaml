@@ -5,10 +5,10 @@ workload: mlp_32_layers_256_width
  # Name of a YAML file in config/workload/ (without .yaml). options: mobilenet_v2, nano_gpt_4_layers_64_embd
 
 requests:
-  concurrency: 2 # Number of inference requests in one distributed burst.
+  concurrency: 1 # Number of inference requests in one distributed burst.
 
 partitioning:
-  enabled: true # false proves the entire model as one job.
+  enabled: false # false proves the entire model as one job.
   size: 1 # Number of consecutive ONNX operators per partition.
   simplify: true
   # Fixed-point scale propagation cap; 0 means positive incoming scales use local calibration.
@@ -43,8 +43,8 @@ cache:
   persist_downloads: false
 
 resources:
-  coordinator_threads: 32 # Rayon pool for preparation and verification; null = auto.
-  prover_threads: 16 # Rayon pool per proof subprocess; null = auto.
+  coordinator_threads: null # Rayon pool for preparation and verification; null = auto.
+  prover_threads: null # Rayon pool per proof subprocess; null = auto.
 
 resource_model:
   use_history: false # Load historical estimates for scheduling and admission.
