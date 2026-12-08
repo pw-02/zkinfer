@@ -22,24 +22,44 @@ plt.rcParams.update({
 BLUE = "#7399B5"
 GOLD = "#C19A58"
 
+# --------------------------------------------------
 # Categorical x-axis positions
-x = np.arange(3)
-node_labels = ["1", "2", "4"]
-node_counts = np.array([1, 2, 4])  # still used for speedup/efficiency calculations
+# --------------------------------------------------
+node_counts = np.array([1, 2, 4])
+x = np.arange(len(node_counts))
+node_labels = [str(n) for n in node_counts]
 
 # --------------------------------------------------
 # DUMMY DATA — replace with measured results
-# All measurements are in seconds.
+# All values are in seconds.
 # --------------------------------------------------
+
+# Fixed workload: 8 concurrent requests
+
+# strong = {
+#     "EZKL (Partitioned)": [12480, 6780, 3300],
+#     "zkServe":            [6000, 3240, 1740],
+# }
+
+# # Proportional workload: 2, 4, 8 concurrent requests
+# weak = {
+#     "EZKL (Partitioned)": [2100, 2340, 2700],
+#     "zkServe":            [1080, 1140, 1260],
+# }
+
 strong = {
-    "EZKL (Partitioned)": [12480, 6780, 3300],
-    "zkServe":            [6000, 3240, 1740],
+    "EZKL (Partitioned)": [np.nan, np.nan, 3276.561268],
+    "zkServe":           [np.nan, np.nan, np.nan],
 }
 
 weak = {
-    "EZKL (Partitioned)": [2100, 2340, 2700],
-    "zkServe":            [1080, 1140, 1260],
+    "EZKL (Partitioned)": [np.nan, np.nan, 2676.236872],
+    "zkServe":           [np.nan, np.nan, np.nan],
 }
+
+
+
+
 
 styles = {
     "EZKL (Partitioned)": {
@@ -53,19 +73,19 @@ styles = {
 }
 
 # --------------------------------------------------
-# Create figure
+# Figure
 # --------------------------------------------------
 fig, axes = plt.subplots(
     1, 2,
-    figsize=(3.5, 2.05),
+    figsize=(3.5, 2.10),
 )
 
 panels = [
-    (strong, "Makespan (min)", "(a) Strong scaling"),
-    (weak, "Mean latency (min)", "(b) Weak scaling"),
+    (strong, "Makespan (min)", "(a) Fixed workload"),
+    (weak, "Mean latency (min)", "(b) Proportional workload"),
 ]
 
-for ax, (data, ylabel, title) in zip(axes, panels):
+for ax, (data, ylabel, panel_title) in zip(axes, panels):
 
     for system, values in data.items():
 
@@ -88,7 +108,7 @@ for ax, (data, ylabel, title) in zip(axes, panels):
     ax.set_ylabel(ylabel)
     ax.set_xticks(x)
     ax.set_xticklabels(node_labels)
-    ax.set_xlim(-0.2, 2.2)
+    ax.set_xlim(-0.2, len(x) - 0.8)
     ax.set_ylim(bottom=0)
 
     ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
@@ -111,9 +131,10 @@ for ax, (data, ylabel, title) in zip(axes, panels):
         pad=2,
     )
 
+    # Panel caption below plot
     ax.text(
-        0.5, -0.40,
-        title,
+        0.5, -0.42,
+        panel_title,
         transform=ax.transAxes,
         ha="center",
         va="top",
@@ -126,7 +147,7 @@ for ax, (data, ylabel, title) in zip(axes, panels):
 fig.supxlabel(
     "Number of prover nodes",
     fontsize=8,
-    y=0.13,
+    y=0.12,
 )
 
 handles, labels = axes[0].get_legend_handles_labels()
@@ -135,7 +156,7 @@ fig.legend(
     handles,
     labels,
     loc="upper center",
-    bbox_to_anchor=(0.5, 1.0),
+    bbox_to_anchor=(0.5, 1.01),
     ncol=2,
     frameon=False,
     handlelength=1.8,
@@ -146,9 +167,9 @@ fig.legend(
 fig.subplots_adjust(
     left=0.15,
     right=0.98,
-    top=0.83,
-    bottom=0.30,
-    wspace=0.65,
+    top=0.82,
+    bottom=0.31,
+    wspace=0.62,
 )
 
 # --------------------------------------------------
@@ -171,9 +192,9 @@ fig.savefig(
 )
 
 # --------------------------------------------------
-# Calculate results for paper
+# Print summary statistics for paper write-up
 # --------------------------------------------------
-print("\nStrong scaling")
+print("\nFixed workload (strong scaling)")
 print("-" * 45)
 
 for system, values in strong.items():
@@ -197,10 +218,11 @@ zkserve = np.asarray(strong["zkServe"])
 reduction = (1 - zkserve / baseline) * 100
 
 print("\nMakespan reduction relative to EZKL:")
+
 for n, r in zip(node_counts, reduction):
     print(f"{n} node(s): {r:.1f}%")
 
-print("\nWeak scaling")
+print("\nProportional workload (weak scaling)")
 print("-" * 45)
 
 for system, values in weak.items():
