@@ -1,0 +1,31 @@
+# Deployment topology only. Workload and experiment settings remain in config.yaml.
+# Run the launcher on each host from its own repository checkout.
+coordinator:
+  host: 172.31.70.176 # Coordinator private IPv4 address or private DNS name.
+  port: 50051
+
+nodes:
+  - node_id: prover-1
+    host: 172.31.89.234 # Prover private IPv4 address or private DNS name.
+  
+  - node_id: prover-2
+    host: 172.31.64.85
+
+  - node_id: prover-3
+    host: 172.31.67.127
+
+  - node_id: prover-4
+    host: 172.31.66.141
+
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
+
+# SSH from the coordinator to already-running workers. No credentials in YAML.
+ssh:
+  user: ubuntu # Set to your EC2 login user.
+  repo_dir: null # Absolute checkout path on workers; null = same as coordinator.
+  python: null # Absolute zk environment Python; null = same as coordinator.
+  identity_file: ~/.ssh/zkinfer_workers_v2 # Optional local key path; otherwise use SSH agent/config.
+  sync_repo: true # Force worker checkout to coordinator commit; discard conflicting local files.

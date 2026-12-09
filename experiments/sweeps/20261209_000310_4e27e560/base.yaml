@@ -1,0 +1,46 @@
+workload: mobilenetv1_cifar10
+requests:
+  concurrency: 1
+partitioning:
+  enabled: true
+  size: 1
+  simplify: true
+  max_propagated_scale: 0
+  allow_boundary_rescale: true
+preparation:
+  dispatch: streaming
+  workers: 1
+  max_pending: 8
+scheduling:
+  policy: request_priority
+  max_jobs_per_prover: null
+  memory_admission: whole_job
+  memory_reserve_gib: 8
+  memory_budget_gib: null
+proving:
+  key_representation: compact
+  evict_pk_page_cache: true
+verification:
+  enabled: false
+cache:
+  path: storage/cache
+  circuits: true
+  keys: true
+  persist_downloads: false
+resources:
+  coordinator_threads: 32
+  prover_threads: 8
+  prover_cpu_budget: 32
+resource_model:
+  use_history: true
+  update_history: false
+profiling:
+  mode: research
+  sampling_interval_sec: 5
+output:
+  keep_proofs: false
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
+  request_path: storage/requests

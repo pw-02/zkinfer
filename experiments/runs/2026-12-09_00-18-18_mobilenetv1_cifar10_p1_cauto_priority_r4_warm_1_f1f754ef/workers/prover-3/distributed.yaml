@@ -1,0 +1,22 @@
+coordinator:
+  host: 172.31.70.176
+  port: 50051
+nodes:
+- node_id: prover-1
+  host: 172.31.89.234
+- node_id: prover-2
+  host: 172.31.64.85
+- node_id: prover-3
+  host: 172.31.67.127
+- node_id: prover-4
+  host: 172.31.66.141
+storage:
+  backend: s3
+  s3_bucket: zkinfer
+  s3_prefix: ''
+ssh:
+  user: ubuntu
+  repo_dir: null
+  python: null
+  identity_file: ~/.ssh/zkinfer_workers_v2
+  sync_repo: true
