@@ -252,7 +252,7 @@ RAW = {
 STYLES = {
     "NanoGPT": ("#7399B5", "-", "NanoGPT"),
     "ResNet20": ("#C19A58", "--", "ResNet20"),
-    "MobileNetV1": ("#648F79", "-.", "MobileNetV1 (R1-R2)"),
+    "MobileNetV1": ("#648F79", "-.", "MobileNetV1"),
 }
 
 
